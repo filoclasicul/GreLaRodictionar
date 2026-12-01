@@ -2349,31 +2349,25 @@ main {
 
 .texts-chapter-segment {
   display: grid;
-  grid-template-columns: minmax(8rem, auto) minmax(0, 1fr) auto;
+  grid-template-columns: 3.5rem minmax(0, 1fr) 1.4rem;
   align-items: start;
   gap: 0.7rem;
   scroll-margin-top: 6rem;
 }
 
 .texts-segment-reference {
-  position: sticky;
-  top: 5.25rem;
   display: inline-block;
-  max-width: 13rem;
-  padding: 0.18rem 0.45rem;
-  border: 1px solid var(--border-accent);
-  border-radius: 7px;
-  background: var(--gold-light);
-  color: var(--crimson);
-  font: 700 0.74rem/1.35 var(--font-body);
-  overflow-wrap: anywhere;
+  padding-top: 0.2rem;
+  color: var(--text-muted);
+  font: 500 0.68rem/1.35 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
 }
 
 .texts-segment-reference-major {
-  border-color: var(--crimson);
-  background: var(--crimson);
-  color: var(--bg-card);
-  box-shadow: var(--shadow-sm);
+  color: var(--crimson);
+  font-weight: 700;
 }
 
 .texts-segment-text {
@@ -2381,13 +2375,22 @@ main {
 }
 
 .texts-segment-cite {
-  padding: 0.22rem 0.45rem;
-  border: 1px solid var(--border-color);
-  border-radius: 7px;
+  width: 1.4rem;
+  height: 1.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
   background: transparent;
   color: var(--text-muted);
-  font: 600 0.7rem var(--font-body);
+  font: 500 0.9rem/1 var(--font-body);
   cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.texts-chapter-segment:hover .texts-segment-cite,
+.texts-segment-cite:focus-visible {
+  opacity: 0.75;
 }
 
 .texts-segment-cite:hover,
@@ -2739,14 +2742,11 @@ main {
 
 @media (max-width: 640px) {
   .texts-chapter-segment {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: 3rem minmax(0, 1fr) 1.2rem;
   }
 
   .texts-segment-reference {
-    position: static;
-    grid-column: 1 / -1;
-    max-width: none;
-    justify-self: start;
+    text-align: right;
   }
 
   .page-layout {

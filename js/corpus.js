@@ -623,6 +623,15 @@ function loadTeiText(reference, content) {
   };
 }
 
+function getCompactTextReference(segment) {
+  const references = segment.references || [];
+  const priority = ['stephanus', 'bekker', 'verse', 'line', 'section', 'chapter', 'paragraph', 'page'];
+  const selected = priority.map(key => references.find(reference => reference.key === key))
+    .filter(Boolean);
+  if (!selected.length) return segment.label || '';
+  return selected[0].value;
+}
+
 function parseJsonText(reference, data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
     throw new TypeError(`Fișierul ${reference.path} trebuie să conțină un obiect JSON.`);
@@ -1507,7 +1516,7 @@ function renderTextChapter() {
       if (explicitVerse && /^\d+$/.test(explicitVerse.value) && Number(explicitVerse.value) % 5 === 0) {
         reference.classList.add('texts-segment-reference-major');
       }
-      reference.textContent = segment.label;
+      reference.textContent = getCompactTextReference(segment);
       reference.title = `Reper: ${segment.label}`;
       paragraph.appendChild(reference);
     }
@@ -1519,13 +1528,15 @@ function renderTextChapter() {
       const cite = document.createElement('button');
       cite.className = 'texts-segment-cite';
       cite.type = 'button';
-      cite.textContent = 'Citează';
+      cite.textContent = '⧉';
+      cite.setAttribute('aria-label', `Copiază citarea pentru ${segment.label}`);
+      cite.title = 'Copiază citarea';
       cite.addEventListener('click', async () => {
         const citation = `${record.author}, ${record.title}, ${segment.label} (${sourceLink.href}).`;
         try {
           await navigator.clipboard.writeText(citation);
-          cite.textContent = 'Copiat';
-          window.setTimeout(() => { cite.textContent = 'Citează'; }, 1200);
+          cite.textContent = '✓';
+          window.setTimeout(() => { cite.textContent = '⧉'; }, 1200);
         } catch {
           setTextsSearchStatus('Citarea nu a putut fi copiată în clipboard.', 'error');
         }
