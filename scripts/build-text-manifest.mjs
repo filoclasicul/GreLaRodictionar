@@ -81,6 +81,12 @@ function humanizeNewMetadata(value) {
     .trim();
 }
 
+function genericMetadata(language) {
+  return language === 'grc'
+    ? { author: 'Ἀνώνυμος', title: 'Χωρὶς τίτλου' }
+    : { author: 'Anonymous', title: 'Sine titulo' };
+}
+
 function readTeiMetadata(content) {
   const header = /<teiHeader\b[^>]*>([\s\S]*?)<\/teiHeader\s*>/i.exec(content)?.[1] || '';
   const titleStatement = /<titleStmt\b[^>]*>([\s\S]*?)<\/titleStmt\s*>/i.exec(header)?.[1] || header;
@@ -107,8 +113,9 @@ async function readDocumentMetadata(file) {
   const defaultLanguage = ['perseus_greaca', 'texte_greaca'].includes(collection) ? 'grc'
     : ['perseus_latina', 'texte_latina'].includes(collection) ? 'lat'
       : '';
+  const isJson = /\.json$/i.test(file);
   let metadata;
-  if (/\.json$/i.test(file)) {
+  if (isJson) {
     const data = JSON.parse(content);
     metadata = {
       title: typeof data.title === 'string' ? data.title.trim() : '',
@@ -121,13 +128,22 @@ async function readDocumentMetadata(file) {
   }
   const pathMetadata = metadataFromPath(relativePath);
   const isNewCollection = collection === 'texte_greaca' || collection === 'texte_latina';
-  const title = metadata.title || indexed?.titlu || pathMetadata.title || path.basename(file, path.extname(file));
-  const author = indexed?.autor || metadata.author || pathMetadata.author || 'Anonymous';
+  const language = metadata.language || defaultLanguage;
+  const fallback = genericMetadata(language);
+  const canUsePathMetadata = isJson;
+  const title = metadata.title
+    || indexed?.titlu
+    || (canUsePathMetadata ? pathMetadata.title : '')
+    || fallback.title;
+  const author = indexed?.autor
+    || metadata.author
+    || (canUsePathMetadata ? pathMetadata.author : '')
+    || fallback.author;
 
   return {
-    title: isNewCollection ? humanizeNewMetadata(title) : title,
-    author: isNewCollection ? humanizeNewMetadata(author) : author,
-    language: metadata.language || defaultLanguage,
+    title: isNewCollection && isJson ? humanizeNewMetadata(title) : title,
+    author: isNewCollection && isJson ? humanizeNewMetadata(author) : author,
+    language,
     volume: metadata.volume || '1'
   };
 }

@@ -409,6 +409,10 @@ def text_in_json(continut: str, sursa: dict, path_rel: str) -> bytes:
         parti = p.stem.split(".", 1)
         if len(parti) == 2:
             autor, titlu = parti[0].replace("_", " "), parti[1].replace("_", " ")
+    if not autor.strip():
+        autor = "Ἀνώνυμος" if sursa["limba"] == "gr" else "Anonymous"
+    if not titlu.strip():
+        titlu = "Χωρὶς τίτλου" if sursa["limba"] == "gr" else "Sine titulo"
 
     payload = {
         "title": titlu,
