@@ -1506,19 +1506,28 @@ function renderTextChapter() {
   const renderedSegments = Array.isArray(chapter.segments) && chapter.segments.length
     ? chapter.segments
     : chapter.paragraphs.map(text => ({ text, label: '', references: [], search: '' }));
+  let previousCompactReference = '';
   renderedSegments.forEach((segment, paragraphIndex) => {
     const paragraph = document.createElement('p');
     paragraph.className = 'texts-chapter-segment';
-    if (segment.label) {
+    const compactReference = segment.label ? getCompactTextReference(segment) : '';
+    const showReference = compactReference && compactReference !== previousCompactReference;
+    if (showReference) {
       const reference = document.createElement('span');
       reference.className = 'texts-segment-reference';
       const explicitVerse = segment.references?.find(item => item.key === 'verse');
       if (explicitVerse && /^\d+$/.test(explicitVerse.value) && Number(explicitVerse.value) % 5 === 0) {
         reference.classList.add('texts-segment-reference-major');
       }
-      reference.textContent = getCompactTextReference(segment);
+      reference.textContent = compactReference;
       reference.title = `Reper: ${segment.label}`;
       paragraph.appendChild(reference);
+      previousCompactReference = compactReference;
+    } else {
+      const spacer = document.createElement('span');
+      spacer.className = 'texts-segment-reference-spacer';
+      spacer.setAttribute('aria-hidden', 'true');
+      paragraph.appendChild(spacer);
     }
     const text = document.createElement('span');
     text.className = 'texts-segment-text';
