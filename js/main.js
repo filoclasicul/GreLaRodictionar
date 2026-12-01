@@ -12,6 +12,8 @@ const greekTransliterationMap = {
 };
 const remoteDictionaryCache = new Map();
 const loadedDictionaryTargets = new Set();
+const paradigmIndexCache = new Map();
+const paradigmTableCache = new Map();
 let dictionaryCatalog = null;
 let dictionaryCatalogLoadPromise = null;
 let dictionaryDailyLoadPromise = null;
@@ -31,6 +33,8 @@ let textFavoriteStorageError = null;
 let textFavorites = [];
 let showingFavoritesPage = false;
 let showingTextFavoritesPage = false;
+const homePage = document.getElementById('homePage');
+const homeFooter = document.getElementById('homeFooter');
 const dictionaryPage = document.getElementById('dictionaryPage');
 const dictionaryFooter = document.getElementById('dictionaryFooter');
 const textsPage = document.getElementById('textsPage');
@@ -204,7 +208,8 @@ function syncSitePageFromLocation() {
   const showingTexts = window.location.hash === '#texte';
   const aboutHash = window.location.hash.slice(1);
   const showingAbout = aboutHash === 'despre' || aboutHash.startsWith('despre-');
-  const showingDictionary = !showingTexts && !showingAbout;
+  const showingDictionary = window.location.hash === '#dictionar';
+  const showingHome = !showingTexts && !showingAbout && !showingDictionary;
   if (!showingTexts) {
     textsSearchResults.hidden = true;
     textsSearchResults.replaceChildren();
@@ -212,6 +217,8 @@ function syncSitePageFromLocation() {
     activeTextChapter = null;
   }
   if (!showingTexts) showingTextFavoritesPage = false;
+  homePage.hidden = !showingHome;
+  homeFooter.hidden = !showingHome;
   dictionaryPage.hidden = !showingDictionary;
   dictionaryFooter.hidden = !showingDictionary;
   textsPage.hidden = !showingTexts;
@@ -236,17 +243,20 @@ function syncSitePageFromLocation() {
       ? ''
       : 'Informații despre proiect, conținut, licențe și condițiile de utilizare.';
   }
+  pageNavigationLink.hidden = showingHome;
   pageNavigationLink.href = showingAbout || showingTexts ? '#dictionar' : '#texte';
   pageNavigationLabel.textContent = showingAbout || showingTexts ? 'Dicționar' : 'Texte';
   document.title = showingAbout
     ? `${document.getElementById('aboutPageTitle').textContent} — GrecLaRo`
     : showingTexts
       ? 'Texte clasice — GrecLaRo'
-      : dictionaryPageTitle;
+      : showingDictionary
+        ? dictionaryPageTitle
+        : 'GrecLaRo — Dicționar și texte clasice';
 
   if (showingTexts) {
     initializeTextBrowserHistory();
-    if (!textCatalogLoaded) loadTextCatalog();
+    void loadTextCatalog();
     if (textNavigation.level === 'collections' && !showingTextFavoritesPage) {
       requestAnimationFrame(() => {
         if (window.location.hash === '#texte'
@@ -267,8 +277,24 @@ function syncSitePageFromLocation() {
   }
 }
 
+function preloadHomeContent() {
+  if (dictionaryPage.hidden && textsPage.hidden) {
+    void refreshDictionaryHighlights();
+    void loadTextCatalog().then(loaded => {
+      if (loaded) return refreshTextHighlights();
+      return null;
+    });
+  }
+}
+
 function navigateToSitePage(page) {
-  const targetHash = page === 'texts' ? '#texte' : page === 'about' ? '#despre' : '#dictionar';
+  const targetHash = page === 'texts'
+    ? '#texte'
+    : page === 'about'
+      ? '#despre'
+      : page === 'home'
+        ? '#acasa'
+        : '#dictionar';
   if (window.location.hash !== targetHash) window.location.hash = targetHash;
   syncSitePageFromLocation();
 }
@@ -479,9 +505,9 @@ function clearSearch() {
 function resetToHome() {
   showingFavoritesPage = false;
   showingTextFavoritesPage = false;
-  navigateToSitePage('dictionary');
   setSearchMode('latin-dir');
   clearSearch();
+  navigateToSitePage('home');
 }
 
 function toggleKeyboard() {
@@ -987,4 +1013,5 @@ window.addEventListener('DOMContentLoaded', () => {
   
   setSearchMode('latin-dir');
   syncSitePageFromLocation();
+  preloadHomeContent();
 });

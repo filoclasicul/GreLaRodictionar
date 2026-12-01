@@ -92,7 +92,49 @@
     </div>
   </header>
 
-  <main id="dictionaryPage">
+  <main class="home-page" id="homePage" aria-labelledby="homePageTitle">
+    <section class="home-hero">
+      <p class="home-eyebrow">Latina · Ελληνικά</p>
+      <h1 id="homePageTitle">Cuvintele lumii clasice,<br>aproape de tine.</h1>
+      <p class="home-intro">Caută în dicționar sau descoperă textele autorilor greci și latini într-un singur spațiu.</p>
+
+      <div class="home-actions" aria-label="Alege o secțiune">
+        <a class="home-action home-action-primary" href="#dictionar">
+          <span class="home-action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+          </span>
+          <span class="home-action-copy">
+            <strong>Dicționar</strong>
+            <span>Caută termeni în latină, greacă veche și română.</span>
+          </span>
+          <span class="home-action-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="home-action home-action-secondary" href="#texte">
+          <span class="home-action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"></path><path d="M4 5.5v16M8 7h8M8 11h8"></path></svg>
+          </span>
+          <span class="home-action-copy">
+            <strong>Texte clasice</strong>
+            <span>Explorează opere și autori din Antichitatea greco-latină.</span>
+          </span>
+          <span class="home-action-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="home-footer" id="homeFooter">
+    <a class="home-footer-brand" href="#acasa" aria-label="GrecLaRo — pagina de început">GrecLaRo</a>
+    <nav class="home-footer-links" aria-label="Meniu rapid">
+      <a href="#despre-contact">Contact</a>
+      <a href="#despre-licente">Licențe</a>
+      <a href="#despre">Altele</a>
+    </nav>
+    <span class="home-footer-note">Dicționar și texte clasice</span>
+  </footer>
+
+  <main id="dictionaryPage" hidden>
     <div class="page-layout">
       <section class="content-column" aria-label="Dicționar">
         <!-- Căsuță de căutare cu Autocomplete / Recomandări la fiecare literă -->
@@ -233,7 +275,7 @@
     </div>
   </main>
 
-  <footer id="dictionaryFooter">
+  <footer id="dictionaryFooter" hidden>
     <span>Un spațiu interactiv pentru cuvintele grecești și latine.</span>
     <nav class="footer-links" aria-label="Legături footer">
       <a href="#despre" class="footer-icon-link" aria-label="Despre GrecLaRo" title="Despre GrecLaRo">ℹ️</a>

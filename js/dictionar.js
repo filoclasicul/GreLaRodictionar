@@ -586,6 +586,152 @@ function getGreekSearchKeyVariants(key) {
   return [...variants];
 }
 
+function normalizeParadigmForm(text, language) {
+  let normalized = String(text ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  if (language === 'lat') normalized = normalized.replace(/æ/g, 'ae').replace(/œ/g, 'oe');
+  if (language === 'gr') normalized = normalized.replace(/ς/g, 'σ');
+  return normalized.replace(/[^a-zα-ω]/g, '');
+}
+
+async function loadParadigmIndex(language, group) {
+  const cacheKey = `${language}:${group}`;
+  if (!paradigmIndexCache.has(cacheKey)) {
+    const folder = language === 'gr' ? 'greaca' : 'latina';
+    const request = fetch(`data/paradigmă/${folder}/cautare/${encodeURIComponent(group)}.json`, {
+      cache: 'force-cache'
+    }).then(async response => {
+      if (response.status === 404) return {};
+      if (!response.ok) throw new Error(`Răspuns HTTP ${response.status}`);
+      const index = await response.json();
+      if (!index || typeof index !== 'object' || Array.isArray(index)) {
+        throw new TypeError('Indexul de paradigme nu conține date valide.');
+      }
+      return index;
+    }).catch(error => {
+      paradigmIndexCache.delete(cacheKey);
+      throw error;
+    });
+    paradigmIndexCache.set(cacheKey, request);
+  }
+  return paradigmIndexCache.get(cacheKey);
+}
+
+async function loadParadigmTable(lemma, language) {
+  const normalizedLemma = normalizeParadigmForm(lemma.replace(/[¹²³⁴⁵⁶⁷⁸⁹⁰0-9]+$/u, ''), language);
+  if (!normalizedLemma) return null;
+
+  const letter = normalizedLemma[0];
+  const cacheKey = `${language}:${letter}`;
+  if (!paradigmTableCache.has(cacheKey)) {
+    const folder = language === 'gr' ? 'greaca' : 'latina';
+    const request = fetch(`data/paradigmă/${folder}/tabele/${encodeURIComponent(letter)}.json`, {
+      cache: 'force-cache'
+    }).then(async response => {
+      if (response.status === 404) return {};
+      if (!response.ok) throw new Error(`Răspuns HTTP ${response.status}`);
+      const table = await response.json();
+      if (!table || typeof table !== 'object' || Array.isArray(table)) {
+        throw new TypeError('Fișierul paradigmei nu conține date valide.');
+      }
+      return table;
+    }).catch(error => {
+      paradigmTableCache.delete(cacheKey);
+      throw error;
+    });
+    paradigmTableCache.set(cacheKey, request);
+  }
+
+  const table = await paradigmTableCache.get(cacheKey);
+  const match = Object.entries(table).find(([candidate]) =>
+    normalizeParadigmForm(candidate, language) === normalizedLemma
+  );
+  return match ? { lemma: match[0], paradigms: match[1] } : null;
+}
+
+async function findDictionaryEntriesForParadigm(query, language) {
+  const normalizedQuery = normalizeParadigmForm(query, language);
+  if (!normalizedQuery) return [];
+
+  const group = normalizedQuery.length < 2 ? '_scurte' : normalizedQuery.slice(0, 2);
+  const index = await loadParadigmIndex(language, group);
+  const lemmaCandidates = Array.isArray(index[normalizedQuery])
+    ? [...new Set(index[normalizedQuery].filter(candidate => typeof candidate === 'string' && candidate.trim()))]
+    : [];
+  if (!lemmaCandidates.length) return [];
+
+  await Promise.allSettled(
+    lemmaCandidates.map(candidate => loadRemoteDictionary(candidate, language))
+  );
+  const wantedLanguage = language === 'gr' ? 'Greacă Veche' : 'Latină';
+  const entries = new Map();
+  const baseLemma = lemma => lemma.replace(/[¹²³⁴⁵⁶⁷⁸⁹⁰0-9]+$/u, '');
+  const findLemmaEntry = candidate => Object.values(lexiconData).find(entry =>
+    entry.lang === wantedLanguage
+    && (entry.lemmaKey === candidate || matchesSearchText(baseLemma(entry.lemmaKey), candidate))
+  );
+
+  const followRedirect = async initialEntry => {
+    const visited = new Set();
+    let entry = initialEntry;
+    while (entry?.redirect && !visited.has(entry.lemmaKey)) {
+      visited.add(entry.lemmaKey);
+      const redirect = decodeDictionaryText(entry.redirect).trim();
+      try {
+        await loadRemoteDictionary(redirect, language);
+      } catch (error) {
+        console.warn(`Nu s-a putut încărca trimiterea „${redirect}”.`, error);
+        break;
+      }
+      const target = findLemmaEntry(redirect);
+      if (!target) break;
+      entry = target;
+    }
+    return entry;
+  };
+
+  for (const candidate of lemmaCandidates) {
+    for (const entry of Object.values(lexiconData)) {
+      if (entry.lang !== wantedLanguage) continue;
+      const isCandidate = entry.lemmaKey === candidate
+        || matchesSearchText(baseLemma(entry.lemmaKey), candidate)
+        || entry.searchForms?.some(form => matchesSearchText(baseLemma(form), candidate));
+      if (!isCandidate) continue;
+
+      const baseEntry = await followRedirect(entry);
+      if (!baseEntry.searchForms.some(form => matchesSearchText(form, query))) {
+        baseEntry.searchForms.push(String(query).trim());
+      }
+      entries.set(baseEntry.lemmaKey, baseEntry);
+    }
+  }
+  return [...entries.values()];
+}
+
+async function resolveParadigmSearch(query) {
+  const languages = currentMode === 'greek-dir'
+    ? ['gr']
+    : currentMode === 'latin-dir'
+      ? ['lat']
+      : ['gr', 'lat'];
+  const results = await Promise.allSettled(
+    languages.map(language => findDictionaryEntriesForParadigm(query, language))
+  );
+  results.forEach(result => {
+    if (result.status === 'rejected') {
+      console.warn('Nu s-a putut consulta indexul de paradigme.', result.reason);
+    }
+  });
+  const uniqueEntries = new Map();
+  results.forEach(result => {
+    if (result.status !== 'fulfilled') return;
+    result.value.forEach(entry => uniqueEntries.set(`${entry.lang}:${entry.lemmaKey}`, entry));
+  });
+  return [...uniqueEntries.values()];
+}
+
 function buildDictionaryTargets(query, languageOverride = null) {
   const raw = query.trim();
   if (!raw) return [];
@@ -1047,6 +1193,12 @@ function handleSearchInput(query) {
     message.className = 'dictionary-load-error';
     message.textContent = error.message;
     if (!message.isConnected) display.appendChild(message);
+  }).finally(() => {
+    resolveParadigmSearch(query).then(entries => {
+      if (requestId !== searchRequestId || !entries.length) return;
+      document.querySelectorAll('.dictionary-load-error').forEach(message => message.remove());
+      updateLiveSuggestions(query);
+    });
   });
 }
 
@@ -1078,7 +1230,12 @@ async function submitSearch() {
   }
 
   try {
-    await loadRemoteDictionary(query);
+    let directLoadError = null;
+    try {
+      await loadRemoteDictionary(query);
+    } catch (error) {
+      directLoadError = error;
+    }
     const raw = query.trim();
     let matchedLemma = null;
     for (const lemma in lexiconData) {
@@ -1092,7 +1249,12 @@ async function submitSearch() {
         break;
       }
     }
+    if (!matchedLemma) {
+      const paradigmEntries = await resolveParadigmSearch(raw);
+      matchedLemma = paradigmEntries[0]?.lemmaKey ?? null;
+    }
     if (matchedLemma) selectSuggestion(matchedLemma);
+    else if (directLoadError) throw directLoadError;
     else runDirectSearch(raw);
   } catch (error) {
     const display = document.getElementById('dictionaryDisplay');
@@ -1526,6 +1688,93 @@ function runReverseSearch(query) {
   });
 }
 
+function renderParadigmTables(paradigm) {
+  const labels = {
+    _c: 'Formă canonică',
+    act: 'activ',
+    pass: 'pasiv',
+    mid: 'mediu',
+    mp: 'mediopasiv',
+    dep: 'deponent',
+    pres: 'prezent',
+    impf: 'imperfect',
+    fut: 'viitor',
+    aor: 'aorist',
+    perf: 'perfect',
+    plup: 'mai mult ca perfect',
+    futp: 'viitor anterior',
+    past: 'trecut',
+    ind: 'indicativ',
+    subj: 'conjunctiv',
+    opt: 'optativ',
+    imp: 'imperativ',
+    inf: 'infinitiv',
+    part: 'participiu',
+    ger: 'gerunziu',
+    gdv: 'gerundiv',
+    sup: 'supin',
+    nom: 'nominativ',
+    gen: 'genitiv',
+    dat: 'dativ',
+    acc: 'acuzativ',
+    abl: 'ablativ',
+    voc: 'vocativ',
+    loc: 'locativ',
+    ins: 'instrumental',
+    sg: 'singular',
+    pl: 'plural',
+    du: 'dual',
+    m: 'masculin',
+    f: 'feminin',
+    n: 'neutru',
+    pos: 'pozitiv',
+    comp: 'comparativ',
+    alternative: 'Forme alternative'
+  };
+  const partOfSpeechLabels = {
+    noun: 'Substantiv',
+    verb: 'Verb',
+    adj: 'Adjectiv',
+    adv: 'Adverb',
+    name: 'Nume propriu',
+    pron: 'Pronume',
+    prep: 'Prepoziție',
+    conj: 'Conjuncție',
+    interj: 'Interjecție',
+    num: 'Numeral'
+  };
+  const formatRowLabel = key => key.split('.').map(part => labels[part] || ({
+    1: 'persoana I',
+    2: 'persoana a II-a',
+    3: 'persoana a III-a'
+  })[part] || part.replaceAll('_', ' ')).join(' · ');
+
+  return Object.entries(paradigm.paradigms).map(([partOfSpeech, forms]) => {
+    if (!forms || typeof forms !== 'object' || Array.isArray(forms)) return '';
+    const displayPartOfSpeech = partOfSpeechLabels[partOfSpeech.replace(/_\d+$/u, '')]
+      || partOfSpeech.replaceAll('_', ' ');
+    const rows = Object.entries(forms).map(([key, value]) => `
+      <tr>
+        <th scope="row">${escapeHtml(formatRowLabel(key))}</th>
+        <td>${escapeHtml(value)}</td>
+      </tr>
+    `).join('');
+    return `
+      <section class="paradigm-block">
+        <h2>${escapeHtml(displayPartOfSpeech)}</h2>
+        <div class="paradigm-table-wrap">
+          <table class="paradigm-table">
+            <thead>
+              <tr><th>Categorie gramaticală</th><th>Formă</th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </section>
+    `;
+  }).join('');
+}
+
 function renderEntry(lemmaKey) {
   const data = lexiconData[lemmaKey];
   const display = document.getElementById('dictionaryDisplay');
@@ -1601,6 +1850,16 @@ function renderEntry(lemmaKey) {
         ${data.defs.map((d, idx) => `<li class="definition-item"><span class="definition-num">${idx + 1}.</span> ${formatDefinition(d)}</li>`).join('')}
       </ol>
 
+      <section class="entry-paradigm" data-entry-paradigm hidden>
+        <button
+          class="paradigm-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="entryParadigmContent"
+        >Afișează paradigma completă</button>
+        <div class="entry-paradigm-content" id="entryParadigmContent" hidden></div>
+      </section>
+
       ${citationsHtml}
       ${paradigmHtml}
       ${renderRelatedWords(data)}
@@ -1624,6 +1883,28 @@ function renderEntry(lemmaKey) {
   display.querySelector('.entry-favorite-button').addEventListener('click', () => {
     toggleFavoriteWord(lemmaKey);
   });
+
+  if (!data.redirect) {
+    const language = data.lang === 'Greacă Veche' ? 'gr' : 'lat';
+    const paradigmSection = display.querySelector('[data-entry-paradigm]');
+    loadParadigmTable(data.lemmaKey, language).then(paradigm => {
+      if (!paradigmSection?.isConnected || !paradigm) return;
+      const content = paradigmSection.querySelector('.entry-paradigm-content');
+      content.innerHTML = renderParadigmTables(paradigm);
+      paradigmSection.hidden = false;
+      paradigmSection.querySelector('.paradigm-toggle').addEventListener('click', event => {
+        const button = event.currentTarget;
+        const willOpen = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(willOpen));
+        button.textContent = willOpen
+          ? 'Ascunde paradigma completă'
+          : 'Afișează paradigma completă';
+        content.hidden = !willOpen;
+      });
+    }).catch(error => {
+      console.warn(`Nu s-a putut încărca paradigma pentru „${data.lemmaKey}”.`, error);
+    });
+  }
 
   display.querySelectorAll('[data-related-lemma]').forEach(link => {
     link.addEventListener('click', event => {
