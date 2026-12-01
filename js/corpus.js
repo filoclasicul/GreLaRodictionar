@@ -1854,7 +1854,7 @@ async function updateTextAutocomplete(query) {
   const normalizedQuery = normalizeTextSearch(query);
   textsAutocompleteList.replaceChildren();
   const selectedAuthor = getSelectedTextAuthor();
-  if (!normalizedQuery || !selectedAuthor) {
+  if (!normalizedQuery) {
     textsAutocomplete.classList.remove('active');
     return;
   }
@@ -1864,31 +1864,23 @@ async function updateTextAutocomplete(query) {
   }
   if (textsSearchInput.value !== query) return;
 
-  const suggestions = [];
-  const seen = new Set();
-  textCatalog.forEach(entry => {
-    const author = entry.author?.trim();
-    const work = entry.title?.trim();
-    if (entry.languageGroup !== selectedAuthor.languageGroup
-      || normalizeTextSearch(author) !== normalizeTextSearch(selectedAuthor.author)) {
-      return;
-    }
-
-    if (work && normalizeTextSearch(work).includes(normalizedQuery)) {
-      const key = `work\0${entry.languageGroup}\0${author}\0${work}`;
-      if (!seen.has(key)) {
-        seen.add(key);
-        suggestions.push({
-          type: 'work',
-          label: work,
-          languageGroup: entry.languageGroup,
-          author
-        });
-      }
-    }
+  const suggestions = [
+    ...(!selectedAuthor ? textCatalogSearchIndex.authors.filter(item =>
+      item.searchKey.includes(normalizedQuery)
+    ).map(item => ({ ...item, type: 'author' })) : []),
+    ...textCatalogSearchIndex.works.filter(item =>
+      item.searchKey.includes(normalizedQuery)
+      && (!selectedAuthor
+        || (item.languageGroup === selectedAuthor.languageGroup
+          && normalizeTextSearch(item.author) === normalizeTextSearch(selectedAuthor.author)))
+    ).map(item => ({ ...item, type: 'work' }))
+  ].sort((left, right) => {
+    const leftExact = normalizeTextSearch(left.label) === normalizedQuery;
+    const rightExact = normalizeTextSearch(right.label) === normalizedQuery;
+    if (leftExact !== rightExact) return leftExact ? -1 : 1;
+    if (left.type !== right.type) return left.type === 'author' ? -1 : 1;
+    return left.label.localeCompare(right.label, 'ro');
   });
-
-  suggestions.sort((left, right) => left.label.localeCompare(right.label, 'ro'));
 
   const visibleSuggestions = suggestions.slice(0, 5);
   if (!visibleSuggestions.length) {
@@ -1903,6 +1895,10 @@ async function updateTextAutocomplete(query) {
     button.className = 'texts-autocomplete-item';
     const copy = document.createElement('span');
     copy.className = 'texts-autocomplete-copy';
+    const icon = document.createElement('span');
+    icon.className = `texts-autocomplete-icon texts-autocomplete-icon-${suggestion.type}`;
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = suggestion.type === 'author' ? '👤' : '📖';
     const label = document.createElement('span');
     label.className = 'texts-autocomplete-label';
     label.textContent = suggestion.label;
@@ -1912,11 +1908,16 @@ async function updateTextAutocomplete(query) {
       author.className = 'texts-autocomplete-author';
       author.textContent = suggestion.author;
       copy.appendChild(author);
+    } else if (suggestion.type === 'author') {
+      const detail = document.createElement('span');
+      detail.className = 'texts-autocomplete-author';
+      detail.textContent = `${suggestion.workCount} ${suggestion.workCount === 1 ? 'operă' : 'opere'} · ${suggestion.languageGroup === 'gr' ? 'Greacă' : 'Latină'}`;
+      copy.appendChild(detail);
     }
     const type = document.createElement('span');
     type.className = 'texts-autocomplete-type';
-    type.textContent = suggestion.type === 'author' ? 'Autor' : 'Text';
-    button.append(copy, type);
+    type.textContent = suggestion.type === 'author' ? 'Autor' : 'Operă';
+    button.append(icon, copy, type);
     button.addEventListener('click', () => openTextSuggestion(suggestion));
     textsAutocompleteList.appendChild(button);
   });
@@ -2122,6 +2123,46 @@ function openTextSuggestion(suggestion) {
   else showWorkVolumes(suggestion.label);
 }
 
+function buildTextCatalogSearchIndex() {
+  const authors = new Map();
+  const works = new Map();
+  textCatalog.forEach(entry => {
+    const author = entry.author?.trim();
+    const title = entry.title?.trim();
+    if (author) {
+      const key = `${entry.languageGroup}\0${author}`;
+      const current = authors.get(key) || {
+        label: author,
+        languageGroup: entry.languageGroup,
+        searchKey: normalizeTextSearch(author),
+        works: new Set()
+      };
+      if (title) current.works.add(title);
+      authors.set(key, current);
+    }
+    if (author && title) {
+      const key = `${entry.languageGroup}\0${author}\0${title}`;
+      if (!works.has(key)) {
+        works.set(key, {
+          label: title,
+          author,
+          languageGroup: entry.languageGroup,
+          searchKey: normalizeTextSearch(title)
+        });
+      }
+    }
+  });
+  textCatalogSearchIndex = {
+    authors: [...authors.values()].map(item => ({
+      label: item.label,
+      languageGroup: item.languageGroup,
+      searchKey: item.searchKey,
+      workCount: item.works.size
+    })),
+    works: [...works.values()]
+  };
+}
+
 function openTextSearchMatch(entry, match, query) {
   cancelTextNavigationLoad();
   textNavigation = {
@@ -2196,14 +2237,69 @@ async function renderTextsSearchResults(query) {
     return;
   }
 
+  if (!textCatalogLoaded && !await loadTextCatalog()) return;
+  const selectedAuthor = getSelectedTextAuthor();
+  const exactAuthor = textCatalogSearchIndex.authors.find(item =>
+    normalizeTextSearch(item.label) === normalizedQuery
+      && (!selectedAuthor
+        || (item.languageGroup === selectedAuthor.languageGroup
+          && normalizeTextSearch(item.author || item.label) === normalizeTextSearch(selectedAuthor.author)))
+  );
+  if (exactAuthor) {
+    openTextSuggestion({ ...exactAuthor, type: 'author' });
+    setTextsSearchStatus('');
+    return;
+  }
+  const exactWorks = textCatalogSearchIndex.works.filter(item =>
+    normalizeTextSearch(item.label) === normalizedQuery
+  );
+  const exactWork = exactWorks.length === 1 ? exactWorks[0] : exactWorks.find(item =>
+    selectedAuthor
+      && item.languageGroup === selectedAuthor.languageGroup
+      && normalizeTextSearch(item.author) === normalizeTextSearch(selectedAuthor.author)
+  );
+  if (exactWork) {
+    openTextSuggestion({ ...exactWork, type: 'work' });
+    setTextsSearchStatus('');
+    return;
+  }
+
   const wordCount = getTextSearchWordCount(requestedQuery);
   const isPhraseSearch = wordCount >= 4;
 
   textsBrowser.hidden = true;
   textsSearchResults.hidden = false;
-  if (!textDatabaseLoaded) {
-    setTextsSearchStatus('Se caută în textele accesate…');
-    await loadTextDatabase();
+  if (!isPhraseSearch) {
+    const catalogMatches = [
+      ...textCatalogSearchIndex.authors
+        .filter(item => item.searchKey.includes(normalizedQuery))
+        .map(item => ({ ...item, type: 'author' })),
+      ...textCatalogSearchIndex.works
+        .filter(item => item.searchKey.includes(normalizedQuery))
+        .map(item => ({ ...item, type: 'work' }))
+    ].slice(0, 30);
+    catalogMatches.forEach(suggestion => {
+      const card = document.createElement('article');
+      card.className = 'texts-result-card texts-catalog-result';
+      const type = document.createElement('p');
+      type.className = 'texts-result-location';
+      type.textContent = suggestion.type === 'author'
+        ? `Autor · ${suggestion.workCount} opere · ${suggestion.languageGroup === 'gr' ? 'Greacă' : 'Latină'}`
+        : `Operă · ${suggestion.author}`;
+      const title = document.createElement('h2');
+      title.textContent = suggestion.label;
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'texts-result-open';
+      open.textContent = suggestion.type === 'author' ? 'Deschide autorul' : 'Deschide opera';
+      open.addEventListener('click', () => openTextSuggestion(suggestion));
+      card.append(type, title, open);
+      textsSearchResults.appendChild(card);
+    });
+    setTextsSearchStatus(catalogMatches.length
+      ? `${catalogMatches.length} rezultate în catalog.`
+      : 'Nu am găsit un autor sau o operă. Pentru căutare în conținut, introdu cel puțin 4 cuvinte.');
+    return;
   }
   if (requestId !== textSearchRequestId
     || window.location.hash !== '#texte'
@@ -2212,28 +2308,37 @@ async function renderTextsSearchResults(query) {
   }
   let matchCount = 0;
   const matches = [];
-  const selectedAuthor = getSelectedTextAuthor();
-  textDatabase.forEach(entry => {
+  const maxPhraseMatches = 30;
+  const candidates = textCatalog.filter(entry => {
     const workFilter = textsWorkFilter?.value.trim() || '';
     if (selectedAuthor && !(entry.languageGroup === selectedAuthor.languageGroup
-      && normalizeTextSearch(entry.author) === normalizeTextSearch(selectedAuthor.author))) return;
-    if (workFilter && normalizeTextSearch(entry.title) !== normalizeTextSearch(workFilter)) return;
-
-    if (isPhraseSearch) {
-      const phraseMatches = findTextPhraseParagraphMatches(entry, requestedQuery);
+      && normalizeTextSearch(entry.author) === normalizeTextSearch(selectedAuthor.author))) return false;
+    return !workFilter || normalizeTextSearch(entry.title) === normalizeTextSearch(workFilter);
+  });
+  let processed = 0;
+  setTextsSearchStatus(`Se caută în ${candidates.length.toLocaleString('ro-RO')} documente…`);
+  for (let index = 0; index < candidates.length; index += 8) {
+    if (requestId !== textSearchRequestId
+      || window.location.hash !== '#texte'
+      || textsSearchInput.value !== requestedQuery) return;
+    const records = await loadTextDocuments(candidates.slice(index, index + 8));
+    processed += records.length;
+    records.forEach(entry => {
+      if (matchCount >= maxPhraseMatches) return;
+      const phraseMatches = findTextPhraseParagraphMatches(entry, requestedQuery)
+        .slice(0, maxPhraseMatches - matchCount);
       if (phraseMatches.length) {
         matchCount += phraseMatches.length;
-        matches.push({ entry, phraseMatches });
+        const match = { entry, phraseMatches };
+        matches.push(match);
+        textsSearchResults.appendChild(createTextResultCard(entry, requestedQuery, phraseMatches));
       }
-      return;
+    });
+    if (processed % 80 === 0 || processed === candidates.length) {
+      setTextsSearchStatus(`Căutate ${processed.toLocaleString('ro-RO')} din ${candidates.length.toLocaleString('ro-RO')} documente…`);
     }
-
-    const searchableContent = [entry.title, entry.author || '', entry.language || '', entry.text].join(' ');
-    if (matchesTextSearch(searchableContent, requestedQuery, entry.languageGroup)) {
-      matchCount += 1;
-      matches.push({ entry, phraseMatches: [] });
-    }
-  });
+    if (matchCount >= maxPhraseMatches) break;
+  }
 
   if (!matches.length) {
     setTextsSearchStatus(isPhraseSearch
@@ -2242,11 +2347,8 @@ async function renderTextsSearchResults(query) {
     return;
   }
 
-  matches.forEach(({ entry, phraseMatches }) =>
-    textsSearchResults.appendChild(createTextResultCard(entry, requestedQuery, phraseMatches))
-  );
   setTextsSearchStatus(isPhraseSearch
-    ? `${matchCount} ${matchCount === 1 ? 'potrivire găsită' : 'potriviri găsite'} în paragrafe.`
+    ? `${matchCount >= maxPhraseMatches ? 'Primele ' : ''}${matchCount} ${matchCount === 1 ? 'potrivire găsită' : 'potriviri găsite'} în paragrafe.`
     : `${matches.length} ${matches.length === 1 ? 'rezultat găsit' : 'rezultate găsite'}.`);
 }
 
@@ -2399,6 +2501,7 @@ async function loadTextCatalog() {
 
       textCatalog = references.map(getTextCatalogEntry);
       if (!textCatalog.length) throw new Error('Manifestul de texte nu conține documente.');
+      buildTextCatalogSearchIndex();
       textCatalogLoaded = true;
       populateTextSearchFilters();
       renderAboutTextSources();

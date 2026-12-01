@@ -1165,10 +1165,10 @@ main {
 }
 
 .texts-autocomplete-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   width: 100%;
-  display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 0.75rem;
   padding: 0.75rem 0.8rem;
   border: 0;
@@ -1178,6 +1178,20 @@ main {
   font: 700 1rem var(--font-title);
   text-align: left;
   cursor: pointer;
+}
+
+.texts-autocomplete-icon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--gold-light);
+  font-size: 1rem;
+}
+
+.texts-autocomplete-icon-author {
+  color: var(--crimson);
 }
 
 .texts-autocomplete-label {
@@ -2358,6 +2372,14 @@ main {
   display: grid;
   gap: 1rem;
   margin-top: 1.25rem;
+}
+
+.texts-catalog-result {
+  cursor: default;
+}
+
+.texts-catalog-result h2 {
+  overflow-wrap: anywhere;
 }
 
 .texts-browser[hidden],

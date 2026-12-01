@@ -73,6 +73,7 @@ let textSearchRequestId = 0;
 let textCatalog = [];
 let textCatalogLoaded = false;
 let textCatalogLoadPromise = null;
+let textCatalogSearchIndex = { authors: [], works: [] };
 const textDocumentCache = new Map();
 const textDocumentLoadPromises = new Map();
 let textsDailyLoadPromise = null;
