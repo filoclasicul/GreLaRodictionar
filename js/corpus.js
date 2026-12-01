@@ -30,7 +30,7 @@ async function loadAuthorProfiles() {
 
 async function loadAuthorNamesMapping() {
   try {
-    const response = await fetch('data/authors/author_names_mapping.json', { cache: 'force-cache' });
+    const response = await fetch('data/authors/author_names_mapping.json?v=20261201-19', { cache: 'force-cache' });
     if (!response.ok) throw new Error(`Răspuns HTTP ${response.status}`);
     authorNamesMapping = await response.json();
   } catch (error) {
@@ -48,6 +48,11 @@ function getDisplayName(authorEnglish, language) {
   }
   
   return authorEnglish;
+}
+
+function getCanonicalAuthor(author, languageGroup) {
+  const language = languageGroup === 'gr' ? 'grc' : 'lat';
+  return getDisplayName(author, language) || author;
 }
 
 function completeTextExcerpt(value, preferredLimit = 280, maximumLimit = 420) {
@@ -106,6 +111,12 @@ function matchesTextTitlePrefix(title, query, languageGroup) {
   const normalizedTitle = normalizeTextSearch(title);
   return getTextSearchVariants(query, languageGroup)
     .some(variant => normalizedTitle.startsWith(variant));
+}
+
+function matchesCatalogSearch(searchKey, queryKey) {
+  if (!searchKey || !queryKey) return false;
+  return searchKey.startsWith(queryKey)
+    || searchKey.split(' ').some(word => word.startsWith(queryKey));
 }
 
 function getTextSearchWordCount(query) {
@@ -906,15 +917,22 @@ function getTextWorks(author, languageGroup = textNavigation.languageGroup) {
     .filter(entry => entry.author === author && entry.languageGroup === languageGroup)
     .map(entry => textDocumentCache.get(entry.path) || entry);
   records.forEach(entry => {
-    if (!works.has(entry.title)) works.set(entry.title, []);
-    works.get(entry.title).push(entry);
+    const key = normalizeWorkTitle(entry.title, author);
+    if (!works.has(key)) works.set(key, { title: formatWorkTitle(entry.title, author), records: [] });
+    works.get(key).records.push(entry);
   });
   const collator = new Intl.Collator(languageGroup === 'gr' ? 'el' : 'en', {
     sensitivity: 'base',
     numeric: true
   });
-  const workEntries = [...works.entries()]
-    .map(([title, records]) => ({ title, records }));
+  const sourcePriority = path => /^perseus_/.test(path) ? 0
+    : path.startsWith('texte_greaca/1_') || path.startsWith('texte_latina/2_') ? 1
+      : path.startsWith('texte_greaca/3_') || path.startsWith('texte_latina/4_') ? 2
+        : 3;
+  const workEntries = [...works.values()].map(work => ({
+    ...work,
+    records: selectPreferredWorkRecords(work.records, sourcePriority)
+  }));
   const favoriteByTitle = new Map(workEntries.map(work => [
     work.title,
     isTextFavorite(createTextFavorite('work', {
@@ -930,6 +948,71 @@ function getTextWorks(author, languageGroup = textNavigation.languageGroup) {
     if (leftFavorite !== rightFavorite) return leftFavorite ? -1 : 1;
     return collator.compare(left.title, right.title);
   });
+}
+
+function normalizeWorkTitle(title, author = '') {
+  let normalized = normalizeTextSearch(title)
+    .replace(/^(?:p ovidius naso|ovid)\s+/u, '');
+  const authorKey = normalizeTextAuthorIdentity(author);
+  if (authorKey === 'publius ovidius naso') {
+    const ovidAliases = {
+      epistulae: 'heroides',
+      heroides: 'heroides',
+      amor1: 'amores',
+      amor2: 'amores',
+      amor3: 'amores'
+    };
+    normalized = ovidAliases[normalized] || normalized;
+  }
+  const aliases = [
+    [/^amor\d*$/u, 'amores'],
+    [/^artis\d*$/u, 'ars amatoria'],
+    [/^fasti\d*$/u, 'fasti'],
+    [/^ponti?\d*$/u, 'ex ponto'],
+    [/^trist\d*$/u, 'tristia']
+  ];
+  const alias = aliases.find(([pattern]) => pattern.test(normalized));
+  if (alias) normalized = alias[1];
+  return normalized
+    .replace(/\.+$/u, '')
+    .replace(/\b(?:part|parts|book|books|liber|libri|vol|volume)\s*[\w. -]+$/iu, '')
+    .replace(/[_.-]+(?:\d+[a-z]?)(?:[-–]\d+[a-z]?)?$/iu, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\.+$/u, '')
+    .trim();
+}
+
+function formatWorkTitle(title, author = '') {
+  if (normalizeTextAuthorIdentity(author) === 'publius ovidius naso') {
+    const normalized = normalizeTextSearch(title).replace(/^ovid\s+/u, '');
+    if (normalized === 'epistulae' || normalized === 'heroides') return 'Heroides';
+    if (/^amor\d*$/u.test(normalized)) return 'Amores';
+    if (/^artis\d*$/u.test(normalized)) return 'Ars Amatoria';
+    if (/^fasti\d*$/u.test(normalized)) return 'Fasti';
+  }
+  return String(title)
+    .replace(/^Ovid\s+/iu, '')
+    .replace(/^Amor\d+$/iu, 'Amores')
+    .replace(/^Artis\d+$/iu, 'Ars Amatoria')
+    .replace(/^Fasti\d+$/iu, 'Fasti')
+    .replace(/^Trist\d+$/iu, 'Tristia')
+    .replace(/[_.-]+part\s*\.?\s*\d+(?:[._-].*)?$/iu, '')
+    .replace(/[_.-]+\d+(?:[._-]\d+)*$/u, '')
+    .replace(/_/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim() || title;
+}
+
+function selectPreferredWorkRecords(records, sourcePriority) {
+  const ordered = records.slice().sort((left, right) =>
+    sourcePriority(left.path) - sourcePriority(right.path)
+    || String(left.volume).localeCompare(String(right.volume), 'en', { numeric: true })
+    || left.path.localeCompare(right.path, 'ro'));
+  const tiers = ordered.map(record => sourcePriority(record.path));
+  const bestTier = Math.min(...tiers);
+  return bestTier < 3
+    ? ordered.filter(record => sourcePriority(record.path) === bestTier)
+    : ordered;
 }
 
 function getTextVolumes(records) {
@@ -1109,7 +1192,9 @@ function showAuthorWorks(author) {
 async function showWorkVolumes(work) {
   const requestId = ++textNavigationLoadId;
   textNavigationLoading = true;
-  textNavigation.work = work;
+  const resolvedWork = getTextWorks(textNavigation.author, textNavigation.languageGroup)
+    .find(item => normalizeWorkTitle(item.title) === normalizeWorkTitle(work));
+  textNavigation.work = resolvedWork?.title || work;
   textNavigation.volume = '';
   textNavigation.level = 'volumes';
   activeTextChapter = null;
@@ -1130,7 +1215,7 @@ async function showWorkVolumes(work) {
   }
 
   const selectedWork = getTextWorks(textNavigation.author, textNavigation.languageGroup)
-    .find(item => item.title === work);
+    .find(item => item.title === textNavigation.work);
   const volumes = getTextVolumes(selectedWork?.records || []);
   if (volumes.length === 1) {
     showVolumeChapters(volumes[0].key, true);
@@ -2038,7 +2123,7 @@ async function openTextFavorite(favorite) {
   const workReferences = textCatalog.filter(entry =>
     entry.languageGroup === favorite.languageGroup
     && entry.author === favorite.author
-    && entry.title === favorite.work
+    && normalizeWorkTitle(entry.title) === normalizeWorkTitle(favorite.work)
   );
   const loadedRecords = await loadTextDocuments(workReferences);
   if (!loadedRecords.length) {
@@ -2110,10 +2195,10 @@ async function updateTextAutocomplete(query) {
 
   const suggestions = [
     ...(!selectedAuthor ? textCatalogSearchIndex.authors.filter(item =>
-      item.searchKey.includes(normalizedQuery)
+      matchesCatalogSearch(item.searchKey, normalizedQuery)
     ).map(item => ({ ...item, type: 'author' })) : []),
     ...textCatalogSearchIndex.works.filter(item =>
-      item.searchKey.includes(normalizedQuery)
+      matchesCatalogSearch(item.searchKey, normalizedQuery)
       && (!selectedAuthor
         || (item.languageGroup === selectedAuthor.languageGroup
           && normalizeTextSearch(item.author) === normalizeTextSearch(selectedAuthor.author)))
@@ -2176,6 +2261,14 @@ function unifyTextCatalogAuthors() {
   const canonicalAuthors = new Map();
   textCatalog.forEach(entry => {
     if (!entry.author) return;
+    let canonicalDisplay = getCanonicalAuthor(entry.author, entry.languageGroup);
+    if (entry.languageGroup === 'lat'
+      && entry.author === 'Seneca'
+      && entry.path.startsWith('texte_latina/5_latin_library_txt/')
+      && /(?:^|\\.)(?:contr\\d*|suasoriae|fragmenta)$/i.test(entry.path.replace(/\.json$/i, ''))) {
+      canonicalDisplay = 'Marcus Annaeus Seneca (Seneca Maior)';
+    }
+    entry.author = canonicalDisplay;
     const key = `${entry.languageGroup}\0${normalizeTextAuthorIdentity(entry.author)}`;
     const displayAuthor = canonicalAuthors.get(key);
     if (!displayAuthor) canonicalAuthors.set(key, entry.author);
@@ -2533,10 +2626,10 @@ async function renderTextsSearchResults(query) {
   if (!isPhraseSearch) {
     const catalogMatches = [
       ...textCatalogSearchIndex.authors
-        .filter(item => item.searchKey.includes(normalizedQuery))
+        .filter(item => matchesCatalogSearch(item.searchKey, normalizedQuery))
         .map(item => ({ ...item, type: 'author' })),
       ...textCatalogSearchIndex.works
-        .filter(item => item.searchKey.includes(normalizedQuery))
+        .filter(item => matchesCatalogSearch(item.searchKey, normalizedQuery))
         .map(item => ({ ...item, type: 'work' }))
     ].slice(0, 30);
     catalogMatches.forEach(suggestion => {
