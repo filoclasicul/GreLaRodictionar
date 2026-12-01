@@ -2347,6 +2347,48 @@ main {
   text-justify: inter-word;
 }
 
+.texts-chapter-segment {
+  display: grid;
+  grid-template-columns: minmax(8rem, auto) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.7rem;
+  scroll-margin-top: 6rem;
+}
+
+.texts-segment-reference {
+  position: sticky;
+  top: 5.25rem;
+  display: inline-block;
+  max-width: 13rem;
+  padding: 0.18rem 0.45rem;
+  border: 1px solid var(--border-accent);
+  border-radius: 7px;
+  background: var(--gold-light);
+  color: var(--crimson);
+  font: 700 0.74rem/1.35 var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.texts-segment-text {
+  min-width: 0;
+}
+
+.texts-segment-cite {
+  padding: 0.22rem 0.45rem;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font: 600 0.7rem var(--font-body);
+  cursor: pointer;
+}
+
+.texts-segment-cite:hover,
+.texts-segment-cite:focus-visible {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
 .texts-chapter-text p + p {
   margin-top: 1rem;
 }
@@ -2689,6 +2731,17 @@ main {
 }
 
 @media (max-width: 640px) {
+  .texts-chapter-segment {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .texts-segment-reference {
+    position: static;
+    grid-column: 1 / -1;
+    max-width: none;
+    justify-self: start;
+  }
+
   .page-layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "content";

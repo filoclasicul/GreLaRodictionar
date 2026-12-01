@@ -113,11 +113,26 @@ function getTextSearchWordCount(query) {
 }
 
 function findTextPhraseParagraphMatches(entry, query) {
-  if (getTextSearchWordCount(query) < 4) return [];
+  const referenceQuery = isTextReferenceQuery(query);
+  if (!referenceQuery && getTextSearchWordCount(query) < 4) return [];
 
   const variants = getTextSearchVariants(query, entry.languageGroup);
   const matches = [];
   entry.chapters.forEach(chapter => {
+    if (referenceQuery && Array.isArray(chapter.segments)) {
+      chapter.segments.forEach((segment, segmentIndex) => {
+        const normalizedReference = normalizeTextSearch(segment.search || segment.label || '');
+        if (variants.some(variant => normalizedReference.includes(variant))) {
+          matches.push({
+            chapter,
+            paragraph: segment.text,
+            paragraphIndex: segmentIndex,
+            reference: segment.label
+          });
+        }
+      });
+      return;
+    }
     chapter.paragraphs.forEach((paragraph, paragraphIndex) => {
       const normalizedParagraph = normalizeTextSearch(paragraph);
       if (variants.some(variant => normalizedParagraph.includes(variant))) {
@@ -130,6 +145,13 @@ function findTextPhraseParagraphMatches(entry, query) {
     });
   });
   return matches;
+}
+
+function isTextReferenceQuery(query) {
+  const value = normalizeTextSearch(query);
+  return /\b(stephanus|bekker|pagina?|capitol|sectiune|subsectiune|paragraf|vers|linia|linea|card)\b/.test(value)
+    || /\b\d{2,4}[a-z]\b/.test(value)
+    || /^§\s*\d/.test(String(query).trim());
 }
 
 function validateTextDatabase(data) {
@@ -206,10 +228,24 @@ function loadTeiText(reference, content) {
     || root.getElementsByTagName(localName)[0]
     || null;
   const elementText = element => element?.textContent?.replace(/\s+/g, ' ').trim() || '';
-  const cleanTextContent = element => {
+  const prepareCleanTeiClone = (element, preserveMarkers = false) => {
     if (!element) return '';
     const clone = element.cloneNode(true);
-    clone.querySelectorAll('note, pb, milestone, gap, del, ref, bibl, desc')
+    const markerNodes = preserveMarkers
+      ? Array.from(clone.querySelectorAll('milestone, pb, lb'))
+      : [];
+    const markerTokens = markerNodes.map((marker, index) => {
+      const metadata = {
+        tag: marker.localName || marker.tagName.toLowerCase(),
+        unit: marker.getAttribute('unit') || '',
+        subtype: marker.getAttribute('subtype') || '',
+        resp: marker.getAttribute('resp') || '',
+        n: marker.getAttribute('n') || marker.getAttribute('xml:id') || ''
+      };
+      marker.replaceWith(document.createTextNode(`\uE000${index}\uE001`));
+      return metadata;
+    });
+    clone.querySelectorAll(`note, ${preserveMarkers ? '' : 'pb, milestone, '}gap, del, ref, bibl, desc`)
       .forEach(unwanted => unwanted.remove());
     clone.querySelectorAll('app')
       .forEach(appElement => {
@@ -236,7 +272,138 @@ function loadTeiText(reference, content) {
           number.replaceWith(document.createTextNode(value));
         }
       });
-    return clone.textContent.replace(/\s+/g, ' ').trim();
+    return { clone, markerTokens };
+  };
+  const cleanTextContent = element => {
+    if (!element) return '';
+    return prepareCleanTeiClone(element).clone.textContent.replace(/\s+/g, ' ').trim();
+  };
+  const referenceLabels = {
+    stephpage: 'Stephanus',
+    casaubonpage: 'Casaubon',
+    reiskpage: 'Reiske',
+    chapter: 'Capitol',
+    altchapter: 'Capitol alternativ',
+    section: 'Secțiune',
+    subsection: 'Subsecțiune',
+    paragraph: 'Paragraf',
+    verse: 'Vers',
+    line: 'Linia',
+    tlnum: 'Linia',
+    lineno: 'Linia',
+    loebline: 'Linia Loeb',
+    altline: 'Linia alt.',
+    book: 'Carte',
+    part: 'Parte',
+    fragment: 'Fragment',
+    page: 'Pagina',
+    card: 'Card',
+    entry: 'Intrare'
+  };
+  const markerReference = marker => {
+    const unit = (marker.unit || '').trim();
+    const number = (marker.n || '').trim();
+    if (marker.tag === 'lb' && number) return { key: 'line', label: 'Linia', value: number };
+    if (marker.tag === 'pb' && number) {
+      return { key: 'page', label: 'Pagina', value: number.replace(/^p[.:]?\s*/i, '') };
+    }
+    if (!number) return null;
+    const normalizedUnit = unit.toLowerCase();
+    const isBekker = /bekker/i.test(marker.resp || '') || normalizedUnit === 'bekker_page';
+    const isStephanus = /stephanus|stephan/i.test(marker.resp || '')
+      || normalizedUnit.includes('steph');
+    if (isBekker) return { key: 'bekker', label: 'Bekker', value: number };
+    if (isStephanus) return { key: 'stephanus', label: 'Stephanus', value: number };
+    const label = referenceLabels[unit] || referenceLabels[normalizedUnit] || unit.replace(/[_-]+/g, ' ');
+    return { key: normalizedUnit || marker.tag, label: label || marker.tag, value: number };
+  };
+  const structuralReferences = element => {
+    const references = [];
+    let parent = element;
+    while (parent && parent !== body) {
+      if (parent !== element && (parent.localName === 'div' || parent.tagName === 'div')) {
+        const subtype = parent.getAttribute('subtype') || '';
+        const number = parent.getAttribute('n') || '';
+        const label = referenceLabels[subtype] || referenceLabels[subtype.toLowerCase()];
+        if (number && label) references.unshift({ key: subtype.toLowerCase(), label, value: number });
+      }
+      parent = parent.parentElement;
+    }
+    return references;
+  };
+  const mergeReferences = references => {
+    const merged = new Map();
+    references.filter(Boolean).forEach(reference => {
+      merged.set(reference.key, reference);
+    });
+    return [...merged.values()].filter(reference => reference.value);
+  };
+  const extractSegmentedElements = (root, elements = null) => {
+    const markerState = new Map();
+    const segments = [];
+    const processElement = element => {
+      const structural = structuralReferences(element);
+      const { clone, markerTokens } = prepareCleanTeiClone(element, true);
+      const text = clone.textContent || '';
+      const pieces = text.split(/\uE000(\d+)\uE001/g);
+      let buffer = '';
+      const flush = () => {
+        const normalized = buffer.replace(/\s+/g, ' ').trim();
+        if (normalized) {
+          const references = mergeReferences([...markerState.values(), ...structural]);
+          const label = references.map(reference => `${reference.label} ${reference.value}`).join(' · ');
+          segments.push({
+            text: normalized,
+            references,
+            label,
+            search: references.map(reference => `${reference.label} ${reference.value}`).join(' ')
+          });
+        }
+        buffer = '';
+      };
+      pieces.forEach((piece, index) => {
+        if (index % 2 === 0) {
+          buffer += piece;
+          return;
+        }
+        flush();
+        const marker = markerTokens[Number(piece)];
+        if (!marker) return;
+        const reference = markerReference(marker)
+          || (marker.tag === 'pb' ? { key: 'page', label: 'Pagina', value: marker.n } : null);
+        if (reference) markerState.set(reference.key, reference);
+      });
+      flush();
+    };
+    if (elements) {
+      elements.forEach(processElement);
+      return segments;
+    }
+
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+    let node = walker.nextNode();
+    while (node) {
+      const localName = node.localName || node.tagName.toLowerCase();
+      const enclosingContent = node.parentElement?.closest('p, l');
+      if ((localName === 'p' || localName === 'l') && !enclosingContent) {
+        processElement(node);
+      } else if (!enclosingContent && ['milestone', 'pb', 'lb'].includes(localName)) {
+        const reference = markerReference({
+          tag: localName,
+          unit: node.getAttribute('unit') || '',
+          subtype: node.getAttribute('subtype') || '',
+          resp: node.getAttribute('resp') || '',
+          n: node.getAttribute('n') || node.getAttribute('xml:id') || ''
+        }) || (localName === 'pb'
+          ? { key: 'page', label: 'Pagina', value: node.getAttribute('n') || '' }
+          : localName === 'lb'
+            ? { key: 'line', label: 'Linia', value: node.getAttribute('n') || '' }
+            : null);
+        if (reference?.value) markerState.set(reference.key, reference);
+      }
+      node = walker.nextNode();
+    }
+    return segments;
   };
 
   const textElement = firstElement(xml, 'text');
@@ -275,21 +442,15 @@ function loadTeiText(reference, content) {
       return !hasChildChapter && hasTextContent(section);
     })
     .map((section, index) => {
-      const chapterParagraphs = allElements(section, 'p')
-        .map(cleanTextContent)
-        .filter(Boolean);
-      const chapterLines = chapterParagraphs.length
-        ? []
-        : allElements(section, 'l')
-          .map(cleanTextContent)
-          .filter(Boolean);
+      const segments = extractSegmentedElements(section);
+      const chapterText = segments.map(segment => segment.text);
       const heading = Array.from(section.children)
         .find(child => child.localName === 'head');
-      const chapterText = chapterParagraphs.length ? chapterParagraphs : chapterLines;
       return {
         number: String(index + 1),
         heading: heading ? cleanTextContent(heading) : '',
         paragraphs: chapterText,
+        segments,
         text: chapterText.join('\n\n')
       };
     })
@@ -310,14 +471,15 @@ function loadTeiText(reference, content) {
       const endParagraph = nextMilestone
         ? paragraphElements.findIndex(paragraph => paragraph.contains(nextMilestone))
         : paragraphElements.length;
-      const chapterParagraphs = paragraphElements
-        .slice(startParagraph >= 0 ? startParagraph : 0, endParagraph > startParagraph ? endParagraph : paragraphElements.length)
-        .map(cleanTextContent)
-        .filter(Boolean);
+      const selectedParagraphs = paragraphElements
+        .slice(startParagraph >= 0 ? startParagraph : 0, endParagraph > startParagraph ? endParagraph : paragraphElements.length);
+      const segments = extractSegmentedElements(null, selectedParagraphs);
+      const chapterParagraphs = segments.map(segment => segment.text);
       return {
         number,
         heading: '',
         paragraphs: chapterParagraphs,
+        segments,
         text: chapterParagraphs.join('\n\n')
       };
     }).filter(chapter => chapter.text);
@@ -340,21 +502,15 @@ function loadTeiText(reference, content) {
           return !nestedInDivision && hasTextContent(section);
         })
         .map(section => {
-          const sectionParagraphs = allElements(section, 'p')
-            .map(cleanTextContent)
-            .filter(Boolean);
-          const sectionLines = sectionParagraphs.length
-            ? []
-            : allElements(section, 'l')
-              .map(cleanTextContent)
-              .filter(Boolean);
+          const segments = extractSegmentedElements(section);
           const heading = Array.from(section.children)
             .find(child => child.localName === 'head');
-          const chapterText = sectionParagraphs.length ? sectionParagraphs : sectionLines;
+          const chapterText = segments.map(segment => segment.text);
           return {
             number: section.getAttribute('n'),
             heading: heading ? cleanTextContent(heading) : '',
             paragraphs: chapterText,
+            segments,
             text: chapterText.join('\n\n')
           };
         })
@@ -379,18 +535,11 @@ function loadTeiText(reference, content) {
       }, new Map());
       chapters = numberedCandidates
         .map((section, index) => {
-          const chapterParagraphs = allElements(section, 'p')
-            .map(cleanTextContent)
-            .filter(Boolean);
-          const chapterLines = chapterParagraphs.length
-            ? []
-            : allElements(section, 'l')
-              .map(cleanTextContent)
-              .filter(Boolean);
+          const segments = extractSegmentedElements(section);
           const heading = Array.from(section.children)
             .find(child => child.localName === 'head');
           const headingText = heading ? cleanTextContent(heading) : '';
-          const chapterText = chapterParagraphs.length ? chapterParagraphs : chapterLines;
+          const chapterText = segments.map(segment => segment.text);
           const sourceNumber = section.getAttribute('n');
           return {
             number: numberedLabelCounts.get(sourceNumber) > 1
@@ -398,6 +547,7 @@ function loadTeiText(reference, content) {
               : sourceNumber,
             heading: headingText,
             paragraphs: chapterText,
+            segments,
             text: chapterText.join('\n\n')
           };
         })
@@ -406,15 +556,10 @@ function loadTeiText(reference, content) {
   }
 
   if (!chapters.length) {
-    const paragraphs = allElements(body, 'p')
-      .map(cleanTextContent)
-      .filter(Boolean);
-    const lines = allElements(body, 'l')
-      .map(cleanTextContent)
-      .filter(Boolean);
-    const fallbackContent = paragraphs.length ? paragraphs : lines;
+    const fallbackSegments = extractSegmentedElements(body);
+    const fallbackContent = fallbackSegments.map(segment => segment.text);
     if (fallbackContent.length) {
-      chapters = [{ number: '1', heading: '', paragraphs: fallbackContent, text: fallbackContent.join('\n\n') }];
+      chapters = [{ number: '1', heading: '', paragraphs: fallbackContent, segments: fallbackSegments, text: fallbackContent.join('\n\n') }];
     }
   }
   const chapterNumberCounts = chapters.reduce((counts, chapter) => {
@@ -481,10 +626,21 @@ function parseJsonText(reference, data) {
     const paragraphs = chapter.paragraphs === undefined
       ? splitText(chapter.text)
       : normalizeParagraphs(chapter.paragraphs, `Paragrafele capitolului ${index + 1}`);
+    const segments = Array.isArray(chapter.segments)
+      ? chapter.segments.filter(segment => segment && typeof segment.text === 'string')
+        .map(segment => ({
+          text: segment.text.trim(),
+          references: Array.isArray(segment.references) ? segment.references : [],
+          label: typeof segment.label === 'string' ? segment.label.trim() : '',
+          search: typeof segment.search === 'string' ? segment.search.trim() : ''
+        }))
+        .filter(segment => segment.text)
+      : [];
     return {
       number: String(chapter.number || index + 1),
       heading: typeof chapter.heading === 'string' ? chapter.heading.trim() : '',
       paragraphs,
+      segments,
       text: paragraphs.join('\n\n')
     };
   };
@@ -566,7 +722,9 @@ function createTextResultCard(entry, query, phraseMatches = []) {
     phraseMatches.forEach(match => {
       const location = document.createElement('p');
       location.className = 'texts-result-location';
-      location.textContent = `Volumul ${entry.volume} · Capitolul ${match.chapter.number} · Paragraful ${match.paragraphIndex + 1}`;
+      location.textContent = match.reference
+        ? `Volumul ${entry.volume} · Capitolul ${match.chapter.number} · ${match.reference}`
+        : `Volumul ${entry.volume} · Capitolul ${match.chapter.number} · Segmentul ${match.paragraphIndex + 1}`;
 
       const excerpt = document.createElement('p');
       excerpt.className = 'texts-result-excerpt texts-result-phrase';
@@ -1308,13 +1466,44 @@ function renderTextChapter() {
 
   const chapterText = document.createElement('div');
   chapterText.className = 'texts-chapter-text';
-  chapter.paragraphs.forEach((text, paragraphIndex) => {
+  const renderedSegments = Array.isArray(chapter.segments) && chapter.segments.length
+    ? chapter.segments
+    : chapter.paragraphs.map(text => ({ text, label: '', references: [], search: '' }));
+  renderedSegments.forEach((segment, paragraphIndex) => {
     const paragraph = document.createElement('p');
-    paragraph.textContent = text;
+    paragraph.className = 'texts-chapter-segment';
+    if (segment.label) {
+      const reference = document.createElement('span');
+      reference.className = 'texts-segment-reference';
+      reference.textContent = segment.label;
+      reference.title = `Reper: ${segment.label}`;
+      paragraph.appendChild(reference);
+    }
+    const text = document.createElement('span');
+    text.className = 'texts-segment-text';
+    text.textContent = segment.text;
+    paragraph.appendChild(text);
+    if (segment.label) {
+      const cite = document.createElement('button');
+      cite.className = 'texts-segment-cite';
+      cite.type = 'button';
+      cite.textContent = 'Citează';
+      cite.addEventListener('click', async () => {
+        const citation = `${record.author}, ${record.title}, ${segment.label} (${sourceLink.href}).`;
+        try {
+          await navigator.clipboard.writeText(citation);
+          cite.textContent = 'Copiat';
+          window.setTimeout(() => { cite.textContent = 'Citează'; }, 1200);
+        } catch {
+          setTextsSearchStatus('Citarea nu a putut fi copiată în clipboard.', 'error');
+        }
+      });
+      paragraph.appendChild(cite);
+    }
     if (activeTextChapter.searchParagraphIndex === paragraphIndex) {
       paragraph.classList.add('texts-search-hit');
     }
-    linkifyTextWords(paragraph, record.languageGroup);
+    linkifyTextWords(text, record.languageGroup);
     chapterText.appendChild(paragraph);
   });
 
@@ -1358,9 +1547,12 @@ function renderTextBrowser() {
         .filter(entry => entry.languageGroup === group.id)
         .map(entry => entry.author));
       const authorCount = authors.size;
+      const documentCount = textCatalog.filter(entry => entry.languageGroup === group.id).length;
       const card = createTextBrowseCard(
         group.label,
-        authorCount ? `${authorCount} ${authorCount === 1 ? 'autor' : 'autori'}` : group.description,
+        authorCount
+          ? `${authorCount.toLocaleString('ro-RO')} ${authorCount === 1 ? 'autor' : 'autori'} · ${documentCount.toLocaleString('ro-RO')} documente`
+          : group.description,
         () => showTextAuthors(group.id),
         { icon: group.icon }
       );
@@ -1420,7 +1612,7 @@ function renderTextBrowser() {
         const displayName = getDisplayName(author, textNavigation.languageGroup === 'gr' ? 'grc' : 'lat');
         const authorCard = createTextBrowseCard(
           displayName || 'Autor necunoscut',
-          `${workCount} ${workCount === 1 ? 'operă' : 'opere'}`,
+          `${workCount.toLocaleString('ro-RO')} ${workCount === 1 ? 'operă' : 'opere'} · ${records.length.toLocaleString('ro-RO')} documente`,
           () => showAuthorWorks(author),
           {
             ...(profile ? {
@@ -1924,6 +2116,21 @@ async function updateTextAutocomplete(query) {
   textsAutocomplete.classList.add('active');
 }
 
+function normalizeTextAuthorIdentity(author) {
+  return normalizeTextSearch(author).replace(/\s+/g, ' ');
+}
+
+function unifyTextCatalogAuthors() {
+  const canonicalAuthors = new Map();
+  textCatalog.forEach(entry => {
+    if (!entry.author) return;
+    const key = `${entry.languageGroup}\0${normalizeTextAuthorIdentity(entry.author)}`;
+    const displayAuthor = canonicalAuthors.get(key);
+    if (!displayAuthor) canonicalAuthors.set(key, entry.author);
+    else entry.author = displayAuthor;
+  });
+}
+
 function getSelectedTextAuthor() {
   const latinAuthorDisplay = textsLatinAuthorFilter?.value.trim() || '';
   const greekAuthorDisplay = textsGreekAuthorFilter?.value.trim() || '';
@@ -2140,6 +2347,7 @@ function buildTextCatalogSearchIndex() {
       if (title) current.works.add(title);
       authors.set(key, current);
     }
+
     if (author && title) {
       const key = `${entry.languageGroup}\0${author}\0${title}`;
       if (!works.has(key)) {
@@ -2265,7 +2473,8 @@ async function renderTextsSearchResults(query) {
   }
 
   const wordCount = getTextSearchWordCount(requestedQuery);
-  const isPhraseSearch = wordCount >= 4;
+  const referenceSearch = isTextReferenceQuery(requestedQuery);
+  const isPhraseSearch = referenceSearch || wordCount >= 4;
 
   textsBrowser.hidden = true;
   textsSearchResults.hidden = false;
@@ -2315,6 +2524,12 @@ async function renderTextsSearchResults(query) {
       && normalizeTextSearch(entry.author) === normalizeTextSearch(selectedAuthor.author))) return false;
     return !workFilter || normalizeTextSearch(entry.title) === normalizeTextSearch(workFilter);
   });
+  if (referenceSearch && !selectedAuthor && !textsWorkFilter?.value.trim()) {
+    setTextsSearchStatus('Pentru un reper precis, selectează autorul sau opera; astfel căutarea pornește din colecția corectă.');
+    textsBrowser.hidden = false;
+    textsSearchResults.hidden = true;
+    return;
+  }
   let processed = 0;
   setTextsSearchStatus(`Se caută în ${candidates.length.toLocaleString('ro-RO')} documente…`);
   for (let index = 0; index < candidates.length; index += 8) {
@@ -2501,6 +2716,7 @@ async function loadTextCatalog() {
 
       textCatalog = references.map(getTextCatalogEntry);
       if (!textCatalog.length) throw new Error('Manifestul de texte nu conține documente.');
+      unifyTextCatalogAuthors();
       buildTextCatalogSearchIndex();
       textCatalogLoaded = true;
       populateTextSearchFilters();
