@@ -79,6 +79,7 @@ const textDocumentLoadPromises = new Map();
 let textsDailyLoadPromise = null;
 let textsDailyLoaded = false;
 const previousTextSelections = { gr: '', lat: '' };
+const previousTextExcerptLengths = { gr: 0, lat: 0 };
 const textLanguageGroups = [
   {
     id: 'gr',

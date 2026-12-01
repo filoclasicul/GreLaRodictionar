@@ -2103,6 +2103,14 @@ main {
   text-justify: inter-word;
 }
 
+.daily-text-card {
+  min-height: 14.25rem;
+}
+
+.daily-text-card .daily-selection-quote {
+  min-height: 7.75rem;
+}
+
 .daily-text-link {
   width: 100%;
   padding: 0;
@@ -4258,6 +4266,11 @@ footer {
   .daily-selection-card {
     min-height: 11.5rem;
     padding: 1rem 1rem 3.35rem;
+  }
+
+  .daily-text-card,
+  .daily-text-card .daily-selection-quote {
+    min-height: auto;
   }
 
   .daily-selection-table {

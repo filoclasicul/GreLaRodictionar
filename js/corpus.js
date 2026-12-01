@@ -61,13 +61,14 @@ function completeTextExcerpt(value, preferredLimit = 280, maximumLimit = 420) {
   if (Array.from(text).length <= preferredLimit) return text;
 
   const punctuation = /[.!?;··](?:["”»'\)]*)?(?:\s|$)/gu;
+  const minimumPunctuationEnd = Math.min(preferredLimit, maximumLimit) * 0.65;
   let match;
   let closestMatch = null;
   let closestDistance = Infinity;
 
   while ((match = punctuation.exec(text)) !== null) {
     const end = punctuation.lastIndex;
-    if (end <= maximumLimit) {
+    if (end >= minimumPunctuationEnd && end <= maximumLimit) {
       const distance = Math.abs(end - preferredLimit);
       if (distance < closestDistance) {
         closestMatch = end;
@@ -82,6 +83,60 @@ function completeTextExcerpt(value, preferredLimit = 280, maximumLimit = 420) {
   const excerpt = Array.from(text).slice(0, preferredLimit).join('');
   const lastSpace = excerpt.lastIndexOf(' ');
   return `${excerpt.slice(0, lastSpace > preferredLimit * 0.65 ? lastSpace : preferredLimit).trimEnd()}…`;
+}
+
+function normalizeDailyExcerpt(value) {
+  return String(value ?? '')
+    .replace(/<[^>]+>/gu, ' ')
+    .replace(/\{[^{}]+\}/gu, ' ')
+    .replace(/^\s*(?:(?:\[[^\]]+\])|(?:(?:\d+|[IVXLCDM]+)\s*[.)]))\s*/u, '')
+    .replace(/^\s*(?:(?:\[[^\]]+\])|(?:(?:\d+|[IVXLCDM]+)\s*[.)]))\s*/u, '')
+    .replace(/^\s*\d{1,3}\s+(?=\p{Lu})/u, '')
+    .replace(/^\s*(?:CAPUT|LIBER|BOOK|CHAPTER|SECTIO|SECTION)\s+[IVXLCDM\d]+\s*[:.-]?\s*/iu, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isUsableDailyExcerpt(value) {
+  const text = normalizeDailyExcerpt(value);
+  const length = Array.from(text).length;
+  const letters = (text.match(/[\p{L}\p{M}]/gu) || []).length;
+  const words = (text.match(/[\p{L}\p{M}]+(?:[’'][\p{L}\p{M}]+)*/gu) || []).length;
+  const clean = isCleanDailyExcerptChunk(text);
+  return length >= 150
+    && length <= 520
+    && words >= 16
+    && letters >= 70
+    && clean;
+}
+
+function isCleanDailyExcerptChunk(value) {
+  const text = normalizeDailyExcerpt(value);
+  const length = Array.from(text).length;
+  const letters = (text.match(/[\p{L}\p{M}]/gu) || []).length;
+  const upper = (text.match(/\p{Lu}/gu) || []).length;
+  const looksLikeHeading = /^(?:CAPUT|LIBER|SECTIO|SECTION|BOOK|CHAPTER|INCIPIT|EXPLICIT|THE LATIN LIBRARY)\b/iu.test(text)
+    || /^[IVXLCDM\d]+[.)-]\s*[A-ZΑ-Ω][^.]{0,45}$/u.test(text)
+    || /^(?:[A-ZȚȘĂÎÂΑ-Ω][A-ZȚȘĂÎÂΑ-Ω\d\s,.:;()'-]{8,})$/u.test(text)
+    || (upper / Math.max(letters, 1) > 0.55 && length < 180);
+  return length > 0
+    && letters >= 15
+    && !looksLikeHeading
+    && !/^(?:www\.|https?:\/\/|the latin library$)/iu.test(text);
+}
+
+function buildDailyExcerpt(paragraphs, startIndex) {
+  const chunks = [];
+  let length = 0;
+  for (let index = startIndex; index < paragraphs.length && chunks.length < 3; index += 1) {
+    const text = normalizeDailyExcerpt(paragraphs[index]);
+    if (!isCleanDailyExcerptChunk(text)) continue;
+    chunks.push(text);
+    length += Array.from(text).length;
+    if (length >= 220 || length > 360) break;
+  }
+  const joined = chunks.join(' ');
+  return isUsableDailyExcerpt(joined) ? joined : '';
 }
 
 function normalizeTextSearch(value) {
@@ -2948,7 +3003,12 @@ async function chooseRandomTextExcerpt(languageGroup) {
 
   let lastError = null;
   const remainingReferences = [...references];
-  while (remainingReferences.length) {
+  let attempts = 0;
+  let closestCandidate = null;
+  const otherLanguage = languageGroup === 'gr' ? 'lat' : 'gr';
+  const targetLength = previousTextExcerptLengths[otherLanguage] || 260;
+  while (remainingReferences.length && attempts < 10) {
+    attempts += 1;
     const reference = randomItem(remainingReferences);
     remainingReferences.splice(remainingReferences.indexOf(reference), 1);
     let document;
@@ -2960,25 +3020,60 @@ async function chooseRandomTextExcerpt(languageGroup) {
       continue;
     }
 
-    const paragraphs = document.chapters.flatMap(chapter =>
-      chapter.paragraphs
-        .filter(paragraph => paragraph.trim())
-        .map(paragraph => ({ paragraph, chapter }))
-    );
-    if (!paragraphs.length) continue;
+    const candidates = document.chapters.flatMap(chapter => {
+      const paragraphs = chapter.paragraphs
+        .map(paragraph => normalizeDailyExcerpt(paragraph))
+        .filter(Boolean);
+      return paragraphs.map((paragraph, paragraphIndex) => ({
+        paragraph,
+        chapter,
+        record: document,
+        text: buildDailyExcerpt(paragraphs, paragraphIndex)
+      })).filter(candidate => candidate.text
+        && `${document.path}:${chapter.number}:${candidate.text}` !== previousTextSelections[languageGroup]);
+    });
+    if (!candidates.length) continue;
 
-    const options = paragraphs.filter(({ paragraph, chapter }) =>
-      `${document.path}:${chapter.number}:${paragraph}` !== previousTextSelections[languageGroup]
-    );
-    const selected = randomItem(options.length ? options : paragraphs);
+    const scored = candidates
+      .map(candidate => {
+        const renderedText = completeTextExcerpt(candidate.text, 300, 380);
+        return {
+          ...candidate,
+          renderedText,
+          score: Math.abs(Array.from(renderedText).length - targetLength)
+            + (/[.!?;··]["”»')]*$/.test(renderedText) ? 0 : 80)
+        };
+      })
+      .sort((left, right) => left.score - right.score);
+    const bestCandidate = scored[0];
+    if (!closestCandidate || bestCandidate.score < closestCandidate.score) {
+      closestCandidate = bestCandidate;
+    }
+    if (bestCandidate.score > 65 && attempts < 10) continue;
+
+    const selected = bestCandidate;
     previousTextSelections[languageGroup] =
-      `${document.path}:${selected.chapter.number}:${selected.paragraph}`;
+      `${document.path}:${selected.chapter.number}:${selected.text}`;
+    previousTextExcerptLengths[languageGroup] = Array.from(selected.renderedText).length;
     return {
-      text: completeTextExcerpt(selected.paragraph),
+      text: selected.renderedText,
       author: document.author,
       title: document.title,
       chapter: selected.chapter,
       record: document
+    };
+  }
+
+  if (closestCandidate) {
+    previousTextSelections[languageGroup] =
+      `${closestCandidate.record.path}:${closestCandidate.chapter.number}:${closestCandidate.text}`;
+    previousTextExcerptLengths[languageGroup] = Array.from(closestCandidate.renderedText).length;
+    return {
+      text: closestCandidate.renderedText,
+      author: closestCandidate.record.author,
+      title: closestCandidate.record.title,
+      chapter: closestCandidate.chapter,
+      record: closestCandidate.record
     };
   }
 
