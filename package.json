@@ -3,7 +3,12 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build-public.mjs",
-    "deploy": "wrangler deploy"
+    "check": "node --check js/main.js && node --check js/corpus.js && node --check js/dictionar.js && node --check scripts/build-text-manifest.mjs",
+    "clean": "node scripts/clean-generated.mjs",
+    "deploy": "wrangler deploy",
+    "texts:manifest": "node scripts/build-text-manifest.mjs",
+    "texts:download:plan": "GRECLARO_PLAN_TEXTE=1 python3 tools/descarca_texte_lipsa.py",
+    "paradigms:generate": "python3 tools/genereaza_paradigme.py"
   },
   "devDependencies": {
     "wrangler": "^4.51.0"

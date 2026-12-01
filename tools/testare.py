@@ -8,7 +8,7 @@ from pathlib import Path
 # =============================================================================
 # CONFIGURARE
 # =============================================================================
-FOLDER_GREACA = Path(__file__).resolve().parent / "data" / "paradigma" / "greaca"
+FOLDER_GREACA = Path(__file__).resolve().parent.parent / "data" / "paradigma" / "greaca"
 FOLDER_TABELE = FOLDER_GREACA / "tabele"
 FOLDER_BACKUP = FOLDER_GREACA / "tabele_backup"
 FOLDER_TMP = FOLDER_GREACA / "tabele_tmp"

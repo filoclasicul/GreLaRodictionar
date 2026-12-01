@@ -12,7 +12,7 @@ from pathlib import Path
 from testare import ghiceste_timp_greaca
 
 # Folderul principal unde rescrie subfolderele "latina" și "greaca"
-FOLDER_IESIRE = Path(__file__).resolve().parent / "data" / "paradigma"
+FOLDER_IESIRE = Path(__file__).resolve().parent.parent / "data" / "paradigma"
 
 # True = descarcă întotdeauna din nou de pe Kaikki (streaming direct, fără să salveze fișiere brute)
 FORTEAZA_DESCARCARE = True

@@ -13,7 +13,7 @@ from pathlib import Path
 # =============================================================================
 # CONFIGURARE
 # =============================================================================
-RADACINA_PROIECT = Path(__file__).resolve().parent
+RADACINA_PROIECT = Path(__file__).resolve().parent.parent
 FOLDER_IESIRE = RADACINA_PROIECT / "data" / "texte"
 FOLDERE_EXISTENTE = [FOLDER_IESIRE]
 

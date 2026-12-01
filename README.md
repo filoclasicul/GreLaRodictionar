@@ -1,33 +1,59 @@
-# FiloClasicul
+# GrecLaRo
+
+Aplicație statică pentru căutarea în dicționar, texte clasice și paradigme.
 
 ## Structura aplicației
 
-- `index.html` conține structura și elementele interfeței, fără CSS sau JavaScript inline.
-- `css/style.css` conține stilurile și temele vizuale.
-- `js/main.js` inițializează interfața și conectează acțiunile utilizatorului.
-- `js/dictionar.js` gestionează căutarea și afișarea dicționarului.
-- `js/corpus.js` gestionează catalogul și afișarea textelor clasice.
-- `js/tts.js` implementează funcția de text-to-speech (citire vocală) pentru texte.
-- `data/litere/` păstrează dicționarele organizate pe limbă și literă; `data/texte/` păstrează textele organizate pe limbă și autor.
+- `index.html`: interfața aplicației.
+- `css/`: stiluri și teme.
+- `js/`: căutare, corpus, paradigme și citire vocală.
+- `data/litere/`: dicționarele active.
+- `data/paradigma/`: indexurile și tabelele de paradigme active.
+- `data/texte/`: textele și manifestul corpusului.
+- `functions/`: handlerul Pages reutilizat de Worker.
+- `scripts/`: build și generarea manifestului textelor.
+- `tools/`: utilitare locale pentru descărcări și regenerări.
 
 ## Cloudflare Workers
 
-Comandă de build: `npm run build`
+- Build: `npm run build`
+- Director generat: `public/`
+- Deploy: `npm run deploy`
+- `worker.js` servește activele și ruta `POST /api/feedback`.
 
-Director static: `public/` (generat)
+## Dezvoltare
 
-Comandă de deploy: `npm run deploy` sau `npx wrangler deploy`
+```bash
+npm ci
+npm run build
+npm run check
+```
 
-Worker-ul din `worker.js` servește activele statice și păstrează endpointul `POST /api/feedback` din `functions/api/feedback.js`.
+## Regenerare date
 
-## Noutăți: Text-to-Speech (TTS) 🔊
+```bash
+npm run texts:manifest
+npm run texts:download:plan
+npm run paradigms:generate
+```
 
-Acum poți **asculta textele latine și grecești** cu voce sintetică! 
+Descărcarea reală a textelor se pornește explicit cu:
 
-- Citire vocală pentru toate capitolele textelor
-- Control viteză (0.5x - 2.0x)
-- Butoane: Play, Stop, Pause/Resume
-- Funcționează pe Chrome, Edge, Safari, Opera
-- Citire din fragmente zilei și rezultate căutare
+```bash
+python3 tools/descarca_texte_lipsa.py
+```
 
-[Detalii complete](./TTS_FEATURE.md)
+Scriptul nu suprascrie textele existente și regenerează manifestul la final.
+
+## Feedback prin email
+
+Configurează în Cloudflare Worker:
+
+- `RESEND_API_KEY`: secret Resend
+- `RESEND_FROM_EMAIL`: expeditor verificat, exemplu `GrecLaRo <mesaje@domeniul.ro>`
+
+Nu păstra cheia API în repository. Endpointul `/api/feedback` include validare, limită de dimensiune și honeypot anti-spam.
+
+## Text-to-Speech
+
+Citirea vocală folosește Web Speech API. Controalele permit pornire, pauză, oprire și viteză 0.5x–2.0x. Disponibilitatea și pronunția depind de vocea sistemului/browserului; Firefox poate avea suport parțial.
