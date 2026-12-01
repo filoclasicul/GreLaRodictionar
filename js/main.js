@@ -210,6 +210,13 @@ function syncSitePageFromLocation() {
   const showingAbout = aboutHash === 'despre' || aboutHash.startsWith('despre-');
   const showingDictionary = window.location.hash === '#dictionar';
   const showingHome = !showingTexts && !showingAbout && !showingDictionary;
+  document.body.dataset.sitePage = showingHome
+    ? 'home'
+    : showingTexts
+      ? 'texts'
+      : showingAbout
+        ? 'about'
+        : 'dictionary';
   if (!showingTexts) {
     textsSearchResults.hidden = true;
     textsSearchResults.replaceChildren();
@@ -278,12 +285,16 @@ function syncSitePageFromLocation() {
 }
 
 function preloadHomeContent() {
-  if (dictionaryPage.hidden && textsPage.hidden) {
-    void refreshDictionaryHighlights();
-    void loadTextCatalog().then(loaded => {
-      if (loaded) return refreshTextHighlights();
-      return null;
-    });
+  if (!homePage.hidden) {
+    const preload = () => {
+      void loadDictionaryCatalog();
+      void loadTextCatalog();
+    };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(preload, { timeout: 2000 });
+    } else {
+      window.setTimeout(preload, 500);
+    }
   }
 }
 

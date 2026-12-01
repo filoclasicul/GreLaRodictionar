@@ -3430,6 +3430,11 @@ main {
 
 .entry-paradigm {
   margin: 1.25rem 0 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--bg-card), var(--morph-bg));
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
 }
 
 .entry-paradigm[hidden] {
@@ -3437,26 +3442,75 @@ main {
 }
 
 .paradigm-toggle {
-  min-height: 2.75rem;
-  padding: 0.65rem 1rem;
-  border: 1px solid var(--border-accent);
-  border-radius: 10px;
-  background: var(--gold-light);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  min-height: 4.6rem;
+  padding: 0.85rem 1rem;
+  border: 0;
+  background: transparent;
   color: var(--text-main);
-  font: 700 0.92rem var(--font-body);
+  font: inherit;
+  text-align: left;
   cursor: pointer;
 }
 
 .paradigm-toggle:hover,
 .paradigm-toggle:focus-visible {
-  border-color: var(--crimson);
-  background: var(--morph-bg);
+  background: var(--gold-light);
+}
+
+.paradigm-toggle-icon {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--crimson);
+  color: #fff;
+}
+
+.paradigm-toggle-icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.paradigm-toggle-copy {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.paradigm-toggle-copy strong {
+  color: var(--crimson);
+  font: 700 1rem var(--font-title);
+}
+
+.paradigm-toggle-copy span {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.paradigm-toggle-chevron {
+  color: var(--crimson);
+  font-size: 1.35rem;
+  transition: transform 0.2s;
+}
+
+.paradigm-toggle[aria-expanded="true"] .paradigm-toggle-chevron {
+  transform: rotate(180deg);
 }
 
 .entry-paradigm-content {
   display: grid;
   gap: 1.25rem;
-  margin-top: 1rem;
+  padding: 0 1rem 1rem;
 }
 
 .entry-paradigm-content[hidden] {
@@ -3475,23 +3529,34 @@ main {
 
 .paradigm-table-wrap {
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
 }
 
 .paradigm-table-wrap .paradigm-table {
   margin-top: 0;
 }
 
-.paradigm-table tbody th {
-  min-width: 14rem;
-  color: var(--text-main);
-  font-family: var(--font-body);
-  font-weight: 600;
+.paradigm-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.paradigm-table td {
+  min-width: 6.5rem;
   background: var(--bg-card);
   white-space: normal;
 }
 
-.paradigm-table td {
-  min-width: 12rem;
+.paradigm-table td.paradigm-form-value {
+  min-width: 14rem;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.paradigm-table tbody tr:nth-child(even) td {
+  background: var(--morph-bg);
 }
 
 footer {
@@ -3542,6 +3607,10 @@ footer {
 
 .home-footer-note {
   justify-self: end;
+}
+
+body[data-site-page="home"] .feedback-launcher {
+  display: none;
 }
 
 .footer-links {

@@ -1690,7 +1690,7 @@ function runReverseSearch(query) {
 
 function renderParadigmTables(paradigm) {
   const labels = {
-    _c: 'Formă canonică',
+    _c: 'formă canonică',
     act: 'activ',
     pass: 'pasiv',
     mid: 'mediu',
@@ -1729,7 +1729,63 @@ function renderParadigmTables(paradigm) {
     n: 'neutru',
     pos: 'pozitiv',
     comp: 'comparativ',
-    alternative: 'Forme alternative'
+    alternative: 'formă alternativă',
+    'noun-from-verb': 'substantiv derivat din verb',
+    obsolete: 'formă învechită',
+    proscribed: 'formă nerecomandată',
+    vulgar: 'formă populară',
+    latin: 'latină',
+    'late-latin': 'latina târzie',
+    'medieval-latin': 'latina medievală',
+    'old-latin': 'latina veche',
+    'new-latin': 'latina nouă',
+    archaic: 'arhaică',
+    rare: 'rară',
+    poetic: 'poetică',
+    'post-classical': 'postclasică',
+    historical: 'istorică',
+    common: 'comună',
+    medieval: 'medievală',
+    late: 'târzie',
+    att: 'atică',
+    ion: 'ionică',
+    dor: 'dorică',
+    aeol: 'eolică',
+    ep: 'epică',
+    koi: 'koine',
+    'old-attic': 'atică veche',
+    arcadocypriot: 'arcadocipriotă',
+    boeotian: 'beoțiană',
+    corinthian: 'corintică',
+    cretan: 'cretană',
+    cypriot: 'cipriotă',
+    elean: 'eleană',
+    laconian: 'laconiană',
+    lesbian: 'lesbiană',
+    thessalian: 'tesaliană',
+    abbreviation: 'abreviere',
+    adjective: 'adjectivă',
+    adverb: 'adverb',
+    adverbial: 'adverbială',
+    apocopic: 'apocopată',
+    'before-vowel': 'înaintea unei vocale',
+    conditional: 'condițional',
+    contracted: 'contractată',
+    'declension-1': 'declinarea I',
+    diminutive: 'diminutiv',
+    emphatic: 'emfatică',
+    'error-unrecognized-form': 'formă nerecunoscută',
+    especially: 'în special',
+    'multiword-construction': 'construcție cu mai multe cuvinte',
+    oblique: 'caz oblic',
+    potential: 'potențial',
+    prefix: 'prefix',
+    pronominal: 'pronominală',
+    reduplication: 'reduplicare',
+    sigmatic: 'sigmatică',
+    sometimes: 'uneori',
+    symbol: 'simbol',
+    unknown: 'necunoscută'
   };
   const partOfSpeechLabels = {
     noun: 'Substantiv',
@@ -1743,29 +1799,81 @@ function renderParadigmTables(paradigm) {
     interj: 'Interjecție',
     num: 'Numeral'
   };
-  const formatRowLabel = key => key.split('.').map(part => labels[part] || ({
-    1: 'persoana I',
-    2: 'persoana a II-a',
-    3: 'persoana a III-a'
-  })[part] || part.replaceAll('_', ' ')).join(' · ');
+  const columns = [
+    ['person', new Set(['1', '2', '3'])],
+    ['voice', new Set(['act', 'pass', 'mid', 'mp', 'dep'])],
+    ['mood', new Set(['ind', 'subj', 'opt', 'imp', 'inf', 'part', 'ger', 'gdv', 'sup', 'conditional', 'potential'])],
+    ['tense', new Set(['pres', 'impf', 'fut', 'aor', 'perf', 'plup', 'futp', 'past'])],
+    ['case', new Set(['nom', 'gen', 'dat', 'acc', 'abl', 'voc', 'loc', 'ins', 'oblique'])],
+    ['number', new Set(['sg', 'pl', 'du'])],
+    ['gender', new Set(['m', 'f', 'n', 'common'])]
+  ];
+  const translateTag = part => labels[part] || part.replaceAll('_', ' ').replaceAll('-', ' ');
+  const splitParadigmKey = key => {
+    const values = {
+      person: '—',
+      voice: '—',
+      mood: '—',
+      tense: '—',
+      case: '—',
+      number: '—',
+      gender: '—',
+      notes: []
+    };
+    key.split('.').forEach(part => {
+      const column = columns.find(([, tags]) => tags.has(part));
+      if (part === '_c' || part === 'alternative') {
+        values.mood = translateTag(part);
+      } else if (column) {
+        const [name] = column;
+        const translated = name === 'person'
+          ? ({ 1: 'I', 2: 'a II-a', 3: 'a III-a' })[part]
+          : translateTag(part);
+        values[name] = values[name] === '—' ? translated : `${values[name]} / ${translated}`;
+      } else {
+        values.notes.push(translateTag(part));
+      }
+    });
+    return values;
+  };
 
   return Object.entries(paradigm.paradigms).map(([partOfSpeech, forms]) => {
     if (!forms || typeof forms !== 'object' || Array.isArray(forms)) return '';
     const displayPartOfSpeech = partOfSpeechLabels[partOfSpeech.replace(/_\d+$/u, '')]
       || partOfSpeech.replaceAll('_', ' ');
-    const rows = Object.entries(forms).map(([key, value]) => `
-      <tr>
-        <th scope="row">${escapeHtml(formatRowLabel(key))}</th>
-        <td>${escapeHtml(value)}</td>
-      </tr>
-    `).join('');
+    const rows = Object.entries(forms).map(([key, value]) => {
+      const fields = splitParadigmKey(key);
+      return `
+        <tr>
+          <td>${escapeHtml(fields.person)}</td>
+          <td>${escapeHtml(fields.voice)}</td>
+          <td>${escapeHtml(fields.mood)}</td>
+          <td>${escapeHtml(fields.tense)}</td>
+          <td>${escapeHtml(fields.case)}</td>
+          <td>${escapeHtml(fields.number)}</td>
+          <td>${escapeHtml(fields.gender)}</td>
+          <td>${escapeHtml(fields.notes.join(' · ') || '—')}</td>
+          <td class="paradigm-form-value">${escapeHtml(value)}</td>
+        </tr>
+      `;
+    }).join('');
     return `
       <section class="paradigm-block">
         <h2>${escapeHtml(displayPartOfSpeech)}</h2>
         <div class="paradigm-table-wrap">
           <table class="paradigm-table">
             <thead>
-              <tr><th>Categorie gramaticală</th><th>Formă</th></tr>
+              <tr>
+                <th>Persoană</th>
+                <th>Diateză</th>
+                <th>Mod / formă</th>
+                <th>Timp</th>
+                <th>Caz</th>
+                <th>Număr</th>
+                <th>Gen</th>
+                <th>Alte indicații</th>
+                <th>Formă</th>
+              </tr>
             </thead>
             <tbody>${rows}</tbody>
           </table>
@@ -1856,7 +1964,16 @@ function renderEntry(lemmaKey) {
           type="button"
           aria-expanded="false"
           aria-controls="entryParadigmContent"
-        >Afișează paradigma completă</button>
+        >
+          <span class="paradigm-toggle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4.5h14A1.5 1.5 0 0 1 20.5 6v12A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18V6A1.5 1.5 0 0 1 5 4.5Z"></path><path d="M3.5 10h17M8.5 4.5v15M3.5 14.5h17"></path></svg>
+          </span>
+          <span class="paradigm-toggle-copy">
+            <strong>Paradigmă completă</strong>
+            <span>Toate formele flexionare ale cuvântului</span>
+          </span>
+          <span class="paradigm-toggle-chevron" aria-hidden="true">⌄</span>
+        </button>
         <div class="entry-paradigm-content" id="entryParadigmContent" hidden></div>
       </section>
 
@@ -1896,9 +2013,12 @@ function renderEntry(lemmaKey) {
         const button = event.currentTarget;
         const willOpen = button.getAttribute('aria-expanded') !== 'true';
         button.setAttribute('aria-expanded', String(willOpen));
-        button.textContent = willOpen
-          ? 'Ascunde paradigma completă'
-          : 'Afișează paradigma completă';
+        button.querySelector('.paradigm-toggle-copy strong').textContent = willOpen
+          ? 'Paradigmă deschisă'
+          : 'Paradigmă completă';
+        button.querySelector('.paradigm-toggle-copy span').textContent = willOpen
+          ? 'Ascunde tabelele gramaticale'
+          : 'Toate formele flexionare ale cuvântului';
         content.hidden = !willOpen;
       });
     }).catch(error => {
