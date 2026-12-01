@@ -343,18 +343,27 @@ function loadTeiText(reference, content) {
     const segments = [];
     const processElement = element => {
       const structural = structuralReferences(element);
+      const localName = element.localName || element.tagName.toLowerCase();
+      const sourceVerseNumber = localName === 'l' ? element.getAttribute('n') || '' : '';
+      const verseReference = sourceVerseNumber
+        ? { key: 'verse', label: 'Vers', value: sourceVerseNumber }
+        : null;
       const { clone, markerTokens } = prepareCleanTeiClone(element, true);
       const text = clone.textContent || '';
       const pieces = text.split(/\uE000(\d+)\uE001/g);
       let buffer = '';
+      const isParagraph = localName === 'p';
+      const paragraphReferences = new Map(mergeReferences([...markerState.values(), ...structural, verseReference])
+        .map(reference => [reference.key, reference]));
       const flush = () => {
         const normalized = buffer.replace(/\s+/g, ' ').trim();
         if (normalized) {
-          const references = mergeReferences([...markerState.values(), ...structural]);
+          const references = mergeReferences([...markerState.values(), ...structural, verseReference]);
           const label = references.map(reference => `${reference.label} ${reference.value}`).join(' · ');
           segments.push({
             text: normalized,
             references,
+            verseNumber: verseReference?.value || '',
             label,
             search: references.map(reference => `${reference.label} ${reference.value}`).join(' ')
           });
@@ -366,13 +375,32 @@ function loadTeiText(reference, content) {
           buffer += piece;
           return;
         }
-        flush();
+        const markerHasLeadingText = buffer.replace(/\s+/g, '').length > 0;
+        if (!isParagraph) flush();
         const marker = markerTokens[Number(piece)];
         if (!marker) return;
         const reference = markerReference(marker)
           || (marker.tag === 'pb' ? { key: 'page', label: 'Pagina', value: marker.n } : null);
         if (reference) markerState.set(reference.key, reference);
+        if (reference && isParagraph && !markerHasLeadingText) {
+          paragraphReferences.set(reference.key, reference);
+        }
       });
+      if (isParagraph) {
+        const normalized = buffer.replace(/\s+/g, ' ').trim();
+        if (normalized) {
+          const references = [...paragraphReferences.values()];
+          const label = references.map(reference => `${reference.label} ${reference.value}`).join(' · ');
+          segments.push({
+            text: normalized,
+            references,
+            verseNumber: verseReference?.value || '',
+            label,
+            search: references.map(reference => `${reference.label} ${reference.value}`).join(' ')
+          });
+        }
+        return;
+      }
       flush();
     };
     if (elements) {
@@ -1475,6 +1503,10 @@ function renderTextChapter() {
     if (segment.label) {
       const reference = document.createElement('span');
       reference.className = 'texts-segment-reference';
+      const explicitVerse = segment.references?.find(item => item.key === 'verse');
+      if (explicitVerse && /^\d+$/.test(explicitVerse.value) && Number(explicitVerse.value) % 5 === 0) {
+        reference.classList.add('texts-segment-reference-major');
+      }
       reference.textContent = segment.label;
       reference.title = `Reper: ${segment.label}`;
       paragraph.appendChild(reference);

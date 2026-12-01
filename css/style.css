@@ -2369,6 +2369,13 @@ main {
   overflow-wrap: anywhere;
 }
 
+.texts-segment-reference-major {
+  border-color: var(--crimson);
+  background: var(--crimson);
+  color: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
 .texts-segment-text {
   min-width: 0;
 }
