@@ -1040,8 +1040,25 @@ main {
   margin-top: 0;
 }
 
-.about-card ul {
+.about-card ul,
+.about-card ol {
   margin: 0.7rem 0 0.7rem 1.2rem;
+}
+
+.about-card li + li {
+  margin-top: 0.45rem;
+}
+
+.about-license-intro {
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--crimson);
+  background: var(--gold-light);
+}
+
+.about-license-updated {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
 }
 
 .about-card p + p {
@@ -2228,6 +2245,15 @@ main {
 .texts-chapter-view h2 {
   margin-bottom: 0.25rem;
   font: 700 1.5rem/1.3 var(--font-title);
+}
+
+.texts-source-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--crimson);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-underline-offset: 0.2rem;
 }
 
 .texts-chapter-heading {

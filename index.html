@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261201-8">
+  <link rel="stylesheet" href="css/style.css?v=20261201-9">
 </head>
 <body>
 
@@ -394,32 +394,70 @@
       </section>
       <section class="about-card" data-about-route="despre-informatii-legale" aria-labelledby="aboutLegalTitle" hidden>
         <h2 id="aboutLegalTitle">Informații legale</h2>
-        <p class="about-placeholder">Informațiile de identificare și mențiunile legale vor fi adăugate aici.</p>
+        <h3>Operatorul site-ului</h3>
+        <p><strong>GrecLaRo</strong> este numele serviciului. Identitatea și datele de contact ale operatorului trebuie publicate înainte de exploatarea comercială a serviciului; până la completarea lor, această pagină nu atribuie identitate unei persoane sau unei entități.</p>
+        <h3>Confidențialitate și date tehnice</h3>
+        <p>Site-ul nu solicită crearea unui cont. Preferințele de temă, căutările recente și favoritele sunt păstrate în spațiul local al browserului, pe dispozitivul vizitatorului, și pot fi șterse din setările browserului.</p>
+        <p>Mesajele trimise prin formularul de feedback sunt transmise serviciului de email configurat de operator. Adresa de email a vizitatorului este opțională și este folosită numai pentru răspuns. Nu se publică mesajele trimise și nu trebuie incluse date personale ale altor persoane.</p>
+        <p>Citirea vocală folosește motorul Web Speech API disponibil în browser sau sistemul de operare. Trimiterea vocii/textului către un furnizor de sinteză vocală depinde de implementarea browserului și de setările acestuia.</p>
+        <h3>Limitarea responsabilității</h3>
+        <p>GrecLaRo oferă instrumente de căutare și lectură cu titlu informativ. Statutul juridic al unui text, al unei ediții sau al unei traduceri nu trebuie dedus doar din vechimea autorului; se verifică întotdeauna antetul fișierului, sursa și licența ediției individuale.</p>
+        <p>Solicitările privind atribuirile, corecturile, eliminarea unui conținut sau o posibilă încălcare de drepturi pot fi trimise prin <a href="#despre-contact">pagina de contact</a>. Pentru o prelucrare rapidă, menționează autorul, opera, adresa textului și dreptul sau obligația invocată.</p>
       </section>
       <section class="about-card" data-about-route="despre-licente" aria-labelledby="aboutLicenseTitle" hidden>
         <h2 id="aboutLicenseTitle">Credite, licențe și drepturi de utilizare</h2>
-        <h3>Textele clasice și sursele Perseus</h3>
-        <p>Textele grecești și latine din GrecLaRo provin din corpusurile digitale <strong>Perseus Digital Library Project / Perseus Project</strong>, editate și distribuite de Tufts University și colaboratori. Sursele, editorii și edițiile individuale sunt păstrate în metadatele TEI ale fiecărui fișier.</p>
+        <p class="about-license-intro">Colecția este alcătuită din texte antice și ediții digitale provenite din mai multe proiecte. Textul autorului antic, ediția critică, marcajele TEI, transformările, codul site-ului și traducerile nu au neapărat același statut juridic. Licența antetului sau a repository-ului sursă are prioritate.</p>
+        <h3>Sursele corpusului de texte</h3>
         <ul>
-          <li>Proiectul Perseus: <a href="https://www.perseus.tufts.edu/" target="_blank" rel="noopener noreferrer">Perseus Digital Library</a></li>
-          <li>Surse grecești: <a href="https://github.com/PerseusDL/canonical-greekLit" target="_blank" rel="noopener noreferrer">canonical-greekLit</a></li>
-          <li>Surse latine: <a href="https://github.com/PerseusDL/canonical-latinLit" target="_blank" rel="noopener noreferrer">canonical-latinLit</a></li>
+          <li><strong>Perseus Digital Library Project</strong>, Tufts University și colaboratori:
+            <a href="https://github.com/PerseusDL/canonical-greekLit" target="_blank" rel="noopener noreferrer">canonical-greekLit</a> și
+            <a href="https://github.com/PerseusDL/canonical-latinLit" target="_blank" rel="noopener noreferrer">canonical-latinLit</a>.
+          </li>
+          <li><strong>Open Greek and Latin</strong>:
+            <a href="https://github.com/OpenGreekAndLatin/First1KGreek" target="_blank" rel="noopener noreferrer">First1KGreek</a>, distribuit cu
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+          </li>
+          <li><strong>Corpus Scriptorum Ecclesiasticorum Latinorum (CSEL)</strong> prin
+            <a href="https://github.com/OpenGreekAndLatin/csel-dev" target="_blank" rel="noopener noreferrer">csel-dev</a>.
+            Repository-ul descrie edițiile sursă ca fiind în domeniul public; fiecare fișier XML și scanarea ediției trebuie verificate pentru excepții sau drepturi asupra codării.
+          </li>
+          <li><strong>Tesserae Project / Classical Language Toolkit</strong>:
+            <a href="https://github.com/cltk/grc_text_tesserae" target="_blank" rel="noopener noreferrer">corpus grecesc</a> și
+            <a href="https://github.com/cltk/lat_text_tesserae" target="_blank" rel="noopener noreferrer">corpus latin</a>,
+            distribuite sub <a href="https://cse.buffalo.edu/sneps/ubpl.pdf" target="_blank" rel="noopener noreferrer">UB Public License 1.0</a>.
+          </li>
+          <li><strong>The Latin Library / Classical Language Toolkit</strong>:
+            <a href="https://github.com/cltk/lat_text_latin_library" target="_blank" rel="noopener noreferrer">lat_text_latin_library</a>,
+            cu colecția marcată <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public Domain Mark 1.0</a>. Această marcă identifică absența restricțiilor cunoscute, nu oferă garanții identice într-o jurisdicție.
+          </li>
         </ul>
-        <h3>Licență și atribuiri</h3>
-        <p>Colecția folosește texte din repository-urile canonice Perseus. README-urile <a href="https://github.com/PerseusDL/canonical-greekLit#readme" target="_blank" rel="noopener noreferrer">canonical-greekLit</a> și <a href="https://github.com/PerseusDL/canonical-latinLit#readme" target="_blank" rel="noopener noreferrer">canonical-latinLit</a> stabilesc, în lipsa unei indicații contrare, licența <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</a>.</p>
-        <p>Verifică antetul XML și repository-ul sursă pentru licența fiecărui text; acolo unde fișierul nu repetă clauza, se aplică licența repository-ului, cu excepția indicațiilor contrare. Licența permite copierea, distribuirea, afișarea publică și adaptarea, inclusiv comercială, dacă sunt respectate condițiile. Materialele individuale pot avea totuși un alt statut de drepturi atunci când sursa indică expres acest lucru.</p>
-        <p>La reutilizare trebuie: să atribui Perseus Digital Library / Perseus Project, Tufts University și autorii/editorii ediției indicate; să incluzi un link către material, licență și nota de copyright disponibilă; să menționezi modificările; și să distribui adaptările sub CC BY-SA 4.0 sau o licență compatibilă. Perseus cere ca modificările să îi fie oferite proiectului. GrecLaRo parsează și normalizează textele TEI pentru navigare, căutare și citire vocală; ordinea, marcajele sau formatarea pot diferi de sursă.</p>
-        <p>Materialul este furnizat fără garanții. Licența nu acordă automat drepturi asupra mărcilor, drepturilor morale, confidențialității, publicității sau asupra elementelor acoperite de alte drepturi ori excepții. Pentru situații particulare, textul integral al <a href="https://github.com/PerseusDL/canonical-latinLit/blob/master/license.md" target="_blank" rel="noopener noreferrer">licenței repository-ului</a> și informația ediției trebuie verificate.</p>
+        <h3>Perseus, First1KGreek și CC BY-SA</h3>
+        <p>Repository-urile canonice Perseus și First1KGreek indică, în lipsa unei restricții individuale, <strong>Creative Commons Attribution-ShareAlike 4.0 International</strong>. La reutilizarea materialului licențiat CC BY-SA păstrează atribuirea solicitata, nota de licență, linkul la sursă și indicațiile de copyright; indică modificările; și distribuie materialul adaptat sub CC BY-SA 4.0 sau o licență compatibilă.</p>
+        <p>GrecLaRo convertește fișiere TEI, Tesserae și text simplu în structuri de navigare și căutare. Segmentarea, normalizarea ortografică de căutare, aparatul de citire și afișarea pot diferi de sursă. Conversia nu schimbă autorul, editorul sau licența ediției originale.</p>
+        <h3>Credite pentru paradigme și dicționar</h3>
+        <p>Paradigmele latine și grecești sunt extrase și structurate din datele <a href="https://kaikki.org/" target="_blank" rel="noopener noreferrer">Kaikki.org</a>, produse cu <a href="https://github.com/tatuylonen/wiktextract" target="_blank" rel="noopener noreferrer">Wiktextract</a> din dump-urile English Wiktionary. Wiktionary indică pentru conținutul său <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> și GFDL; se păstrează atribuirea contribuitorilor și linkurile la proiectele sursă.</p>
+        <p>Datele lexicale, traducerile românești, exemplele și aparatul editorial al dicționarului pot avea titulari diferiți față de paradigma generată. Drepturile, edițiile și sursele lexicale trebuie menținute în metadatele fiecărei intrări și completează atribuirile înaintea oricărei republicări.</p>
+        <h3>Reguli pentru reutilizare</h3>
+        <ol>
+          <li>Verifică licența din antetul fișierului și pagina repository-ului; nu presupune că toate fișierele unei colecții au aceeași stare.</li>
+          <li>Atribuie autorul antic, editorul/ediția digitală, instituția sau proiectul sursă și include un link la material și licență.</li>
+          <li>Menționează modificările, conversiile și normalizările făcute.</li>
+          <li>Păstrează restricțiile ShareAlike acolo unde se aplică și nu folosi mărcile, imaginile sau conținutul editorial ca și cum ar fi în domeniul public.</li>
+          <li>Pentru texte publicate recent, ediții critice, traduceri și aparate de note, obține verificarea juridică sau permisiunea necesară înainte de reutilizare.</li>
+        </ol>
+        <h3>Exonerare și procedură de notificare</h3>
+        <p>Informațiile de pe această pagină sunt o descriere a surselor și a licențelor cunoscute, nu o opinie juridică individuală. Licențele nu acordă automat drepturi asupra mărcilor, drepturilor morale, confidențialității, publicității, brevetelor sau asupra altor drepturi deținute de terți.</p>
+        <p>Pentru corectarea unei atribuiri sau raportarea unei încălcări, folosește <a href="#despre-contact">formularul de contact</a> și indică numele operei, adresa paginii, sursa invocată, titularul dreptului și măsura solicitată. Datele vor fi verificate înainte de modificarea sau eliminarea materialului.</p>
         <details class="about-sources" id="aboutTextSources">
-          <summary>Lista surselor Perseus pentru operele folosite</summary>
-          <p class="about-sources-status">Se încarcă indexul surselor…</p>
+          <summary>Sursele folosite și numărul documentelor</summary>
+          <p class="about-sources-status">Se încarcă inventarul surselor…</p>
         </details>
-        <h3>Dicționar și restul conținutului</h3>
-        <p>Textele clasice, datele lexicale, traducerile și interfața pot avea drepturi distincte. Drepturile și informațiile editoriale ale dicționarului, ale traducerilor și ale altor resurse vor fi completate de administrator.</p>
+        <p class="about-license-updated">Inventar actualizat împreună cu manifestul corpusului: 1 decembrie 2026.</p>
       </section>
       <section class="about-card" data-about-route="despre-contact" aria-labelledby="aboutContactTitle" hidden>
         <h2 id="aboutContactTitle">Contact</h2>
-        <p class="about-placeholder">Pentru corecturi, solicitări de atribuire sau eliminarea unui conținut, datele de contact vor fi adăugate aici.</p>
+        <p>Folosește butonul „Lasă o recenzie” din colțul paginii pentru corecturi, atribuiri, solicitări de eliminare sau întrebări despre licențe. Poți lăsa și o adresă de email opțională dacă dorești răspuns.</p>
+        <p>Într-o solicitare privind un text, include linkul paginii, autorul și opera, sursa sau licența invocată și măsura solicitată. Nu trimite documente de identitate sau date sensibile prin acest formular.</p>
       </section>
     </div>
   </main>
@@ -467,9 +505,9 @@
     </form>
   </dialog>
 
-  <script defer src="js/tts.js?v=20261201-8"></script>
-  <script defer src="js/dictionar.js?v=20261201-8"></script>
-  <script defer src="js/corpus.js?v=20261201-8"></script>
-  <script defer src="js/main.js?v=20261201-8"></script>
+  <script defer src="js/tts.js?v=20261201-9"></script>
+  <script defer src="js/dictionar.js?v=20261201-9"></script>
+  <script defer src="js/corpus.js?v=20261201-9"></script>
+  <script defer src="js/main.js?v=20261201-9"></script>
 </body>
 </html>

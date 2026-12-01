@@ -1298,7 +1298,13 @@ function renderTextChapter() {
   const displayAuthor = getDisplayName(record.author, record.languageGroup === 'grc' ? 'grc' : 'lat');
   workTitle.textContent = [record.title, displayAuthor, `Volumul ${record.volume}`]
     .filter(Boolean).join(' · ');
-  textsChapterView.append(heading, workTitle);
+  const sourceLink = document.createElement('a');
+  sourceLink.className = 'texts-source-link';
+  sourceLink.href = getTextSourceUrl(record);
+  sourceLink.target = '_blank';
+  sourceLink.rel = 'noopener noreferrer';
+  sourceLink.textContent = 'Sursa și licența ediției';
+  textsChapterView.append(heading, workTitle, sourceLink);
 
   const chapterText = document.createElement('div');
   chapterText.className = 'texts-chapter-text';
@@ -2263,14 +2269,36 @@ function getTextCatalogEntry(reference) {
   };
 }
 
-function getPerseusSourceUrl(reference) {
+function getTextSourceUrl(reference) {
   const fileName = reference.path.split('/').pop();
   const identifiers = fileName.split('.');
+  const parts = reference.path.split('/');
   if (reference.languageGroup === 'lat' && identifiers[0]?.startsWith('phi')) {
+    if (parts[0] === 'texte_latina' && parts[1] === '2_csel_latina_xml') {
+      return `https://github.com/OpenGreekAndLatin/csel-dev/blob/master/data/${parts.slice(2).map(encodeURIComponent).join('/')}`;
+    }
     return `https://github.com/PerseusDL/canonical-latinLit/blob/master/data/${identifiers[0]}/${identifiers[1]}/${fileName}`;
   }
   if (reference.languageGroup === 'gr' && identifiers[0]?.startsWith('tlg')) {
+    if (parts[0] === 'texte_greaca' && parts[1] === '1_first1kgreek_xml') {
+      return `https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/${parts.slice(2).map(encodeURIComponent).join('/')}`;
+    }
     return `https://github.com/PerseusDL/canonical-greekLit/blob/master/data/${identifiers[0]}/${identifiers[1]}/${fileName}`;
+  }
+  if (parts[0] === 'texte_greaca' && parts[1] === '1_first1kgreek_xml') {
+    return `https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/${parts.slice(2).map(encodeURIComponent).join('/')}`;
+  }
+  if (parts[0] === 'texte_latina' && parts[1] === '2_csel_latina_xml') {
+    return `https://github.com/OpenGreekAndLatin/csel-dev/blob/master/data/${parts.slice(2).map(encodeURIComponent).join('/')}`;
+  }
+  if (parts[0] === 'texte_greaca' && parts[1] === '3_tesserae_greaca') {
+    return `https://github.com/cltk/grc_text_tesserae/blob/master/texts/${parts.slice(2).join('/').replace(/\.json$/i, '.tess')}`;
+  }
+  if (parts[0] === 'texte_latina' && parts[1] === '4_tesserae_latina') {
+    return `https://github.com/cltk/lat_text_tesserae/blob/master/texts/${parts.slice(2).join('/').replace(/\.json$/i, '.tess')}`;
+  }
+  if (parts[0] === 'texte_latina' && parts[1] === '5_latin_library_txt') {
+    return `https://github.com/cltk/lat_text_latin_library/blob/master/${parts.slice(2).join('/').replace(/\.json$/i, '.txt')}`;
   }
   return 'https://www.perseus.tufts.edu/';
 }
@@ -2280,24 +2308,36 @@ function renderAboutTextSources() {
   if (!details || !textCatalog.length) return;
 
   const status = details.querySelector('.about-sources-status');
+  const sourceDefinitions = [
+    { id: 'perseus', test: path => /^perseus_/.test(path), name: 'Perseus Digital Library', url: 'https://www.perseus.tufts.edu/' },
+    { id: 'first1k', test: path => path.startsWith('texte_greaca/1_first1kgreek_xml/'), name: 'First1KGreek / Open Greek and Latin', url: 'https://github.com/OpenGreekAndLatin/First1KGreek' },
+    { id: 'csel', test: path => path.startsWith('texte_latina/2_csel_latina_xml/'), name: 'CSEL / Open Greek and Latin', url: 'https://github.com/OpenGreekAndLatin/csel-dev' },
+    { id: 'tess-gr', test: path => path.startsWith('texte_greaca/3_tesserae_greaca/'), name: 'Tesserae / CLTK — greacă', url: 'https://github.com/cltk/grc_text_tesserae' },
+    { id: 'tess-lat', test: path => path.startsWith('texte_latina/4_tesserae_latina/'), name: 'Tesserae / CLTK — latină', url: 'https://github.com/cltk/lat_text_tesserae' },
+    { id: 'latin-library', test: path => path.startsWith('texte_latina/5_latin_library_txt/'), name: 'The Latin Library / CLTK', url: 'https://github.com/cltk/lat_text_latin_library' }
+  ];
   const list = document.createElement('ul');
   list.className = 'about-sources-list';
-  textCatalog
-    .slice()
-    .sort((left, right) =>
-      left.author.localeCompare(right.author, 'ro')
-      || left.title.localeCompare(right.title, 'ro')
-    )
-    .forEach(reference => {
-      const item = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = getPerseusSourceUrl(reference);
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = `${reference.author} — ${reference.title}`;
-      item.appendChild(link);
-      list.appendChild(item);
-    });
+  sourceDefinitions.forEach(source => {
+    const count = textCatalog.filter(reference => source.test(reference.path)).length;
+    if (!count) return;
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = source.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = source.name;
+    item.append(link, document.createTextNode(` — ${count.toLocaleString('ro-RO')} documente`));
+    list.appendChild(item);
+  });
+  const manifestItem = document.createElement('li');
+  const manifestLink = document.createElement('a');
+  manifestLink.href = 'data/texte/texte.json';
+  manifestLink.target = '_blank';
+  manifestLink.rel = 'noopener noreferrer';
+  manifestLink.textContent = 'Manifestul complet al corpusului';
+  manifestItem.append(manifestLink, document.createTextNode(` — ${textCatalog.length.toLocaleString('ro-RO')} documente`));
+  list.appendChild(manifestItem);
   status?.remove();
   details.querySelector('.about-sources-list')?.remove();
   details.appendChild(list);
