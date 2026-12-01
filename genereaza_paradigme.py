@@ -9,15 +9,14 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
-# Dacă ai deja fișierele .jsonl / .jsonl.gz descărcate aici, le citește local (nu mai descarcă).
-# Dacă nu există, face streaming direct de pe Kaikki fără să ocupe spațiu cu fișierele brute.
+from testare import ghiceste_timp_greaca
+
+# Folderul principal unde rescrie subfolderele "latina" și "greaca"
+FOLDER_IESIRE = Path(__file__).resolve().parent / "data" / "paradigma"
+
+# True = descarcă întotdeauna din nou de pe Kaikki (streaming direct, fără să salveze fișiere brute)
+FORTEAZA_DESCARCARE = True
 FOLDER_BRUT_LOCAL = Path(r"C:\GrecLaRo\kaikki_brut")
-
-# Folderul principal de ieșire (va conține subfolderele "latina" și "greaca")
-FOLDER_IESIRE = Path(__file__).resolve().parent / "data" / "paradigmă"
-
-# True = șterge și rescrie curat folderul limbii abia după ce a terminat de procesat datele
-CURATA_DESTINATIA = True
 
 # Pune # în fața unei limbi dacă vrei să rulezi doar una dintre ele
 SURSE = [
@@ -33,7 +32,7 @@ SURSE = [
     ),
 ]
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; GrecLaRo-Paradigme/1.0)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; GrecLaRo-Paradigme/2.0)"}
 
 TAGURI_IGNORATE = {
     "table-tags",
@@ -48,38 +47,40 @@ POS_IGNORATE = {
     "infix", "interfix", "circumfix", "proverb", "phrase",
 }
 
-PRESCURTARI = {
-    # Diateză (1)
-    "active": (1, "act"), "passive": (1, "pass"), "middle": (1, "mid"),
-    "mediopassive": (1, "mp"), "deponent": (1, "dep"),
-    # Timp (2)
-    "present": (2, "pres"), "imperfect": (2, "impf"), "future": (2, "fut"),
-    "aorist": (2, "aor"), "perfect": (2, "perf"), "pluperfect": (2, "plup"),
-    "future-perfect": (2, "futp"), "past": (2, "past"),
-    # Mod / formă nominală (3)
-    "indicative": (3, "ind"), "subjunctive": (3, "subj"), "optative": (3, "opt"),
-    "imperative": (3, "imp"), "infinitive": (3, "inf"), "participle": (3, "part"),
-    "gerund": (3, "ger"), "gerundive": (3, "gdv"), "supine": (3, "sup"),
-    # Persoană (4)
-    "first-person": (4, "1"), "second-person": (4, "2"), "third-person": (4, "3"),
-    # Caz (5)
-    "nominative": (5, "nom"), "genitive": (5, "gen"), "dative": (5, "dat"),
-    "accusative": (5, "acc"), "ablative": (5, "abl"), "vocative": (5, "voc"),
-    "locative": (5, "loc"), "instrumental": (5, "ins"),
-    # Număr (6)
-    "singular": (6, "sg"), "plural": (6, "pl"), "dual": (6, "du"),
-    # Gen (7)
-    "masculine": (7, "m"), "feminine": (7, "f"), "neuter": (7, "n"),
-    # Grad (8)
-    "positive": (8, "pos"), "comparative": (8, "comp"), "superlative": (8, "sup"),
-    # Dialecte (9)
-    "Attic": (9, "att"), "Ionic": (9, "ion"), "Doric": (9, "dor"),
-    "Aeolic": (9, "aeol"), "Epic": (9, "ep"), "Homeric": (9, "hom"), "Koine": (9, "koi"),
+ORDINE_MODURI = ["Indicativ", "Conjunctiv", "Optativ", "Imperativ", "Alte moduri"]
+ORDINE_TIMPURI = [
+    "Prezent", "Imperfect", "Viitor", "Aorist",
+    "Perfect", "Mai-mult-ca-perfect", "Viitor anterior", "Trecut", "Nespecificat",
+]
+ORDINE_DIATEZE = ["Activ", "Mediu", "Mediopasiv", "Pasiv", "Deponent", "Standard"]
+ORDINE_NUMERE = ["Singular", "Dual", "Plural"]
+ORDINE_PERSOANE = ["Pers. I", "Pers. II", "Pers. III"]
+ORDINE_CAZURI = [
+    "Nominativ", "Genitiv", "Dativ", "Acuzativ",
+    "Ablativ", "Vocativ", "Locativ", "Instrumental",
+]
+ORDINE_GENURI = ["Masculin", "Feminin", "Neutru"]
+
+DIALECTE = {
+    "Attic": "att.",
+    "Ionic": "ion.",
+    "Doric": "dor.",
+    "Aeolic": "eol.",
+    "Epic": "ep.",
+    "Homeric": "hom.",
+    "Koine": "koine",
+    "Old-Latin": "lat. arh.",
+    "Late-Latin": "lat. târz.",
 }
 
 
+def sorteaza_dict(d: dict, ordine: list[str]) -> dict:
+    rang = {k: i for i, k in enumerate(ordine)}
+    return {k: d[k] for k in sorted(d.keys(), key=lambda x: (rang.get(x, 999), x))}
+
+
 def curata_cheie(text: str, nume_limba: str) -> str:
-    """Elimină macroni, accente, spirite și iota subscris; uniformizează literele."""
+    """Elimină macroni, accente, spirite și iota subscris pentru indexul de căutare."""
     text = text.strip().lower()
     if nume_limba == "latina":
         text = text.replace("æ", "ae").replace("œ", "oe")
@@ -87,12 +88,10 @@ def curata_cheie(text: str, nume_limba: str) -> str:
     fara_semne = "".join(c for c in descompus if unicodedata.category(c) != "Mn")
     if nume_limba == "greaca":
         fara_semne = fara_semne.replace("ς", "σ")
-    # Păstrăm doar literele alfabetului (eliminăm semne de punctuație marginale)
     return re.sub(r"[^a-zα-ω]", "", fara_semne)
 
 
 def litera_tabel(cuvant: str, nume_limba: str) -> str:
-    """Prima literă curățată a cuvântului de bază -> numele fișierului din tabele/."""
     curat = curata_cheie(cuvant, nume_limba)
     if not curat:
         return "_altele"
@@ -105,7 +104,6 @@ def litera_tabel(cuvant: str, nume_limba: str) -> str:
 
 
 def grup_cautare(forma_curata: str, nume_limba: str) -> str:
-    """Primele 2 litere curățate ale formei declinate -> numele fișierului din cautare/."""
     if len(forma_curata) < 2:
         return "_scurte"
     prefix = forma_curata[:2]
@@ -116,17 +114,287 @@ def grup_cautare(forma_curata: str, nume_limba: str) -> str:
     return "_altele"
 
 
-def compacteaza_taguri(taguri: list[str]) -> str:
-    piese = [
-        PRESCURTARI[t] if t in PRESCURTARI else (10, t.lower().replace(" ", "_"))
-        for t in taguri
-    ]
-    piese.sort(key=lambda x: (x[0], x[1]))
-    rezultat = []
-    for _, cod in piese:
-        if cod not in rezultat:
-            rezultat.append(cod)
-    return ".".join(rezultat)
+def extrage_mod(tags: set[str]) -> str | None:
+    if "indicative" in tags:
+        return "Indicativ"
+    if "subjunctive" in tags:
+        return "Conjunctiv"
+    if "optative" in tags:
+        return "Optativ"
+    if "imperative" in tags:
+        return "Imperativ"
+    return None
+
+
+def extrage_nepersonal(tags: set[str]) -> str | None:
+    if "infinitive" in tags:
+        return "Infinitiv"
+    if "participle" in tags:
+        return "Participiu"
+    if "gerundive" in tags:
+        return "Gerundiv"
+    if "gerund" in tags:
+        return "Gerunziu"
+    if "supine" in tags:
+        return "Supin"
+    return None
+
+
+def extrage_timp(tags: set[str]) -> str | None:
+    if "future-perfect" in tags or ("future" in tags and "perfect" in tags):
+        return "Viitor anterior"
+    if "pluperfect" in tags:
+        return "Mai-mult-ca-perfect"
+    if "imperfect" in tags:
+        return "Imperfect"
+    if "aorist" in tags:
+        return "Aorist"
+    if "perfect" in tags:
+        return "Perfect"
+    if "future" in tags:
+        return "Viitor"
+    if "present" in tags:
+        return "Prezent"
+    if "past" in tags:
+        return "Trecut"
+    return None
+
+
+def extrage_diateza(tags: set[str]) -> str | None:
+    if "mediopassive" in tags or ("middle" in tags and "passive" in tags):
+        return "Mediopasiv"
+    if "deponent" in tags:
+        return "Deponent"
+    if "active" in tags:
+        return "Activ"
+    if "middle" in tags:
+        return "Mediu"
+    if "passive" in tags:
+        return "Pasiv"
+    return None
+
+
+def extrage_numar(tags: set[str]) -> str | None:
+    if "singular" in tags:
+        return "Singular"
+    if "dual" in tags:
+        return "Dual"
+    if "plural" in tags:
+        return "Plural"
+    return None
+
+
+def extrage_persoana(tags: set[str]) -> str | None:
+    if "first-person" in tags or "first" in tags:
+        return "Pers. I"
+    if "second-person" in tags or "second" in tags:
+        return "Pers. II"
+    if "third-person" in tags or "third" in tags:
+        return "Pers. III"
+    return None
+
+
+def extrage_caz(tags: set[str]) -> str | None:
+    if "nominative" in tags:
+        return "Nominativ"
+    if "genitive" in tags:
+        return "Genitiv"
+    if "dative" in tags:
+        return "Dativ"
+    if "accusative" in tags:
+        return "Acuzativ"
+    if "ablative" in tags:
+        return "Ablativ"
+    if "vocative" in tags:
+        return "Vocativ"
+    if "locative" in tags:
+        return "Locativ"
+    if "instrumental" in tags:
+        return "Instrumental"
+    return None
+
+
+def extrage_gen(tags: set[str]) -> str | None:
+    if "masculine" in tags:
+        return "Masculin"
+    if "feminine" in tags:
+        return "Feminin"
+    if "neuter" in tags:
+        return "Neutru"
+    return None
+
+
+def extrage_grad(tags: set[str]) -> str | None:
+    if "comparative" in tags:
+        return "Comparativ"
+    if "superlative" in tags:
+        return "Superlativ"
+    if "positive" in tags:
+        return "Pozitiv"
+    return None
+
+
+def extrage_dialecte(tags: set[str]) -> str:
+    gasite = [DIALECTE[t] for t in DIALECTE if t in tags]
+    return ", ".join(gasite)
+
+
+def adauga_forma(lista: list[str], forma: str, dialect: str):
+    text = f"{forma} ({dialect})" if dialect else forma
+    if text not in lista:
+        lista.append(text)
+
+
+def construieste_verb(
+    forme_brute: list[tuple[str, set[str]]],
+    canon: str | None,
+    word: str,
+    nume_limba: str,
+) -> dict | None:
+    # Sortăm astfel încât formele standard (fără dialect) să intre primele în celulă
+    forme_ordonate = sorted(
+        forme_brute,
+        key=lambda x: (bool(extrage_dialecte(x[1])), "uncontracted" in x[1]),
+    )
+
+    moduri = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: defaultdict(list)))))
+    nepersonale = defaultdict(lambda: defaultdict(list))
+    alte_forme = defaultdict(list)
+
+    for forma, tags in forme_ordonate:
+        mod = extrage_mod(tags)
+        timp = extrage_timp(tags)
+        if not timp and nume_limba == "greaca":
+            timp = ghiceste_timp_greaca(forma, word)
+            if timp == "Nespecificat":
+                timp = None
+        diateza = extrage_diateza(tags)
+        nepers = extrage_nepersonal(tags)
+        numar = extrage_numar(tags)
+        pers = extrage_persoana(tags)
+        caz = extrage_caz(tags)
+        gen = extrage_gen(tags)
+        dialect = extrage_dialecte(tags)
+
+        if nepers:
+            eticheta = " ".join(x for x in [diateza, timp, caz, numar, gen] if x) or "Formă"
+            adauga_forma(nepersonale[nepers][eticheta], forma, dialect)
+        elif pers and numar:
+            m = mod or "Alte moduri"
+            t = timp or "Nespecificat"
+            d = diateza or "Standard"
+            adauga_forma(moduri[m][t][d][numar][pers], forma, dialect)
+        else:
+            eticheta = " ".join(x for x in [mod, timp, diateza, caz, numar, gen] if x) or "Alte forme"
+            adauga_forma(alte_forme[eticheta], forma, dialect)
+
+    if not moduri and not nepersonale and not alte_forme:
+        return None
+
+    rezultat = {}
+    if canon and canon != word:
+        rezultat["_c"] = canon
+
+    if moduri:
+        moduri_curat = {}
+        for m, t_dict in sorteaza_dict(moduri, ORDINE_MODURI).items():
+            moduri_curat[m] = {}
+            for t, d_dict in sorteaza_dict(t_dict, ORDINE_TIMPURI).items():
+                moduri_curat[m][t] = {}
+                for d, n_dict in sorteaza_dict(d_dict, ORDINE_DIATEZE).items():
+                    moduri_curat[m][t][d] = {}
+                    for n, p_dict in sorteaza_dict(n_dict, ORDINE_NUMERE).items():
+                        moduri_curat[m][t][d][n] = {
+                            p: " / ".join(valori)
+                            for p, valori in sorteaza_dict(p_dict, ORDINE_PERSOANE).items()
+                        }
+        rezultat["moduri"] = moduri_curat
+
+    if nepersonale:
+        rezultat["nepersonale"] = {
+            tip: {et: " / ".join(valori) for et, valori in sub.items()}
+            for tip, sub in nepersonale.items()
+        }
+
+    if alte_forme:
+        rezultat["alte_forme"] = {et: " / ".join(valori) for et, valori in alte_forme.items()}
+
+    return rezultat
+
+
+def construieste_nominal(forme_brute: list[tuple[str, set[str]]], canon: str | None, word: str) -> dict | None:
+    forme_ordonate = sorted(
+        forme_brute,
+        key=lambda x: (bool(extrage_dialecte(x[1])), "uncontracted" in x[1]),
+    )
+
+    are_gen_sau_grad = any(
+        extrage_gen(tags) is not None or extrage_grad(tags) in {"Comparativ", "Superlativ"}
+        for _, tags in forme_ordonate
+    )
+
+    decl_simplu = defaultdict(lambda: defaultdict(list))
+    decl_pe_gen = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+    alte_forme = defaultdict(list)
+
+    for forma, tags in forme_ordonate:
+        caz = extrage_caz(tags)
+        numar = extrage_numar(tags)
+        gen = extrage_gen(tags)
+        grad = extrage_grad(tags)
+        dialect = extrage_dialecte(tags)
+
+        if caz and numar:
+            if are_gen_sau_grad:
+                piese = []
+                if grad and grad != "Pozitiv":
+                    piese.append(grad)
+                if gen:
+                    piese.append(gen)
+                grup = " — ".join(piese) if piese else "General"
+                adauga_forma(decl_pe_gen[grup][caz][numar], forma, dialect)
+            else:
+                adauga_forma(decl_simplu[caz][numar], forma, dialect)
+        else:
+            eticheta = " ".join(x for x in [grad, gen, caz, numar] if x) or "Alte forme"
+            adauga_forma(alte_forme[eticheta], forma, dialect)
+
+    if not decl_simplu and not decl_pe_gen and not alte_forme:
+        return None
+
+    rezultat = {}
+    if canon and canon != word:
+        rezultat["_c"] = canon
+
+    if decl_pe_gen:
+        ordine_grupuri = (
+            ORDINE_GENURI
+            + [f"{g} — {gen}" for g in ("Comparativ", "Superlativ") for gen in ORDINE_GENURI]
+            + ["Comparativ", "Superlativ", "General"]
+        )
+        rezultat["declinare_gen"] = {
+            grup: {
+                caz: {
+                    n: " / ".join(valori)
+                    for n, valori in sorteaza_dict(n_dict, ORDINE_NUMERE).items()
+                }
+                for caz, n_dict in sorteaza_dict(caz_dict, ORDINE_CAZURI).items()
+            }
+            for grup, caz_dict in sorteaza_dict(decl_pe_gen, ordine_grupuri).items()
+        }
+    elif decl_simplu:
+        rezultat["declinare"] = {
+            caz: {
+                n: " / ".join(valori)
+                for n, valori in sorteaza_dict(n_dict, ORDINE_NUMERE).items()
+            }
+            for caz, n_dict in sorteaza_dict(decl_simplu, ORDINE_CAZURI).items()
+        }
+
+    if alte_forme:
+        rezultat["alte_forme"] = {et: " / ".join(valori) for et, valori in alte_forme.items()}
+
+    return rezultat
 
 
 def gaseste_link_jsonl(url_pagina: str, url_fallback: str) -> str:
@@ -149,7 +417,7 @@ def gaseste_link_jsonl(url_pagina: str, url_fallback: str) -> str:
 
 
 def gaseste_fisier_local(nume_limba: str) -> Path | None:
-    if not FOLDER_BRUT_LOCAL.exists():
+    if FORTEAZA_DESCARCARE or not FOLDER_BRUT_LOCAL.exists():
         return None
     cheie = "latin" if nume_limba == "latina" else "ancientgreek"
     for f in sorted(FOLDER_BRUT_LOCAL.glob("*.jsonl*")):
@@ -161,7 +429,6 @@ def gaseste_fisier_local(nume_limba: str) -> Path | None:
 
 
 def scrie_json_pe_linie(cale_fisier: Path, dictionar: dict):
-    """Scrie un JSON valid cu câte o singură intrare pe linie (ușor de citit și compact)."""
     elemente = sorted(dictionar.items())
     with open(cale_fisier, "w", encoding="utf-8") as out:
         out.write("{\n")
@@ -207,7 +474,7 @@ def proceseaza_flux(flux_linii, nume_limba: str):
             continue
 
         canon = None
-        harta_forme: dict[str, list[str]] = defaultdict(list)
+        forme_valide: list[tuple[str, set[str]]] = []
         forme_pt_index = set()
 
         for item in forms_brut:
@@ -224,23 +491,20 @@ def proceseaza_flux(flux_linii, nume_limba: str):
             if set_taguri & TAGURI_IGNORATE:
                 continue
 
-            cheie_gram = compacteaza_taguri(taguri)
-            if forma not in harta_forme[cheie_gram]:
-                harta_forme[cheie_gram].append(forma)
-
-            # În indexul de căutare punem doar forme dintr-un singur cuvânt (fără spații/afixe)
+            forme_valide.append((forma, set_taguri))
             if " " not in forma and not forma.startswith("-") and not forma.endswith("-"):
                 forme_pt_index.add(forma)
 
-        if not harta_forme:
+        if not forme_valide:
             continue
 
-        # 1. Salvăm paradigma completă sub cuvântul de bază (pentru tabel)
-        bloc = {}
-        if canon and canon != word:
-            bloc["_c"] = canon
-        for cheie_gram, lista_f in harta_forme.items():
-            bloc[cheie_gram] = " / ".join(lista_f)
+        if pos == "verb":
+            bloc = construieste_verb(forme_valide, canon, word, nume_limba)
+        else:
+            bloc = construieste_nominal(forme_valide, canon, word)
+
+        if not bloc:
+            continue
 
         lit = litera_tabel(word, nume_limba)
         intrare_cuvant = tabele_pe_litere[lit][word]
@@ -252,7 +516,6 @@ def proceseaza_flux(flux_linii, nume_limba: str):
         intrare_cuvant[cheie_pos] = bloc
         nr_leme += 1
 
-        # 2. Adăugăm toate formele (plus lema curățată) în indexul invers de căutare
         if " " not in word:
             forme_pt_index.add(word)
         if canon and " " not in canon:
@@ -273,7 +536,7 @@ def proceseaza_flux(flux_linii, nume_limba: str):
     )
 
     folder_limba = FOLDER_IESIRE / nume_limba
-    if CURATA_DESTINATIA and folder_limba.exists():
+    if folder_limba.exists():
         shutil.rmtree(folder_limba)
 
     folder_tabele = folder_limba / "tabele"
@@ -309,7 +572,7 @@ def proceseaza_flux(flux_linii, nume_limba: str):
     print(
         f"  Gata [{nume_limba}]: {len(sumar_tabele)} fișiere în tabele/ și {len(sumar_cautare)} fișiere în cautare/"
     )
-    print(f"  Salvat în: {folder_limba}")
+    print(f"  Rescris curat în: {folder_limba}")
 
 
 def main():
@@ -325,7 +588,7 @@ def main():
                     proceseaza_flux(f, nume_limba)
             else:
                 url = gaseste_link_jsonl(url_pagina, url_fallback)
-                print(f"  Streaming direct de pe Kaikki: {url}")
+                print(f"  Descarc și structurez direct de pe Kaikki: {url}")
                 req = urllib.request.Request(url, headers=HEADERS)
                 with urllib.request.urlopen(req, timeout=180) as resp:
                     if url.lower().endswith(".gz"):

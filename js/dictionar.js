@@ -600,7 +600,7 @@ async function loadParadigmIndex(language, group) {
   const cacheKey = `${language}:${group}`;
   if (!paradigmIndexCache.has(cacheKey)) {
     const folder = language === 'gr' ? 'greaca' : 'latina';
-    const request = fetch(`data/paradigmă/${folder}/cautare/${encodeURIComponent(group)}.json`, {
+    const request = fetch(`data/paradigma/${folder}/cautare/${encodeURIComponent(group)}.json`, {
       cache: 'force-cache'
     }).then(async response => {
       if (response.status === 404) return {};
@@ -627,7 +627,7 @@ async function loadParadigmTable(lemma, language) {
   const cacheKey = `${language}:${letter}`;
   if (!paradigmTableCache.has(cacheKey)) {
     const folder = language === 'gr' ? 'greaca' : 'latina';
-    const request = fetch(`data/paradigmă/${folder}/tabele/${encodeURIComponent(letter)}.json`, {
+    const request = fetch(`data/paradigma/${folder}/tabele/${encodeURIComponent(letter)}.json`, {
       cache: 'force-cache'
     }).then(async response => {
       if (response.status === 404) return {};
@@ -1688,7 +1688,154 @@ function runReverseSearch(query) {
   });
 }
 
+function renderParadigmValue(value) {
+  return `<span class="paradigm-form-options">${String(value).split(' / ').map(form =>
+    `<span class="paradigm-form-option">${escapeHtml(form)}</span>`
+  ).join('')}</span>`;
+}
+
+function renderParadigmTable(title, headers, rows) {
+  if (!rows.length) return '';
+  return `
+    <div class="paradigm-subtable">
+      ${title ? `<h3>${escapeHtml(title)}</h3>` : ''}
+      <div class="paradigm-table-wrap">
+        <table class="paradigm-table">
+          <thead><tr>${headers.map(header => `<th>${escapeHtml(header)}</th>`).join('')}</tr></thead>
+          <tbody>
+            ${rows.map(row => `<tr>${row.map((value, index) =>
+              `<td class="${index === row.length - 1 ? 'paradigm-form-value' : ''}">${value}</td>`
+            ).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderStructuredParadigm(partOfSpeech, block) {
+  const labels = {
+    noun: 'Substantiv',
+    verb: 'Verb',
+    adj: 'Adjectiv',
+    adv: 'Adverb',
+    name: 'Nume propriu',
+    pron: 'Pronume',
+    prep: 'Prepoziție',
+    conj: 'Conjuncție',
+    interj: 'Interjecție',
+    num: 'Numeral'
+  };
+  const basePartOfSpeech = partOfSpeech.replace(/_\d+$/u, '');
+  const title = labels[basePartOfSpeech] || partOfSpeech.replaceAll('_', ' ');
+  const sections = [];
+
+  if (block._c) {
+    sections.push(`<p class="paradigm-canonical-form"><span>Forma canonică</span><strong>${escapeHtml(block._c)}</strong></p>`);
+  }
+
+  if (block.moduri) {
+    const rows = [];
+    for (const [mood, tenses] of Object.entries(block.moduri)) {
+      for (const [tense, voices] of Object.entries(tenses)) {
+        for (const [voice, numbers] of Object.entries(voices)) {
+          for (const [number, persons] of Object.entries(numbers)) {
+            for (const [person, form] of Object.entries(persons)) {
+              rows.push([
+                escapeHtml(mood),
+                escapeHtml(tense),
+                escapeHtml(voice),
+                escapeHtml(person),
+                escapeHtml(number),
+                renderParadigmValue(form)
+              ]);
+            }
+          }
+        }
+      }
+    }
+    sections.push(renderParadigmTable(
+      '',
+      ['Mod', 'Timp', 'Diateză', 'Persoană', 'Număr', 'Forme'],
+      rows
+    ));
+  }
+
+  if (block.nepersonale) {
+    const rows = [];
+    for (const [type, forms] of Object.entries(block.nepersonale)) {
+      for (const [description, form] of Object.entries(forms)) {
+        rows.push([escapeHtml(type), escapeHtml(description), renderParadigmValue(form)]);
+      }
+    }
+    sections.push(renderParadigmTable(
+      'Forme nepersonale',
+      ['Tip', 'Caracteristici', 'Forme'],
+      rows
+    ));
+  }
+
+  if (block.declinare_gen) {
+    const rows = [];
+    for (const [group, cases] of Object.entries(block.declinare_gen)) {
+      for (const [grammaticalCase, numbers] of Object.entries(cases)) {
+        for (const [number, form] of Object.entries(numbers)) {
+          rows.push([
+            escapeHtml(group),
+            escapeHtml(grammaticalCase),
+            escapeHtml(number),
+            renderParadigmValue(form)
+          ]);
+        }
+      }
+    }
+    sections.push(renderParadigmTable(
+      'Declinare',
+      ['Grad / gen', 'Caz', 'Număr', 'Forme'],
+      rows
+    ));
+  }
+
+  if (block.declinare) {
+    const rows = [];
+    for (const [grammaticalCase, numbers] of Object.entries(block.declinare)) {
+      for (const [number, form] of Object.entries(numbers)) {
+        rows.push([escapeHtml(grammaticalCase), escapeHtml(number), renderParadigmValue(form)]);
+      }
+    }
+    sections.push(renderParadigmTable(
+      'Declinare',
+      ['Caz', 'Număr', 'Forme'],
+      rows
+    ));
+  }
+
+  if (block.alte_forme) {
+    const rows = Object.entries(block.alte_forme).map(([description, form]) => [
+      escapeHtml(description),
+      renderParadigmValue(form)
+    ]);
+    sections.push(renderParadigmTable(
+      'Alte forme',
+      ['Caracteristici', 'Forme'],
+      rows
+    ));
+  }
+
+  return `<section class="paradigm-block"><h2>${escapeHtml(title)}</h2>${sections.join('')}</section>`;
+}
+
 function renderParadigmTables(paradigm) {
+  const structured = Object.entries(paradigm.paradigms).filter(([, block]) =>
+    block && typeof block === 'object'
+    && ['moduri', 'nepersonale', 'declinare', 'declinare_gen', 'alte_forme'].some(key => key in block)
+  );
+  if (structured.length) {
+    return structured.map(([partOfSpeech, block]) =>
+      renderStructuredParadigm(partOfSpeech, block)
+    ).join('');
+  }
+
   const labels = {
     _c: 'formă canonică',
     act: 'activ',
@@ -1823,7 +1970,7 @@ function renderParadigmTables(paradigm) {
     key.split('.').forEach(part => {
       const column = columns.find(([, tags]) => tags.has(part));
       if (part === '_c' || part === 'alternative') {
-        values.mood = translateTag(part);
+        values.notes.push(translateTag(part));
       } else if (column) {
         const [name] = column;
         const translated = name === 'person'
@@ -1839,40 +1986,81 @@ function renderParadigmTables(paradigm) {
 
   return Object.entries(paradigm.paradigms).map(([partOfSpeech, forms]) => {
     if (!forms || typeof forms !== 'object' || Array.isArray(forms)) return '';
-    const displayPartOfSpeech = partOfSpeechLabels[partOfSpeech.replace(/_\d+$/u, '')]
-      || partOfSpeech.replaceAll('_', ' ');
-    const rows = Object.entries(forms).map(([key, value]) => {
-      const fields = splitParadigmKey(key);
+    const basePartOfSpeech = partOfSpeech.replace(/_\d+$/u, '');
+    const displayPartOfSpeech = partOfSpeechLabels[basePartOfSpeech]
+      || basePartOfSpeech.replaceAll('_', ' ');
+    const parsedForms = Object.entries(forms).map(([key, value]) => ({
+      key,
+      value,
+      fields: splitParadigmKey(key)
+    }));
+    const isVerb = basePartOfSpeech === 'verb';
+    const isNominal = ['noun', 'name', 'adj', 'pron', 'num'].includes(basePartOfSpeech);
+    const tenseTags = new Set(['pres', 'impf', 'fut', 'aor', 'perf', 'plup', 'futp', 'past']);
+    const hasExplicitTense = parsedForms.some(({ key }) =>
+      key.split('.').some(tag => tenseTags.has(tag))
+    );
+    const hasCase = parsedForms.some(({ key }) =>
+      key.split('.').some(tag => ['nom', 'gen', 'dat', 'acc', 'abl', 'voc', 'loc', 'ins'].includes(tag))
+    );
+    const hasMultipleValues = parsedForms.some(({ value }) => String(value).includes(' / '));
+    const columnsForPart = isVerb
+      ? [
+        ['Persoană', 'person'],
+        ['Diateză', 'voice'],
+        ['Mod / formă', 'mood'],
+        ...(hasExplicitTense ? [['Timp', 'tense']] : []),
+        ['Număr', 'number'],
+        ['Gen', 'gender'],
+        ['Alte indicații', 'notes'],
+        [isVerb && hasMultipleValues && !hasExplicitTense ? 'Forme (ordinea sursei)' : 'Formă', 'value']
+      ]
+      : isNominal
+        ? [
+          ['Caz', 'case'],
+          ['Număr', 'number'],
+          ['Gen', 'gender'],
+          ['Alte indicații', 'notes'],
+          ['Formă', 'value']
+        ]
+        : [
+          ['Grad / formă', 'mood'],
+          ...(hasCase ? [['Caz', 'case']] : []),
+          ['Număr', 'number'],
+          ['Gen', 'gender'],
+          ['Alte indicații', 'notes'],
+          ['Formă', 'value']
+        ];
+    const rows = parsedForms.map(({ value, fields }) => {
+      const formatValue = String(value).split(' / ').map(form =>
+        `<span class="paradigm-form-option">${escapeHtml(form)}</span>`
+      ).join('');
+      const cellValues = {
+        ...fields,
+        notes: fields.notes.join(' · ') || '—',
+        value: `<span class="paradigm-form-options">${formatValue}</span>`
+      };
       return `
         <tr>
-          <td>${escapeHtml(fields.person)}</td>
-          <td>${escapeHtml(fields.voice)}</td>
-          <td>${escapeHtml(fields.mood)}</td>
-          <td>${escapeHtml(fields.tense)}</td>
-          <td>${escapeHtml(fields.case)}</td>
-          <td>${escapeHtml(fields.number)}</td>
-          <td>${escapeHtml(fields.gender)}</td>
-          <td>${escapeHtml(fields.notes.join(' · ') || '—')}</td>
-          <td class="paradigm-form-value">${escapeHtml(value)}</td>
+          ${columnsForPart.map(([label, field]) => `
+            <td class="${field === 'value' ? 'paradigm-form-value' : ''}">
+              ${field === 'value' ? cellValues[field] : escapeHtml(cellValues[field] || '—')}
+            </td>
+          `).join('')}
         </tr>
       `;
     }).join('');
     return `
       <section class="paradigm-block">
         <h2>${escapeHtml(displayPartOfSpeech)}</h2>
+        ${isVerb && hasMultipleValues && !hasExplicitTense ? `
+          <p class="paradigm-source-note">Sursa grupează mai multe variante și timpuri sub aceeași categorie, fără etichete individuale. Aceste forme sunt păstrate separat mai jos, în ordinea din sursă; timpul lor nu este inventat.</p>
+        ` : ''}
         <div class="paradigm-table-wrap">
           <table class="paradigm-table">
             <thead>
               <tr>
-                <th>Persoană</th>
-                <th>Diateză</th>
-                <th>Mod / formă</th>
-                <th>Timp</th>
-                <th>Caz</th>
-                <th>Număr</th>
-                <th>Gen</th>
-                <th>Alte indicații</th>
-                <th>Formă</th>
+                ${columnsForPart.map(([label]) => `<th>${escapeHtml(label)}</th>`).join('')}
               </tr>
             </thead>
             <tbody>${rows}</tbody>
