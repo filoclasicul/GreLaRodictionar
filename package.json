@@ -1,0 +1,11 @@
+{
+  "name": "greclarodictionar",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-public.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.51.0"
+  }
+}

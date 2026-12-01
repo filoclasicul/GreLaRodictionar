@@ -10,6 +10,16 @@
 - `js/tts.js` implementează funcția de text-to-speech (citire vocală) pentru texte.
 - `data/litere/` păstrează dicționarele organizate pe limbă și literă; `data/texte/` păstrează textele organizate pe limbă și autor.
 
+## Cloudflare Workers
+
+Comandă de build: `npm run build`
+
+Director static: `public/` (generat)
+
+Comandă de deploy: `npm run deploy` sau `npx wrangler deploy`
+
+Worker-ul din `worker.js` servește activele statice și păstrează endpointul `POST /api/feedback` din `functions/api/feedback.js`.
+
 ## Noutăți: Text-to-Speech (TTS) 🔊
 
 Acum poți **asculta textele latine și grecești** cu voce sintetică! 
