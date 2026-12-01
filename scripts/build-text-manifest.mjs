@@ -43,6 +43,44 @@ function extractElementText(source, name) {
   return match ? decodeXmlText(match[1]) : '';
 }
 
+function metadataFromPath(relativePath) {
+  const parts = relativePath.split('/');
+  const fileName = parts.at(-1).replace(/\.(xml|json)$/i, '');
+  const stem = fileName
+    .replace(/\.part\.\d+$/i, '')
+    .replace(/\.[^.]+(?:-[a-z]+)?\d*$/i, '')
+    .replace(/[_-]+/g, ' ')
+    .trim();
+  const source = parts[1] || '';
+  let author = '';
+  let title = stem;
+
+  if (source === '5_latin_library_txt') {
+    const isAnonymous = /^(?:12tables|\d{4}|anonymous)$/i.test(fileName);
+    author = isAnonymous ? 'Anonymous' : stem;
+    title = stem;
+  } else if (/\./.test(stem)) {
+    [author, ...title] = stem.split('.');
+    title = title.join('.');
+  }
+
+  return {
+    author: author.trim(),
+    title: title.trim()
+  };
+}
+
+function humanizeNewMetadata(value) {
+  return String(value || '')
+    .replace(/[_]+/g, ' ')
+    .split(/\s+/)
+    .map(word => word && !/\p{Lu}/u.test(word)
+      ? word[0].toLocaleUpperCase('ro') + word.slice(1)
+      : word)
+    .join(' ')
+    .trim();
+}
+
 function readTeiMetadata(content) {
   const header = /<teiHeader\b[^>]*>([\s\S]*?)<\/teiHeader\s*>/i.exec(content)?.[1] || '';
   const titleStatement = /<titleStmt\b[^>]*>([\s\S]*?)<\/titleStmt\s*>/i.exec(header)?.[1] || header;
@@ -66,8 +104,8 @@ async function readDocumentMetadata(file) {
   const relativePath = path.relative(textRoot, file).split(path.sep).join('/');
   const indexed = indexedMetadata.get(relativePath);
   const collection = relativePath.split('/')[0];
-  const defaultLanguage = collection === 'perseus_greaca' ? 'grc'
-    : collection === 'perseus_latina' ? 'lat'
+  const defaultLanguage = ['perseus_greaca', 'texte_greaca'].includes(collection) ? 'grc'
+    : ['perseus_latina', 'texte_latina'].includes(collection) ? 'lat'
       : '';
   let metadata;
   if (/\.json$/i.test(file)) {
@@ -81,10 +119,14 @@ async function readDocumentMetadata(file) {
   } else {
     metadata = readTeiMetadata(content);
   }
+  const pathMetadata = metadataFromPath(relativePath);
+  const isNewCollection = collection === 'texte_greaca' || collection === 'texte_latina';
+  const title = metadata.title || indexed?.titlu || pathMetadata.title || path.basename(file, path.extname(file));
+  const author = indexed?.autor || metadata.author || pathMetadata.author || 'Anonymous';
 
   return {
-    title: metadata.title || indexed?.titlu || '',
-    author: indexed?.autor || metadata.author || '',
+    title: isNewCollection ? humanizeNewMetadata(title) : title,
+    author: isNewCollection ? humanizeNewMetadata(author) : author,
     language: metadata.language || defaultLanguage,
     volume: metadata.volume || '1'
   };
@@ -92,9 +134,10 @@ async function readDocumentMetadata(file) {
 
 const documents = await findDocuments(textRoot);
 const references = await Promise.all(documents
-  .filter(file => !['index.json', 'texte.json'].includes(
-    path.relative(textRoot, file).split(path.sep).join('/')
-  ))
+  .filter(file => {
+    const relativePath = path.relative(textRoot, file).split(path.sep).join('/');
+    return !['index.json', 'texte.json', '_istoric_descarcari.json'].includes(relativePath);
+  })
   .map(async file => ({
     path: path.relative(textRoot, file).split(path.sep).join('/'),
     ...await readDocumentMetadata(file)

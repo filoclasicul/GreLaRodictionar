@@ -4,3 +4,6 @@
 /data/paradigma/greaca/tabele_backup/
 /data/paradigma/greaca/tabele_tmp/
 /data/paradigma/greaca/tabele_test/
+__pycache__/
+*.pyc
+/data/texte/_istoric_descarcari.json

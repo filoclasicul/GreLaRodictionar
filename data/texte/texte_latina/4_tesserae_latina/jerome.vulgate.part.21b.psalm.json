@@ -1,0 +1,20 @@
+{
+  "title": "vulgate.part.21b.psalm",
+  "author": "jerome",
+  "language": "lat",
+  "source": "cltk/lat_text_tesserae",
+  "chapters": [
+    {
+      "number": "1",
+      "paragraphs": [
+        "hic psalmus proprie scriptus David et extra numerum cum pugnavit cum Goliad pusillus eram inter fratres meos et adulescentior in domo patris mei pascebam oves patris mei;",
+        "manus meae fecerunt organum digiti mei aptaverunt psalterium;",
+        "et quis adnuntiabit Domino meo ipse Dominus ipse omnium exaudiet;",
+        "ipse misit angelum suum et tulit me de ovibus patris mei et unxit me in misericordia unctionis suae;",
+        "fratres mei boni et magni et non fuit beneplacitum in eis Domino;",
+        "exivi obviam alienigenae et maledixit mihi in simulacris suis;",
+        "ego autem evaginato ab eo ipsius gladio amputavi caput eius et abstuli obprobrium de filiis Israhel;"
+      ]
+    }
+  ]
+}

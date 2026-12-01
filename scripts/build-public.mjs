@@ -18,6 +18,7 @@ for (const target of copyTargets) {
     recursive: true,
     filter: source => !excludedPaths.some(path => source === path || source.startsWith(`${path}/`))
       && !source.includes('/__pycache__/')
+      && !source.endsWith('/data/texte/_istoric_descarcari.json')
   });
 }
 

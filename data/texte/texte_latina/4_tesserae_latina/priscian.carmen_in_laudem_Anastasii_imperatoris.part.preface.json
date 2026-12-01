@@ -1,0 +1,35 @@
+{
+  "title": "carmen in laudem Anastasii imperatoris.part.preface",
+  "author": "priscian",
+  "language": "lat",
+  "source": "cltk/lat_text_tesserae",
+  "chapters": [
+    {
+      "number": "1",
+      "paragraphs": [
+        "Summi poetae quae solent in uersibus,",
+        "Quos imperatorum modulantur laudibus,",
+        "Proferre, caelum cum petunt et sidera",
+        "Aduersa naturae sequentes impie,",
+        "Tibi sciens quod displicent nimis pio,",
+        "Nihil nefandum, nil nisi uerum loquar.",
+        "Nam qui tribuit mortalibus caelestia,",
+        "Sapientium damnatur arbitrio pari;",
+        "Et si qua uere praedicat, non creditur,",
+        "Cum falsa ceperit canens exordia.",
+        "Quare, precor, libenter audias tua",
+        "Quae cuncta non ego potero producere",
+        "(Non mille dentur si mihi linguae, simul",
+        "Fons ingeni sit carmen effundens nouum),",
+        "Sed parte ferre qua ualeo pro uiribus,",
+        "Decerpta lucem conferat quae cantibus.",
+        "Quod more miro fit; solent nam carmina",
+        "Addere decus rebus magis quam sumere.",
+        "Deo fauente iam subibo pondera",
+        "Laudis, serenus quae releuat uultus mihi,",
+        "Praesens ubique cernitur qui sensibus,",
+        "Arcana nudans principis mitissimi."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "romulea.part.fragments",
+  "author": "dracontius",
+  "language": "lat",
+  "source": "cltk/lat_text_tesserae",
+  "chapters": [
+    {
+      "number": "1",
+      "paragraphs": [
+        "Sericus in uentos gemmato lumine serpens",
+        "Tenditur, et rutilas uibrat per nubila cristas."
+      ]
+    }
+  ]
+}

@@ -154,8 +154,8 @@ function validateTextDatabase(data) {
 
 function getTextLanguageGroup(path) {
   const collection = typeof path === 'string' ? path.split('/')[0] : '';
-  if (collection === 'gr' || collection === 'perseus_greaca') return 'gr';
-  if (collection === 'lat' || collection === 'perseus_latina') return 'lat';
+  if (collection === 'gr' || collection === 'perseus_greaca' || collection === 'texte_greaca') return 'gr';
+  if (collection === 'lat' || collection === 'perseus_latina' || collection === 'texte_latina') return 'lat';
   return '';
 }
 
@@ -165,7 +165,10 @@ function textDocumentUrl(reference) {
 }
 
 function getTextAuthorProfile(reference) {
-  const authorFolder = reference.path.split('/')[1];
+  const pathParts = reference.path.split('/');
+  const collection = pathParts[0];
+  if (!['gr', 'lat', 'perseus_greaca', 'perseus_latina'].includes(collection)) return null;
+  const authorFolder = pathParts[1];
   if (reference.path.includes('/phi0478.')) return null;
   return authorProfiles[authorFolder] || null;
 }
@@ -242,8 +245,8 @@ function loadTeiText(reference, content) {
     throw new TypeError(`Fișierul ${reference.path} nu conține un text TEI complet.`);
   }
 
-  const title = elementText(firstElement(xml, 'title'));
-  const author = elementText(firstElement(xml, 'author'));
+  const title = elementText(firstElement(xml, 'title')) || reference.title || '';
+  const author = elementText(firstElement(xml, 'author')) || reference.author || '';
   const source = elementText(firstElement(xml, 'authority'));
   const licenseElement = firstElement(xml, 'licence');
   const monograph = firstElement(xml, 'monogr');
@@ -454,8 +457,13 @@ function parseJsonText(reference, data) {
 
   const languageGroup = getTextLanguageGroup(reference.path);
   const authorProfile = getTextAuthorProfile(reference);
-  const title = typeof data.title === 'string' ? data.title.trim() : '';
-  const author = authorProfile?.name || (typeof data.author === 'string' ? data.author.trim() : '');
+  const title = reference.title
+    || (typeof data.title === 'string' ? data.title.trim() : '')
+    || '';
+  const author = authorProfile?.name
+    || reference.author
+    || (typeof data.author === 'string' ? data.author.trim() : '')
+    || '';
   const normalizeParagraphs = (value, label) => {
     if (value === undefined) return [];
     if (!Array.isArray(value) || value.some(paragraph => typeof paragraph !== 'string')) {
