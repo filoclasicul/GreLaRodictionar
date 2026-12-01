@@ -69,6 +69,7 @@ const dictionaryPageTitle = document.title;
 let textDatabase = [];
 let textDatabaseLoaded = false;
 let textDatabaseLoadPromise = null;
+let textSearchRequestId = 0;
 let textCatalog = [];
 let textCatalogLoaded = false;
 let textCatalogLoadPromise = null;
@@ -205,6 +206,7 @@ let activeTextChapter = null;
 
 
 function syncSitePageFromLocation() {
+  const previousSitePage = document.body.dataset.sitePage;
   const showingTexts = window.location.hash === '#texte';
   const aboutHash = window.location.hash.slice(1);
   const showingAbout = aboutHash === 'despre' || aboutHash.startsWith('despre-');
@@ -217,11 +219,39 @@ function syncSitePageFromLocation() {
       : showingAbout
         ? 'about'
         : 'dictionary';
+  if (showingTexts && previousSitePage && previousSitePage !== 'texts') {
+    const cleanState = window.history.state && typeof window.history.state === 'object'
+      ? { ...window.history.state }
+      : {};
+    delete cleanState[TEXT_BROWSER_HISTORY_KEY];
+    window.history.replaceState(cleanState, '', window.location.href);
+  }
   if (!showingTexts) {
+    textSearchRequestId += 1;
+    cancelTextNavigationLoad();
     textsSearchResults.hidden = true;
     textsSearchResults.replaceChildren();
     textsAutocomplete.classList.remove('active');
+    textsAutocompleteList.replaceChildren();
+    textsSearchInput.value = '';
+    textsLatinAuthorFilter.value = '';
+    textsGreekAuthorFilter.value = '';
+    textsWorkFilter.value = '';
+    textsLatinAuthorFilter.removeAttribute('data-internal-value');
+    textsGreekAuthorFilter.removeAttribute('data-internal-value');
+    document.querySelectorAll('.texts-filter-list').forEach(list => {
+      list.hidden = true;
+    });
+    document.querySelectorAll('.texts-filter-toggle').forEach(toggle => {
+      toggle.textContent = '⌃';
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+    textsChapterView.replaceChildren();
+    textsChapterView.hidden = true;
+    textsBrowser.hidden = false;
+    textNavigation = { level: 'collections', languageGroup: '', author: '', work: '', volume: '' };
     activeTextChapter = null;
+    setTextsSearchStatus('');
   }
   if (!showingTexts) showingTextFavoritesPage = false;
   homePage.hidden = !showingHome;
@@ -937,21 +967,40 @@ textsSearchForm.addEventListener('submit', async event => {
 });
 
 textsLatinAuthorFilter.addEventListener('input', () => {
+  invalidateTextSearchView();
   if (textsLatinAuthorFilter.value.trim()) textsGreekAuthorFilter.value = '';
   populateTextWorkFilter();
   updateTextAutocomplete(textsSearchInput.value);
 });
 
 textsGreekAuthorFilter.addEventListener('input', () => {
+  invalidateTextSearchView();
   if (textsGreekAuthorFilter.value.trim()) textsLatinAuthorFilter.value = '';
   populateTextWorkFilter();
   updateTextAutocomplete(textsSearchInput.value);
 });
 
+textsWorkFilter.addEventListener('input', invalidateTextSearchView);
+
+function invalidateTextSearchView() {
+  textSearchRequestId += 1;
+  if (textsSearchResults.hidden && !activeTextChapter) return;
+  textsSearchResults.hidden = true;
+  textsSearchResults.replaceChildren();
+  textsBrowser.hidden = false;
+  activeTextChapter = null;
+  textNavigation = { level: 'collections', languageGroup: '', author: '', work: '', volume: '' };
+  setTextsSearchStatus('');
+  renderTextBrowser();
+}
+
 textsClearFilters.addEventListener('click', () => {
+  textSearchRequestId += 1;
   textsLatinAuthorFilter.value = '';
   textsGreekAuthorFilter.value = '';
   textsWorkFilter.value = '';
+  textsLatinAuthorFilter.removeAttribute('data-internal-value');
+  textsGreekAuthorFilter.removeAttribute('data-internal-value');
   populateTextWorkFilter();
   textsAutocomplete.classList.remove('active');
   document.querySelectorAll('.texts-filter-list').forEach(list => {
@@ -967,6 +1016,7 @@ textsClearFilters.addEventListener('click', () => {
 });
 
 textsSearchInput.addEventListener('input', () => {
+  textSearchRequestId += 1;
   document.querySelectorAll('.texts-filter-list').forEach(list => {
     list.hidden = true;
   });

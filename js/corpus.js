@@ -954,6 +954,7 @@ function showTextChapter(record, chapter, replaceHistory = false) {
 }
 
 function cancelTextNavigationLoad() {
+  textSearchRequestId += 1;
   textNavigationLoadId += 1;
   textNavigationLoading = false;
 }
@@ -1913,8 +1914,12 @@ function getSelectedTextAuthor() {
   const greekAuthorDisplay = textsGreekAuthorFilter?.value.trim() || '';
   
   // Use internal value if available (original English name), otherwise use display name
-  const latinAuthor = textsLatinAuthorFilter?.dataset.internalValue || latinAuthorDisplay;
-  const greekAuthor = textsGreekAuthorFilter?.dataset.internalValue || greekAuthorDisplay;
+  const latinAuthor = latinAuthorDisplay
+    ? textsLatinAuthorFilter?.dataset.internalValue || latinAuthorDisplay
+    : '';
+  const greekAuthor = greekAuthorDisplay
+    ? textsGreekAuthorFilter?.dataset.internalValue || greekAuthorDisplay
+    : '';
   
   const languageGroup = latinAuthor ? 'lat' : greekAuthor ? 'gr' : '';
   const author = latinAuthor || greekAuthor;
@@ -2012,6 +2017,7 @@ function setupTextFilterAutocomplete(input, listId, getOptions, isAuthor, origin
       button.setAttribute('role', 'option');
       button.addEventListener('mousedown', event => event.preventDefault());
       button.addEventListener('click', () => {
+        invalidateTextSearchView();
         // If we have original options (for author mapping), use the English name internally
         const internalValue = (isAuthor && originalOptions) ? originalOptions[getOptions().indexOf(option)] : option;
         input.value = option;
@@ -2025,8 +2031,13 @@ function setupTextFilterAutocomplete(input, listId, getOptions, isAuthor, origin
         }
         if (isAuthor) {
           const isLatin = input === textsLatinAuthorFilter;
-          if (isLatin) textsGreekAuthorFilter.value = '';
-          else textsLatinAuthorFilter.value = '';
+          if (isLatin) {
+            textsGreekAuthorFilter.value = '';
+            textsGreekAuthorFilter.removeAttribute('data-internal-value');
+          } else {
+            textsLatinAuthorFilter.value = '';
+            textsLatinAuthorFilter.removeAttribute('data-internal-value');
+          }
           textsWorkFilter.value = '';
           populateTextWorkFilter();
           updateTextAutocomplete(textsSearchInput.value);
@@ -2045,6 +2056,7 @@ function setupTextFilterAutocomplete(input, listId, getOptions, isAuthor, origin
 
   input.onfocus = renderOptions;
   input.oninput = () => {
+    input.removeAttribute('data-internal-value');
     if (isAuthor) {
       textsWorkFilter.value = '';
       populateTextWorkFilter();
@@ -2150,9 +2162,11 @@ function openTextDocumentFromResult(entry, query) {
 }
 
 async function renderTextsSearchResults(query) {
+  cancelTextNavigationLoad();
+  const requestId = ++textSearchRequestId;
+  const requestedQuery = String(query ?? '');
   textsSearchResults.replaceChildren();
   textsAutocomplete.classList.remove('active');
-  cancelTextNavigationLoad();
   activeTextChapter = null;
   if (showingTextFavoritesPage) {
     renderTextFavoritesPage();
@@ -2160,7 +2174,7 @@ async function renderTextsSearchResults(query) {
     return;
   }
 
-  const normalizedQuery = normalizeTextSearch(query);
+  const normalizedQuery = normalizeTextSearch(requestedQuery);
 
   if (!normalizedQuery) {
     renderTextBrowser();
@@ -2168,7 +2182,7 @@ async function renderTextsSearchResults(query) {
     return;
   }
 
-  const wordCount = getTextSearchWordCount(query);
+  const wordCount = getTextSearchWordCount(requestedQuery);
   const isPhraseSearch = wordCount >= 4;
 
   textsBrowser.hidden = true;
@@ -2177,20 +2191,22 @@ async function renderTextsSearchResults(query) {
     setTextsSearchStatus('Se caută în textele accesate…');
     await loadTextDatabase();
   }
+  if (requestId !== textSearchRequestId
+    || window.location.hash !== '#texte'
+    || textsSearchInput.value !== requestedQuery) {
+    return;
+  }
   let matchCount = 0;
   const matches = [];
+  const selectedAuthor = getSelectedTextAuthor();
   textDatabase.forEach(entry => {
-    const latinAuthor = textsLatinAuthorFilter?.value.trim() || '';
-    const greekAuthor = textsGreekAuthorFilter?.value.trim() || '';
     const workFilter = textsWorkFilter?.value.trim() || '';
-    if (latinAuthor && !(entry.languageGroup === 'lat'
-      && normalizeTextSearch(entry.author) === normalizeTextSearch(latinAuthor))) return;
-    if (greekAuthor && !(entry.languageGroup === 'gr'
-      && normalizeTextSearch(entry.author) === normalizeTextSearch(greekAuthor))) return;
+    if (selectedAuthor && !(entry.languageGroup === selectedAuthor.languageGroup
+      && normalizeTextSearch(entry.author) === normalizeTextSearch(selectedAuthor.author))) return;
     if (workFilter && normalizeTextSearch(entry.title) !== normalizeTextSearch(workFilter)) return;
 
     if (isPhraseSearch) {
-      const phraseMatches = findTextPhraseParagraphMatches(entry, query);
+      const phraseMatches = findTextPhraseParagraphMatches(entry, requestedQuery);
       if (phraseMatches.length) {
         matchCount += phraseMatches.length;
         matches.push({ entry, phraseMatches });
@@ -2199,7 +2215,7 @@ async function renderTextsSearchResults(query) {
     }
 
     const searchableContent = [entry.title, entry.author || '', entry.language || '', entry.text].join(' ');
-    if (matchesTextSearch(searchableContent, query, entry.languageGroup)) {
+    if (matchesTextSearch(searchableContent, requestedQuery, entry.languageGroup)) {
       matchCount += 1;
       matches.push({ entry, phraseMatches: [] });
     }
@@ -2213,7 +2229,7 @@ async function renderTextsSearchResults(query) {
   }
 
   matches.forEach(({ entry, phraseMatches }) =>
-    textsSearchResults.appendChild(createTextResultCard(entry, query, phraseMatches))
+    textsSearchResults.appendChild(createTextResultCard(entry, requestedQuery, phraseMatches))
   );
   setTextsSearchStatus(isPhraseSearch
     ? `${matchCount} ${matchCount === 1 ? 'potrivire găsită' : 'potriviri găsite'} în paragrafe.`
