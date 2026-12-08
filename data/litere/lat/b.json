@@ -1,130 +1,341 @@
 {
-  "b": {
-    "indicatii": "f., n., indecl.",
-    "pos": "subst. indecl.",
-    "definitie_ro": "(a doua literă a alfabetului roman); (diverse abrevieri): B = bonus sau bene (în inscripții); B. D. = bona dea; B. M. = bene merenti; bonae memoriae; B. M. P. = bene merenti posuit; B. D. S. M. = bene de se merito sau merita, etc.",
-    "trimite_la": "",
-    "paradigma": []
+  "baccifer": {
+    "definitie_ro": "v. bacifer",
+    "paradigma": [],
+    "variante": [
+      "baccĭfer"
+    ]
   },
-  "Baal": {
-    "variante": ["Bāhal"],
-    "indicatii": "gen. -alis",
-    "pos": "subst. m., indecl.",
-    "definitie_ro": "Baal (idol al asirienilor și fenicienilor) (Bibl.); numele mai multor personaje (Bibl.).",
-    "trimite_la": "",
-    "paradigma": []
+  "balista1": {
+    "definitie_ro": "v. ballist-",
+    "paradigma": [],
+    "variante": [
+      "balista, balistārĭus",
+      "balistĭa"
+    ]
   },
-  "Baba": {
-    "indicatii": "-ae",
-    "pos": "subst. m.",
-    "definitie_ro": "nume de sclav (Sen. Ep. 15, 8).",
-    "trimite_la": "",
-    "paradigma": []
+  "balneae": {
+    "definitie_ro": "v. balneum",
+    "paradigma": [],
+    "variante": [
+      "balneae"
+    ]
   },
-  "băbæ": {
-    "variante": ["βαβαί"],
-    "indicatii": "",
-    "pos": "interj.",
-    "definitie_ro": "interjecție de admirație și de aprobare: oh! ah! foarte bine! la perfecție! (Pl. Cas. 806; Ps. 365; Pers. 806; Petr. 37, 9).",
-    "trimite_la": "",
-    "paradigma": []
+  "Baltia": {
+    "definitie_ro": "v. Balcia",
+    "paradigma": [],
+    "variante": [
+      "Baltia"
+    ]
   },
-  "babæcălus": {
-    "indicatii": "-i (din babæ)",
-    "pos": "subst. m.",
-    "definitie_ro": "prost, imbecil (Petr. 37, 10).",
-    "trimite_la": "",
-    "paradigma": []
+  "barbaries": {
+    "definitie_ro": "v. barbaria",
+    "paradigma": [],
+    "variante": [
+      "barbărĭes"
+    ]
   },
-  "Babba": {
-    "indicatii": "-ae",
-    "pos": "subst. f.",
-    "definitie_ro": "oraș din Mauritania Tingitana (numit și Julia Campestris) (Plin. 5, 5).",
-    "trimite_la": "",
-    "paradigma": []
+  "barbiton": {
+    "definitie_ro": "v. barbitos",
+    "paradigma": [],
+    "variante": [
+      "barbĭtŏn"
+    ]
   },
-  "Babel": {
-    "indicatii": "-ēlis",
-    "pos": "subst. f.",
-    "definitie_ro": "= Babylon (Itala, Gen. 10, 10; Hieron. Hebr. p. 16, 15 Lag.).",
-    "trimite_la": "",
-    "paradigma": []
+  "Barbosthenes": {
+    "definitie_ro": "v. Barnosthenes",
+    "paradigma": [],
+    "variante": [
+      "Barbosthĕnes"
+    ]
   },
-  "Babĭa": {
-    "indicatii": "-ae",
-    "pos": "subst. f.",
-    "definitie_ro": "oraș din Italia meridională (Plin. 14, 69).",
-    "trimite_la": "",
-    "paradigma": []
+  "batuo": {
+    "definitie_ro": "v. battuo",
+    "paradigma": [],
+    "variante": [
+      "bātŭo"
+    ]
   },
-  "babĭgĕr": {
-    "indicatii": "-ĕra, -ĕrum",
-    "pos": "adj.",
-    "definitie_ro": "prost (Gloss. 4, 487, 24).",
-    "trimite_la": "",
-    "paradigma": []
+  "Belides": {
+    "definitie_ro": "v. Belus",
+    "paradigma": [],
+    "variante": [
+      "Belides",
+      "Belis"
+    ]
   },
-  "Babĭlus": {
-    "indicatii": "-i",
-    "pos": "subst. m.",
-    "definitie_ro": "astronom din timpul lui Nero (Suet. Ner. 36).",
-    "trimite_la": "",
-    "paradigma": []
+  "Bellonarii": {
+    "definitie_ro": "v. Bellona",
+    "paradigma": [],
+    "variante": [
+      "Bellōnārii"
+    ]
   },
-  "babio": {
-    "indicatii": "-īre",
-    "pos": "vb. intranz.",
-    "definitie_ro": "a se lăuda (Gloss.).",
-    "trimite_la": "",
-    "paradigma": []
+  "belluosus": {
+    "definitie_ro": "v. beluosus",
+    "paradigma": [],
+    "variante": [
+      "belluōsus"
+    ]
   },
-  "Babrĭus": {
-    "indicatii": "-ĭi",
-    "pos": "subst. m.",
-    "definitie_ro": "fabulist grec (Avian. Praef.).",
-    "trimite_la": "",
-    "paradigma": []
+  "bellutus": {
+    "definitie_ro": "v. belutus",
+    "paradigma": [],
+    "variante": [
+      "bellūtus"
+    ]
   },
-  "Babullĭus": {
-    "indicatii": "-ĭi",
-    "pos": "subst. m.",
-    "definitie_ro": "roman bogat, prieten cu Cezar (Cic. Att. 13, 48, 1).",
-    "trimite_la": "",
-    "paradigma": []
+  "belluus": {
+    "definitie_ro": "v. beluus",
+    "paradigma": [],
+    "variante": [
+      "belluus"
+    ]
   },
-  "Băbŭlōnĭcus": {
-    "indicatii": "-a, -um",
-    "pos": "adj.",
-    "definitie_ro": "= Babylonicus (Edict. Diocl. 9, 17).",
-    "trimite_la": "",
-    "paradigma": []
+  "benefio": {
+    "definitie_ro": "v. benefacio",
+    "paradigma": [],
+    "variante": [
+      "bĕnĕfīo"
+    ]
   },
-  "băbŭlus": {
-    "indicatii": "-i",
-    "pos": "subst. m.",
-    "definitie_ro": "lăudăros (Apul. M. 4, 14).",
-    "trimite_la": "",
-    "paradigma": []
+  "berbex": {
+    "definitie_ro": "v. vervex",
+    "paradigma": [],
+    "variante": [
+      "berbex"
+    ]
   },
-  "băburrus": {
-    "indicatii": "-a, -um",
-    "pos": "adj.",
-    "definitie_ro": "prost, nerod (Isid. Orig. 10, 31).",
-    "trimite_la": "",
-    "paradigma": []
+  "Beronice": {
+    "definitie_ro": "v. Berenice",
+    "paradigma": [],
+    "variante": [
+      "Bĕrŏnīcē"
+    ]
   },
-  "Băbylō": {
-    "indicatii": "-ōnis",
-    "pos": "subst. m.",
-    "definitie_ro": "un babilonian; (fig.) un nabab (Ter. Ad. 915).",
-    "trimite_la": "",
-    "paradigma": []
+  "Betis2": {
+    "definitie_ro": "v. Baetis",
+    "paradigma": [],
+    "variante": [
+      "Bētis"
+    ]
   },
-  "Băbylōn": {
-    "indicatii": "-ōnis (acc. -ōna)",
-    "pos": "subst. f.",
-    "definitie_ro": "Babilon (vechea capitală a caldeenilor, pe Eufrat) (Cic. Div. 1, 47) ¶ 1. Băbylōnĭcus, a, um (sau -nĭus, -nīus, -niensis, e), din Babilon, babilonian (Manil. 4, 530; Plin. 8, 196; Pl. Truc. 472; Pl. Truc. 84). ¶ 2. Băbylōnĭi, ōrum, m., babilonienii (Cic. Div. 2, 97). ¶ 3. Băbylōnĭca, ōrum, n., covoare babiloniene; stofe brodate (Pl. St. 378; Lucr. 4, 1026).",
-    "trimite_la": "",
-    "paradigma": []
+  "Betriacum": {
+    "definitie_ro": "v. Bedriacum",
+    "paradigma": [],
+    "variante": [
+      "Betriacum"
+    ]
+  },
+  "betulus": {
+    "definitie_ro": "v. baetulus",
+    "paradigma": [],
+    "variante": [
+      "betŭlus"
+    ]
+  },
+  "bito1": {
+    "definitie_ro": "v. beto",
+    "paradigma": [],
+    "variante": [
+      "bīto"
+    ]
+  },
+  "blandities": {
+    "definitie_ro": "v. blanditia",
+    "paradigma": [],
+    "variante": [
+      "blandities"
+    ]
+  },
+  "blechnon": {
+    "definitie_ro": "v. blachnon",
+    "paradigma": [],
+    "variante": [
+      "blēchnon"
+    ]
+  },
+  "Boadicea": {
+    "definitie_ro": "v. Boudicea",
+    "paradigma": [],
+    "variante": [
+      "Boadicēa"
+    ]
+  },
+  "bocas": {
+    "definitie_ro": "v. box",
+    "paradigma": [],
+    "variante": [
+      "bocas"
+    ]
+  },
+  "boculus": {
+    "definitie_ro": "v. buculus",
+    "paradigma": [],
+    "variante": [
+      "bōculus",
+      "bōcula"
+    ]
+  },
+  "Bohemi": {
+    "definitie_ro": "v. Boil",
+    "paradigma": [],
+    "variante": [
+      "Bohemi"
+    ]
+  },
+  "Boicus ager": {
+    "definitie_ro": "v. Boii",
+    "paradigma": [],
+    "variante": [
+      "Boicus ăger"
+    ]
+  },
+  "bova1": {
+    "definitie_ro": "v. boa",
+    "paradigma": [],
+    "variante": [
+      "bova"
+    ]
+  },
+  "bovile": {
+    "definitie_ro": "v. bubile",
+    "paradigma": [],
+    "variante": [
+      "bŏvīle"
+    ]
+  },
+  "bovis": {
+    "definitie_ro": "v. bos",
+    "paradigma": [],
+    "variante": [
+      "bŏvis"
+    ]
+  },
+  "bovo": {
+    "definitie_ro": "v. boo",
+    "paradigma": [],
+    "variante": [
+      "bŏvo"
+    ]
+  },
+  "brachile": {
+    "definitie_ro": "v. redimiculum",
+    "paradigma": [],
+    "variante": [
+      "brāchīle"
+    ]
+  },
+  "bracile": {
+    "definitie_ro": "v. redimiculum",
+    "paradigma": [],
+    "variante": [
+      "brācīle"
+    ]
+  },
+  "brance": {
+    "definitie_ro": "v. brace",
+    "paradigma": [],
+    "variante": [
+      "brancē"
+    ]
+  },
+  "brastae": {
+    "definitie_ro": "v. brasmatiae",
+    "paradigma": [],
+    "variante": [
+      "brastae"
+    ]
+  },
+  "brattea": {
+    "definitie_ro": "v. bractea",
+    "paradigma": [],
+    "variante": [
+      "brattea"
+    ]
+  },
+  "Breganticus": {
+    "definitie_ro": "v. Briganticus",
+    "paradigma": [],
+    "variante": [
+      "Breganticus"
+    ]
+  },
+  "Brenda": {
+    "definitie_ro": "v. Brundisium",
+    "paradigma": [],
+    "variante": [
+      "Brenda"
+    ]
+  },
+  "Brenni": {
+    "definitie_ro": "v. Breuni",
+    "paradigma": [],
+    "variante": [
+      "Brenni"
+    ]
+  },
+  "Brittii": {
+    "definitie_ro": "v. Bruttii",
+    "paradigma": [],
+    "variante": [
+      "Brittii"
+    ]
+  },
+  "Brixillum": {
+    "definitie_ro": "v. Brixellum",
+    "paradigma": [],
+    "variante": [
+      "Brixillum"
+    ]
+  },
+  "broncus": {
+    "definitie_ro": "v. brochus",
+    "paradigma": [],
+    "variante": [
+      "broncus"
+    ]
+  },
+  "Bruges": {
+    "definitie_ro": "v. Phryges",
+    "paradigma": [],
+    "variante": [
+      "Brŭges"
+    ]
+  },
+  "Bryanion": {
+    "definitie_ro": "v. Bruanion",
+    "paradigma": [],
+    "variante": [
+      "Brўănĭon"
+    ]
+  },
+  "bu2": {
+    "definitie_ro": "v. bua",
+    "paradigma": [],
+    "variante": [
+      "bu"
+    ]
+  },
+  "busequa": {
+    "definitie_ro": "v. bubsequa",
+    "paradigma": [],
+    "variante": [
+      "būsĕqua"
+    ]
+  },
+  "Buticus": {
+    "definitie_ro": "v. Butos",
+    "paradigma": [],
+    "variante": [
+      "Būtĭcus"
+    ]
+  },
+  "bybliotheca": {
+    "definitie_ro": "v. bibliotheca",
+    "paradigma": [],
+    "variante": [
+      "bybliŏthēca"
+    ]
   }
 }

@@ -6,4 +6,10 @@
 /data/paradigma/greaca/tabele_test/
 __pycache__/
 *.pyc
+/date_brute/dictionare_latina/
+/date_brute/lucru_latina/
+/lat.ls.perseus-eng1.xml
+/lat.ls.perseus-eng2.xml
 /data/texte/_istoric_descarcari.json
+/scanare nou dicționar/*.pdf
+/scanare nou dicționar/rezultat_scanare/
