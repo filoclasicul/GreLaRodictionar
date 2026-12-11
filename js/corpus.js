@@ -40,14 +40,23 @@ async function loadAuthorNamesMapping() {
 
 function getDisplayName(authorEnglish, language) {
   if (!authorEnglish) return authorEnglish;
-  
-  if (language === 'grc') {
-    return authorNamesMapping.greek_authors?.[authorEnglish] || authorEnglish;
-  } else if (language === 'lat') {
-    return authorNamesMapping.latin_authors?.[authorEnglish] || authorEnglish;
-  }
-  
-  return authorEnglish;
+
+  const mappingKey = language === 'grc' ? 'greek_authors' : language === 'lat' ? 'latin_authors' : '';
+  if (!mappingKey) return authorEnglish;
+  const mapping = authorNamesMapping[mappingKey] || {};
+  const query = normalizeTextSearch(authorEnglish);
+  if (mapping[authorEnglish]) return mapping[authorEnglish];
+
+  const mappedEntry = Object.entries(mapping).find(([sourceName, displayName]) => {
+    if (normalizeTextSearch(sourceName) === query || normalizeTextSearch(displayName) === query) {
+      return true;
+    }
+    const aliases = authorNamesMapping.search_aliases?.[mappingKey]?.[sourceName] || [];
+    return (Array.isArray(aliases) ? aliases : [aliases]).some(alias =>
+      normalizeTextSearch(alias) === query
+    );
+  });
+  return mappedEntry?.[1] || authorEnglish;
 }
 
 function getCanonicalAuthor(author, languageGroup) {
@@ -2612,7 +2621,7 @@ function buildTextCatalogSearchIndex() {
     authors: [...authors.values()].map(item => ({
       label: item.label,
       languageGroup: item.languageGroup,
-      searchKey: item.searchKey,
+      searchKeys: item.searchKeys,
       workCount: item.works.size
     })),
     works: [...works.values()]
