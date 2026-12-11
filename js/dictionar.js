@@ -2312,12 +2312,12 @@ function renderEntry(lemmaKey, searchedForm = '') {
     const language = data.lang === 'Greacă Veche' ? 'gr' : 'lat';
     const paradigmSection = display.querySelector('[data-entry-paradigm]');
     loadParadigmTable(data.lemmaKey, language).then(paradigm => {
-      if (!paradigmSection?.isConnected || !paradigm) return;
       const summary = display.querySelector('[data-inflection-summary]');
+      if (!summary?.isConnected || !paradigm) return;
       const isInflectedSearch = searchedForm
         && normalizeParadigmForm(searchedForm, language) !== normalizeParadigmForm(data.lemmaKey, language);
       const analyses = isInflectedSearch ? getParadigmAnalyses(paradigm, searchedForm, language) : [];
-      if (summary && analyses.length) {
+      if (analyses.length) {
         summary.innerHTML = `
           <div class="inflection-summary-form">Forma căutată: <strong>${escapeHtml(searchedForm)}</strong></div>
           ${analyses.map(analysis => `
@@ -2331,6 +2331,7 @@ function renderEntry(lemmaKey, searchedForm = '') {
         `;
         summary.hidden = false;
       }
+      if (!paradigmSection?.isConnected) return;
       const content = paradigmSection.querySelector('.entry-paradigm-content');
       content.innerHTML = renderParadigmTables(paradigm);
       paradigmSection.hidden = false;
