@@ -16,7 +16,7 @@ async function loadDictionaryCatalog() {
   if (dictionaryCatalog) return dictionaryCatalog;
   if (!dictionaryCatalogLoadPromise) {
     dictionaryCatalogLoadPromise = (async () => {
-      const response = await fetch('data/litere/catalog.json', { cache: 'force-cache' });
+      const response = await fetch('data/litere/catalog.json', { cache: 'no-store' });
       if (!response.ok) throw new Error(`Catalogul dicționarelor: HTTP ${response.status}`);
       const catalog = await response.json();
       for (const language of ['lat', 'gr']) {
@@ -607,7 +607,7 @@ async function loadParadigmIndex(language, group) {
   if (!paradigmIndexCache.has(cacheKey)) {
     const folder = language === 'gr' ? 'greaca' : 'latina';
     const request = fetch(`data/paradigma/${folder}/cautare/${encodeURIComponent(group)}.json`, {
-      cache: 'force-cache'
+      cache: 'no-store'
     }).then(async response => {
       if (response.status === 404) return {};
       if (!response.ok) throw new Error(`Răspuns HTTP ${response.status}`);
@@ -634,7 +634,7 @@ async function loadParadigmTable(lemma, language) {
   if (!paradigmTableCache.has(cacheKey)) {
     const folder = language === 'gr' ? 'greaca' : 'latina';
     const request = fetch(`data/paradigma/${folder}/tabele/${encodeURIComponent(letter)}.json`, {
-      cache: 'force-cache'
+      cache: 'no-store'
     }).then(async response => {
       if (response.status === 404) return {};
       if (!response.ok) throw new Error(`Răspuns HTTP ${response.status}`);
@@ -820,7 +820,7 @@ async function loadDictionaryTarget(target, allowMissing = false) {
   if (loadedDictionaryTargets.has(target.path)) return true;
 
   if (!remoteDictionaryCache.has(target.path)) {
-    const request = fetch(target.path).then(async response => {
+    const request = fetch(target.path, { cache: 'no-store' }).then(async response => {
       if (!response.ok) {
         const error = new Error(`Răspuns HTTP ${response.status}`);
         error.status = response.status;

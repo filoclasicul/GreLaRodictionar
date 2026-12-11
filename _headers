@@ -9,3 +9,9 @@
 
 /data/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/data/litere/*
+  Cache-Control: no-store
+
+/data/paradigma/*
+  Cache-Control: no-store
