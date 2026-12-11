@@ -7,7 +7,7 @@ let authorNamesMapping = { greek_authors: {}, latin_authors: {} };
 
 async function loadAuthorProfiles() {
   try {
-    const response = await fetch('data/authors/authors.json', { cache: 'force-cache' });
+    const response = await fetch('data/authors/authors.json', { cache: 'no-store' });
     if (!response.ok) throw new Error(`Răspuns HTTP ${response.status}`);
     const profiles = await response.json();
     if (!profiles || typeof profiles !== 'object' || Array.isArray(profiles)) {
@@ -30,7 +30,7 @@ async function loadAuthorProfiles() {
 
 async function loadAuthorNamesMapping() {
   try {
-    const response = await fetch('data/authors/author_names_mapping.json?v=20261201-19', { cache: 'force-cache' });
+    const response = await fetch('data/authors/author_names_mapping.json', { cache: 'no-store' });
     if (!response.ok) throw new Error(`Răspuns HTTP ${response.status}`);
     authorNamesMapping = await response.json();
   } catch (error) {
@@ -53,6 +53,56 @@ function getDisplayName(authorEnglish, language) {
 function getCanonicalAuthor(author, languageGroup) {
   const language = languageGroup === 'gr' ? 'grc' : 'lat';
   return getDisplayName(author, language) || author;
+}
+
+function getAuthorNameAliases(author, languageGroup) {
+  if (!author) return [];
+  const mappingKey = languageGroup === 'gr' ? 'greek_authors' : 'latin_authors';
+  const mapping = authorNamesMapping[mappingKey] || {};
+  const displayName = mapping[author] || author;
+  const aliases = new Set([author, displayName]);
+
+  Object.entries(mapping).forEach(([sourceName, mappedName]) => {
+    if (normalizeTextSearch(mappedName) === normalizeTextSearch(displayName)) {
+      aliases.add(sourceName);
+    }
+  });
+
+  const configuredAliases = authorNamesMapping.search_aliases?.[mappingKey] || {};
+  Object.entries(configuredAliases).forEach(([sourceName, values]) => {
+    const sourceDisplay = mapping[sourceName] || sourceName;
+    if (normalizeTextSearch(sourceDisplay) === normalizeTextSearch(displayName)) {
+      (Array.isArray(values) ? values : [values]).forEach(alias => aliases.add(alias));
+    }
+  });
+
+  if (languageGroup === 'gr' && typeof transliterateGreek === 'function') {
+    [...aliases].forEach(alias => {
+      if (/[\u0370-\u03ff\u1f00-\u1fff]/u.test(alias)) {
+        aliases.add(transliterateGreek(alias));
+      }
+    });
+  }
+
+  return [...aliases].filter(Boolean);
+}
+
+function matchesAuthorName(author, query, languageGroup) {
+  const queryVariants = getTextSearchVariants(query, languageGroup);
+  return getAuthorNameAliases(author, languageGroup).some(alias =>
+    queryVariants.some(variant => normalizeTextSearch(alias).includes(variant))
+  );
+}
+
+function resolveTextAuthor(value, languageGroup) {
+  const normalized = normalizeTextSearch(value);
+  if (!normalized) return null;
+  return textCatalog.find(entry =>
+    entry.languageGroup === languageGroup
+    && getAuthorNameAliases(entry.author, languageGroup).some(alias =>
+      normalizeTextSearch(alias) === normalized
+    )
+  )?.author || null;
 }
 
 function completeTextExcerpt(value, preferredLimit = 280, maximumLimit = 420) {
@@ -2250,7 +2300,7 @@ async function updateTextAutocomplete(query) {
 
   const suggestions = [
     ...(!selectedAuthor ? textCatalogSearchIndex.authors.filter(item =>
-      matchesCatalogSearch(item.searchKey, normalizedQuery)
+      item.searchKeys.some(searchKey => matchesCatalogSearch(searchKey, normalizedQuery))
     ).map(item => ({ ...item, type: 'author' })) : []),
     ...textCatalogSearchIndex.works.filter(item =>
       matchesCatalogSearch(item.searchKey, normalizedQuery)
@@ -2337,10 +2387,10 @@ function getSelectedTextAuthor() {
   
   // Use internal value if available (original English name), otherwise use display name
   const latinAuthor = latinAuthorDisplay
-    ? textsLatinAuthorFilter?.dataset.internalValue || latinAuthorDisplay
+    ? resolveTextAuthor(latinAuthorDisplay, 'lat') || latinAuthorDisplay
     : '';
   const greekAuthor = greekAuthorDisplay
-    ? textsGreekAuthorFilter?.dataset.internalValue || greekAuthorDisplay
+    ? resolveTextAuthor(greekAuthorDisplay, 'gr') || greekAuthorDisplay
     : '';
   
   const languageGroup = latinAuthor ? 'lat' : greekAuthor ? 'gr' : '';
@@ -2368,18 +2418,18 @@ function populateTextSearchFilters() {
     .filter(Boolean))]
     .sort((left, right) => left.localeCompare(right, 'ro'));
 
-  // Map English names to display names for latin authors
-  const latinAuthorsDisplay = latinAuthors.map(author => 
-    getDisplayName(author, 'lat') || author
-  ).sort((left, right) => left.localeCompare(right, 'ro'));
-
-  // Map English names to display names for greek authors
-  const greekAuthorsDisplay = greekAuthors.map(author => 
-    getDisplayName(author, 'grc') || author
-  ).sort((left, right) => left.localeCompare(right, 'ro'));
-
-  setupTextFilterAutocomplete(textsLatinAuthorFilter, 'textsLatinAuthors', () => latinAuthorsDisplay, true, latinAuthors);
-  setupTextFilterAutocomplete(textsGreekAuthorFilter, 'textsGreekAuthors', () => greekAuthorsDisplay, true, greekAuthors);
+  setupTextFilterAutocomplete(
+    textsLatinAuthorFilter,
+    'textsLatinAuthors',
+    () => latinAuthors,
+    'lat'
+  );
+  setupTextFilterAutocomplete(
+    textsGreekAuthorFilter,
+    'textsGreekAuthors',
+    () => greekAuthors,
+    'gr'
+  );
   populateTextWorkFilter();
 }
 
@@ -2406,15 +2456,15 @@ function populateTextWorkFilter() {
     workList.hidden = true;
     workList.replaceChildren();
   }
-  setupTextFilterAutocomplete(textsWorkFilter, 'textsWorkOptions', () => works, false);
+  setupTextFilterAutocomplete(textsWorkFilter, 'textsWorkOptions', () => works);
 }
 
-function setupTextFilterAutocomplete(input, listId, getOptions, isAuthor, originalOptions = null) {
+function setupTextFilterAutocomplete(input, listId, getOptions, authorLanguage = null) {
   const list = document.getElementById(listId);
   if (!input || !list) return;
 
   const renderOptions = () => {
-    if (!isAuthor && !getSelectedTextAuthor()) return;
+    if (!authorLanguage && !getSelectedTextAuthor()) return;
     textsAutocomplete.classList.remove('active');
     document.querySelectorAll('.texts-filter-list').forEach(otherList => {
       if (otherList !== list) {
@@ -2428,7 +2478,9 @@ function setupTextFilterAutocomplete(input, listId, getOptions, isAuthor, origin
     });
     const query = normalizeTextSearch(input.value);
     const options = getOptions().filter(option =>
-      !query || normalizeTextSearch(option).includes(query)
+      !query || (authorLanguage
+        ? matchesAuthorName(option, input.value, authorLanguage)
+        : normalizeTextSearch(option).includes(query))
     ).slice(0, 12);
     list.replaceChildren();
     options.forEach((option, index) => {
@@ -2440,18 +2492,14 @@ function setupTextFilterAutocomplete(input, listId, getOptions, isAuthor, origin
       button.addEventListener('mousedown', event => event.preventDefault());
       button.addEventListener('click', () => {
         invalidateTextSearchView();
-        // If we have original options (for author mapping), use the English name internally
-        const internalValue = (isAuthor && originalOptions) ? originalOptions[getOptions().indexOf(option)] : option;
         input.value = option;
-        // Store the actual internal value for filtering
-        input.dataset.internalValue = internalValue;
         list.hidden = true;
         const toggle = list.parentElement?.querySelector('.texts-filter-toggle');
         if (toggle) {
           toggle.textContent = '⌃';
           toggle.setAttribute('aria-expanded', 'false');
         }
-        if (isAuthor) {
+        if (authorLanguage) {
           const isLatin = input === textsLatinAuthorFilter;
           if (isLatin) {
             textsGreekAuthorFilter.value = '';
@@ -2479,7 +2527,7 @@ function setupTextFilterAutocomplete(input, listId, getOptions, isAuthor, origin
   input.onfocus = renderOptions;
   input.oninput = () => {
     input.removeAttribute('data-internal-value');
-    if (isAuthor) {
+    if (authorLanguage) {
       textsWorkFilter.value = '';
       populateTextWorkFilter();
     }
@@ -2541,7 +2589,7 @@ function buildTextCatalogSearchIndex() {
       const current = authors.get(key) || {
         label: author,
         languageGroup: entry.languageGroup,
-        searchKey: normalizeTextSearch(author),
+        searchKeys: getAuthorNameAliases(author, entry.languageGroup).map(normalizeTextSearch),
         works: new Set()
       };
       if (title) current.works.add(title);
@@ -2648,7 +2696,7 @@ async function renderTextsSearchResults(query) {
   if (!textCatalogLoaded && !await loadTextCatalog()) return;
   const selectedAuthor = getSelectedTextAuthor();
   const exactAuthor = textCatalogSearchIndex.authors.find(item =>
-    normalizeTextSearch(item.label) === normalizedQuery
+    item.searchKeys.includes(normalizedQuery)
       && (!selectedAuthor
         || (item.languageGroup === selectedAuthor.languageGroup
           && normalizeTextSearch(item.author || item.label) === normalizeTextSearch(selectedAuthor.author)))
@@ -2681,7 +2729,9 @@ async function renderTextsSearchResults(query) {
   if (!isPhraseSearch) {
     const catalogMatches = [
       ...textCatalogSearchIndex.authors
-        .filter(item => matchesCatalogSearch(item.searchKey, normalizedQuery))
+        .filter(item => item.searchKeys.some(searchKey =>
+          matchesCatalogSearch(searchKey, normalizedQuery)
+        ))
         .map(item => ({ ...item, type: 'author' })),
       ...textCatalogSearchIndex.works
         .filter(item => matchesCatalogSearch(item.searchKey, normalizedQuery))
