@@ -1267,7 +1267,7 @@ async function submitSearch() {
       const paradigmEntries = await resolveParadigmSearch(raw);
       matchedLemma = paradigmEntries[0]?.lemmaKey ?? null;
     }
-    if (matchedLemma) selectSuggestion(matchedLemma);
+    if (matchedLemma) selectSuggestion(matchedLemma, raw);
     else if (directLoadError) throw directLoadError;
     else runDirectSearch(raw);
   } catch (error) {
@@ -1361,12 +1361,12 @@ function updateLiveSuggestions(query) {
   }
 }
 
-function selectSuggestion(lemma) {
+function selectSuggestion(lemma, searchedForm = document.getElementById('searchInput').value) {
   const input = document.getElementById('searchInput');
   input.value = lemma;
   document.getElementById('autocompleteDropdown').classList.remove('active');
   updateHomeView(lemma);
-  renderEntry(lemma);
+  renderEntry(lemma, searchedForm);
 }
 
 function handleSearch(query) {
@@ -1558,7 +1558,7 @@ function runDirectSearch(query) {
   }
 
   if (matchedLemma) {
-    renderEntry(matchedLemma);
+    renderEntry(matchedLemma, raw);
   } else {
     showingFavoritesPage = false;
     display.innerHTML = '';
@@ -2085,7 +2085,103 @@ function renderParadigmTables(paradigm) {
   }).join('');
 }
 
-function renderEntry(lemmaKey) {
+function getParadigmAnalyses(paradigm, query, language) {
+  const normalizedQuery = normalizeParadigmForm(query, language);
+  if (!normalizedQuery) return [];
+
+  const partOfSpeechLabels = {
+    noun: 'Substantiv',
+    verb: 'Verb',
+    adj: 'Adjectiv',
+    adv: 'Adverb',
+    name: 'Nume propriu',
+    pron: 'Pronume',
+    prep: 'Prepoziție',
+    conj: 'Conjuncție',
+    interj: 'Interjecție',
+    num: 'Numeral'
+  };
+  const analyses = [];
+  const matchesValue = value => String(value).split(' / ').some(option =>
+    normalizeParadigmForm(option.replace(/\s*\([^)]*\)/g, ''), language) === normalizedQuery
+  );
+  const add = (partOfSpeech, path) => {
+    const basePart = partOfSpeech.replace(/_\d+$/u, '');
+    analyses.push({
+      partOfSpeech: partOfSpeechLabels[basePart] || basePart.replaceAll('_', ' '),
+      labels: path.filter(Boolean)
+    });
+  };
+
+  for (const [partOfSpeech, block] of Object.entries(paradigm.paradigms || {})) {
+    if (!block || typeof block !== 'object' || Array.isArray(block)) continue;
+
+    if (block.moduri) {
+      for (const [mood, tenses] of Object.entries(block.moduri)) {
+        for (const [tense, voices] of Object.entries(tenses)) {
+          for (const [voice, numbers] of Object.entries(voices)) {
+            for (const [number, persons] of Object.entries(numbers)) {
+              for (const [person, form] of Object.entries(persons)) {
+                if (matchesValue(form)) add(partOfSpeech, [mood, tense, voice, person, number]);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (block.nepersonale) {
+      for (const [type, forms] of Object.entries(block.nepersonale)) {
+        for (const [description, form] of Object.entries(forms)) {
+          if (matchesValue(form)) add(partOfSpeech, [type, description]);
+        }
+      }
+    }
+
+    if (block.declinare) {
+      for (const [grammaticalCase, numbers] of Object.entries(block.declinare)) {
+        for (const [number, form] of Object.entries(numbers)) {
+          if (matchesValue(form)) add(partOfSpeech, [grammaticalCase, number]);
+        }
+      }
+    }
+
+    if (block.declinare_gen) {
+      for (const [gender, cases] of Object.entries(block.declinare_gen)) {
+        for (const [grammaticalCase, numbers] of Object.entries(cases)) {
+          for (const [number, form] of Object.entries(numbers)) {
+            if (matchesValue(form)) add(partOfSpeech, [gender, grammaticalCase, number]);
+          }
+        }
+      }
+    }
+
+    if (block.alte_forme) {
+      for (const [description, form] of Object.entries(block.alte_forme)) {
+        if (matchesValue(form)) add(partOfSpeech, [description]);
+      }
+    }
+
+    const isStructured = ['moduri', 'nepersonale', 'declinare', 'declinare_gen', 'alte_forme']
+      .some(key => key in block);
+    if (!isStructured) {
+      for (const [description, form] of Object.entries(block)) {
+        if (description !== '_c' && matchesValue(form)) {
+          add(partOfSpeech, description.split('.'));
+        }
+      }
+    }
+  }
+
+  return analyses.filter((analysis, index, values) =>
+    values.findIndex(other =>
+      other.partOfSpeech === analysis.partOfSpeech
+      && other.labels.join('|') === analysis.labels.join('|')
+    ) === index
+  );
+}
+
+function renderEntry(lemmaKey, searchedForm = '') {
   const data = lexiconData[lemmaKey];
   const display = document.getElementById('dictionaryDisplay');
   if (!data) return;
@@ -2162,6 +2258,8 @@ function renderEntry(lemmaKey) {
 
       ${data.redirect ? `<div class="morph-notice active">Formă flexionată. Trimite la: <strong>${data.redirect}</strong></div>` : ''}
 
+      <aside class="inflection-summary" data-inflection-summary hidden aria-live="polite"></aside>
+
       <div class="section-title">Definiții & Sensuri (Limba Română)</div>
       <ol class="definitions-list">
         ${data.defs.map((d, idx) => `<li class="definition-item"><span class="definition-num">${idx + 1}.</span> ${formatDefinition(d)}</li>`).join('')}
@@ -2215,6 +2313,24 @@ function renderEntry(lemmaKey) {
     const paradigmSection = display.querySelector('[data-entry-paradigm]');
     loadParadigmTable(data.lemmaKey, language).then(paradigm => {
       if (!paradigmSection?.isConnected || !paradigm) return;
+      const summary = display.querySelector('[data-inflection-summary]');
+      const isInflectedSearch = searchedForm
+        && normalizeParadigmForm(searchedForm, language) !== normalizeParadigmForm(data.lemmaKey, language);
+      const analyses = isInflectedSearch ? getParadigmAnalyses(paradigm, searchedForm, language) : [];
+      if (summary && analyses.length) {
+        summary.innerHTML = `
+          <div class="inflection-summary-form">Forma căutată: <strong>${escapeHtml(searchedForm)}</strong></div>
+          ${analyses.map(analysis => `
+            <div class="inflection-summary-analysis">
+              <span>${escapeHtml(analysis.partOfSpeech)}</span>
+              ${analysis.labels.length
+                ? ` · ${analysis.labels.map(label => escapeHtml(label)).join(' · ')}`
+                : ''}
+            </div>
+          `).join('')}
+        `;
+        summary.hidden = false;
+      }
       const content = paradigmSection.querySelector('.entry-paradigm-content');
       content.innerHTML = renderParadigmTables(paradigm);
       paradigmSection.hidden = false;

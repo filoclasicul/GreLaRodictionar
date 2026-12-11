@@ -3316,6 +3316,35 @@ main {
   font-weight: 600;
 }
 
+.inflection-summary {
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-accent);
+  border-left: 4px solid var(--gold);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+.inflection-summary[hidden] {
+  display: none;
+}
+
+.inflection-summary-form {
+  margin-bottom: 0.25rem;
+  color: var(--text-main);
+}
+
+.inflection-summary-analysis {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.inflection-summary-analysis span {
+  color: var(--gold);
+  font-weight: 700;
+}
+
 .section-title {
   font-family: var(--font-title);
   font-size: 0.9rem;
