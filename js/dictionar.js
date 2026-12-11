@@ -506,6 +506,10 @@ function openFavoriteWord(item) {
 function cleanUniversal(str) {
   if (!str) return '';
   return str
+    .replace(/ў/g, 'y')
+    .replace(/Ў/g, 'Y')
+    .replace(/æ/gi, 'ae')
+    .replace(/œ/gi, 'oe')
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[āă]/gi, 'a')
@@ -588,6 +592,8 @@ function getGreekSearchKeyVariants(key) {
 
 function normalizeParadigmForm(text, language) {
   let normalized = String(text ?? '')
+    .replace(/ў/g, 'y')
+    .replace(/Ў/g, 'Y')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
@@ -766,6 +772,10 @@ function normalizeRemoteEntry(lemma, entry, language) {
   const searchForms = Array.isArray(rawForms)
     ? rawForms.map(String)
     : String(rawForms).split(/[;,]/).map(form => form.trim()).filter(Boolean);
+  const rawParadigm = entry.paradigm ?? entry.paradigma ?? [];
+  const dictionaryParadigm = (Array.isArray(rawParadigm) ? rawParadigm : [rawParadigm])
+    .filter(row => !Array.isArray(row) && String(row ?? '').trim())
+    .map(row => String(row).trim());
   const rawDefinitions = entry.definitie ?? entry.definitie_ro ?? entry.defs ?? [];
   const definitions = (Array.isArray(rawDefinitions) ? rawDefinitions : [rawDefinitions])
     .map(String)
@@ -799,9 +809,10 @@ function normalizeRemoteEntry(lemma, entry, language) {
       trans: escape(citation.trans),
       author: escape(citation.author)
     })) : [],
-    paradigm: Array.isArray(entry.paradigm ?? entry.paradigma)
-      ? (entry.paradigm ?? entry.paradigma).map(row => Array.isArray(row) ? row.map(escape) : [])
-      : []
+    dictionaryParadigm: dictionaryParadigm.map(escape),
+    paradigm: (Array.isArray(rawParadigm) ? rawParadigm : [])
+      .filter(Array.isArray)
+      .map(row => row.map(escape))
   };
 }
 
@@ -1213,7 +1224,10 @@ async function submitSearch() {
     const display = document.getElementById('dictionaryDisplay');
     try {
       display.innerHTML = '<p class="search-loading">Se caută în dicționare…</p>';
-      await loadAllDictionaryData();
+      await Promise.all([
+        loadAllDictionaryData(),
+        resolveParadigmSearch(query)
+      ]);
       runOmniaPrefixSearch(query);
     } catch (error) {
       const message = document.createElement('p');
@@ -2109,6 +2123,12 @@ function renderEntry(lemmaKey) {
     `;
   }
 
+  const dictionaryParadigmHtml = data.dictionaryParadigm?.length
+    ? `<strong>Paradigmă de dicționar:</strong> ${data.dictionaryParadigm.map(form =>
+        `<span class="dictionary-paradigm-form">${form}</span>`
+      ).join(', ')}`
+    : '';
+
   display.innerHTML = `
     <article class="entry-card">
       <div class="entry-header">
@@ -2131,9 +2151,10 @@ function renderEntry(lemmaKey) {
         </div>
       </div>
 
-      ${(data.forms || data.indicatii || data.etym) ? `
+      ${(data.forms || dictionaryParadigmHtml || data.indicatii || data.etym) ? `
         <div class="etymology-box">
           ${data.forms ? `<strong>Forme canonice:</strong> ${data.forms}<br>` : ''}
+          ${dictionaryParadigmHtml ? `${dictionaryParadigmHtml}<br>` : ''}
           ${data.indicatii ? `<strong>Indicații:</strong> ${data.indicatii}<br>` : ''}
           ${data.etym ? `<strong>Etimologie & Origine:</strong> ${data.etym}` : ''}
         </div>

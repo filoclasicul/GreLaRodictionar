@@ -3309,6 +3309,13 @@ main {
   font-size: 0.95rem;
 }
 
+.dictionary-paradigm-form {
+  display: inline-block;
+  color: var(--text-main);
+  font-style: normal;
+  font-weight: 600;
+}
+
 .section-title {
   font-family: var(--font-title);
   font-size: 0.9rem;
