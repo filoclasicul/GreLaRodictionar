@@ -882,10 +882,11 @@ async function loadRemoteDictionary(query, languageOverride = null) {
   return needsRefresh;
 }
 
-async function loadAllDictionaryData() {
+async function loadAllDictionaryData(languageOverride = null) {
   const catalog = await loadDictionaryCatalog();
   const targets = [];
   for (const language of ['gr', 'lat']) {
+    if (languageOverride && language !== languageOverride) continue;
     for (const fileLetter of catalog[language]) {
       targets.push({
         language,
@@ -1239,7 +1240,18 @@ async function submitSearch() {
   }
 
   if (currentMode.endsWith('-rev')) {
-    runReverseSearch(query);
+    const display = document.getElementById('dictionaryDisplay');
+    const language = currentMode === 'latin-rev' ? 'lat' : currentMode === 'greek-rev' ? 'gr' : null;
+    try {
+      display.innerHTML = '<p class="search-loading">Se caută în dicționar…</p>';
+      await loadAllDictionaryData(language);
+      runReverseSearch(query);
+    } catch (error) {
+      const message = document.createElement('p');
+      message.className = 'dictionary-load-error';
+      message.textContent = error.message;
+      display.replaceChildren(message);
+    }
     return;
   }
 
