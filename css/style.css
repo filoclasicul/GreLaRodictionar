@@ -3365,7 +3365,6 @@ main {
 }
 
 .definitions-list {
-  list-style-position: inside;
   padding-left: 0.3rem;
 }
 
@@ -3377,14 +3376,14 @@ main {
   text-justify: inter-word;
 }
 
-.definition-text,
-.definition-subsection {
-  display: block;
+.definition-paragraphs {
+  display: grid;
+  gap: 0.45rem;
 }
 
 .definition-subsection {
   position: relative;
-  margin-top: 0.45rem;
+  margin: 0;
   padding: 0.45rem 0.65rem;
   border-left: 2px solid var(--border-accent);
   border-radius: 0 6px 6px 0;
@@ -3398,6 +3397,10 @@ main {
 
 .definition-subsection.numbered {
   margin-left: 0.85rem;
+}
+
+.definition-subsection.sense {
+  border-left-style: dotted;
 }
 
 .definition-subsection.lettered {
@@ -3417,6 +3420,10 @@ main {
 
 .definition-subsection.lettered .definition-marker {
   color: var(--gold);
+}
+
+.definition-marker-symbol {
+  color: var(--border-accent);
 }
 
 .definition-example {

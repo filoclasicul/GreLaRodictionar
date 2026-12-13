@@ -1405,10 +1405,8 @@ function italicizeLatinExamples(text) {
 }
 
 function formatDefinition(text) {
-  const markerPattern = /(^|\s)(¶\s*\d+\.|[IVX]+\.|\d+\.|[a-z]\))/g;
+  const markerPattern = /(^|\s)(¶(?:\s*(?:\d+|[IVX]+)\.)?|[IVX]+\.|\d+\.|[a-z]\))(?=\s|$)/g;
   const markers = [];
-  const sections = [];
-  let cursor = 0;
   let match;
 
   while ((match = markerPattern.exec(text)) !== null) {
@@ -1419,29 +1417,38 @@ function formatDefinition(text) {
     });
   }
 
-  markers.forEach((currentMarker, index) => {
-    const prefix = text.slice(cursor, currentMarker.index).trim();
-    if (prefix) sections.push(`<span class="definition-text">${italicizeLatinExamples(prefix)}</span>`);
-
-    const contentEnd = markers[index + 1]?.index ?? text.length;
-    const content = text.slice(currentMarker.end, contentEnd).trim();
-    const markerClass = currentMarker.label.startsWith('¶') || /^\d/.test(currentMarker.label)
+  const paragraphs = [];
+  const addParagraph = (content, label = '') => {
+    const cleanContent = String(content ?? '').trim();
+    if (!cleanContent) return;
+    const markerClass = /^¶\s*(?:\d+|[IVX]+)\./.test(label) || /^\d/.test(label)
       ? 'numbered'
-      : /^[a-z]\)/.test(currentMarker.label)
-        ? 'lettered'
-        : 'major';
+      : label.startsWith('¶')
+        ? 'sense'
+        : /^[a-z]\)/.test(label)
+          ? 'lettered'
+          : 'major';
+    const marker = label
+      ? `<span class="definition-marker${label === '¶' ? ' definition-marker-symbol' : ''}" aria-hidden="true">${label}</span>`
+      : '';
+    paragraphs.push(
+      `<p class="definition-subsection ${markerClass}">${marker}${italicizeLatinExamples(cleanContent)}</p>`
+    );
+  };
 
-    if (content) {
-      sections.push(
-        `<span class="definition-subsection ${markerClass}"><span class="definition-marker">${currentMarker.label}</span>${italicizeLatinExamples(content)}</span>`
+  if (!markers.length) {
+    addParagraph(text);
+  } else {
+    addParagraph(text.slice(0, markers[0].index));
+    markers.forEach((currentMarker, index) => {
+      addParagraph(
+        text.slice(currentMarker.end, markers[index + 1]?.index ?? text.length),
+        currentMarker.label
       );
-    }
-    cursor = contentEnd;
-  });
+    });
+  }
 
-  const remainder = text.slice(cursor).trim();
-  if (remainder) sections.push(`<span class="definition-text">${italicizeLatinExamples(remainder)}</span>`);
-  return sections.length ? sections.join('') : `<span class="definition-text">${italicizeLatinExamples(text)}</span>`;
+  return `<div class="definition-paragraphs">${paragraphs.join('')}</div>`;
 }
 
 function getDefinitionKeywords(entry) {
@@ -2273,9 +2280,9 @@ function renderEntry(lemmaKey, searchedForm = '') {
       <aside class="inflection-summary" data-inflection-summary hidden aria-live="polite"></aside>
 
       <div class="section-title">Definiții & Sensuri (Limba Română)</div>
-      <ol class="definitions-list">
-        ${data.defs.map((d, idx) => `<li class="definition-item"><span class="definition-num">${idx + 1}.</span> ${formatDefinition(d)}</li>`).join('')}
-      </ol>
+      <div class="definitions-list">
+        ${data.defs.map(definition => `<div class="definition-item">${formatDefinition(definition)}</div>`).join('')}
+      </div>
 
       <section class="entry-paradigm" data-entry-paradigm hidden>
         <button
