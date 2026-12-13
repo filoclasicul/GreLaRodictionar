@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const textRoot = path.join(root, 'data', 'texte');
+const textRoot = path.join(root, 'texte');
 const manifestPath = path.join(textRoot, 'texte.json');
 const sourceIndexPath = path.join(textRoot, 'index.json');
 const sourceIndex = JSON.parse(await readFile(sourceIndexPath, 'utf8'));
@@ -149,15 +149,18 @@ async function readDocumentMetadata(file) {
 }
 
 const documents = await findDocuments(textRoot);
-const references = await Promise.all(documents
+const referenceFiles = documents
   .filter(file => {
     const relativePath = path.relative(textRoot, file).split(path.sep).join('/');
     return !['index.json', 'texte.json', '_istoric_descarcari.json'].includes(relativePath);
-  })
-  .map(async file => ({
+  });
+const references = [];
+for (const file of referenceFiles) {
+  references.push({
     path: path.relative(textRoot, file).split(path.sep).join('/'),
     ...await readDocumentMetadata(file)
-  })));
+  });
+}
 references.sort((a, b) => a.path.localeCompare(b.path, 'ro'));
 
 await writeFile(manifestPath, `${JSON.stringify(references, null, 2)}\n`, 'utf8');

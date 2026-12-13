@@ -16,7 +16,7 @@ async function loadDictionaryCatalog() {
   if (dictionaryCatalog) return dictionaryCatalog;
   if (!dictionaryCatalogLoadPromise) {
     dictionaryCatalogLoadPromise = (async () => {
-      const response = await fetch('data/litere/catalog.json', { cache: 'no-store' });
+      const response = await fetch('litere/catalog.json', { cache: 'no-store' });
       if (!response.ok) throw new Error(`Catalogul dicționarelor: HTTP ${response.status}`);
       const catalog = await response.json();
       for (const language of ['lat', 'gr']) {
@@ -758,8 +758,8 @@ function buildDictionaryTargets(query, languageOverride = null) {
     language,
     fileLetter,
     path: language === 'gr'
-      ? `data/litere/gr/${encodeURIComponent(fileLetter)}.jsonl`
-      : `data/litere/lat/${encodeURIComponent(fileLetter)}.json`
+      ? `litere/gr/${encodeURIComponent(fileLetter)}.jsonl`
+      : `litere/lat/${encodeURIComponent(fileLetter)}.json`
   }));
 }
 
@@ -891,8 +891,8 @@ async function loadAllDictionaryData() {
         language,
         fileLetter,
         path: language === 'gr'
-          ? `data/litere/gr/${encodeURIComponent(fileLetter)}.jsonl`
-          : `data/litere/lat/${encodeURIComponent(fileLetter)}.json`
+          ? `litere/gr/${encodeURIComponent(fileLetter)}.jsonl`
+          : `litere/lat/${encodeURIComponent(fileLetter)}.json`
       });
     }
   }

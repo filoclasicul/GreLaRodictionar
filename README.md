@@ -7,9 +7,9 @@ Aplicație statică pentru căutarea în dicționar, texte clasice și paradigme
 - `index.html`: interfața aplicației.
 - `css/`: stiluri și teme.
 - `js/`: căutare, corpus, paradigme și citire vocală.
-- `data/litere/`: dicționarele active.
+- `litere/`: dicționarele active, separate de celelalte date.
 - `data/paradigma/`: indexurile și tabelele de paradigme active.
-- `data/texte/`: textele și manifestul corpusului.
+- `texte/`: textele și manifestul corpusului, organizate în dosarul lor.
 - `functions/`: handlerul Pages reutilizat de Worker.
 - `scripts/`: build și generarea manifestului textelor.
 - `tools/`: utilitare locale pentru descărcări și regenerări.
@@ -48,7 +48,7 @@ Scriptul nu suprascrie textele existente și regenerează manifestul la final.
 ## Traducerea dicționarului latin
 
 Scriptul `traduce_ls_adaptiv.py` traduce definițiile Lewis & Short cu Gemini și
-le publică în dicționarele folosite de aplicație (`data/litere/lat/`).
+le publică în dicționarele folosite de aplicație (`litere/lat/`).
 Înainte de trimitere, extrage textul definițiilor și elimină citările,
 bibliografia, autorii, formele grecești și codurile gramaticale marcate în XML.
 Păstrează explicațiile englezești asociate citatelor pentru a le traduce în
@@ -82,7 +82,7 @@ pierde sens din definiții.
    402, 403 sau 429 (inclusiv limite de rată), se oprește imediat fără
    reîncercări. Terminalul afișează lotul și lemele procesate. După fiecare
    răspuns acceptat, definițiile complete se scriu imediat în
-   `data/litere/lat/<literă>.json` și în `latina_ro_live.jsonl`; lemele lungi
+   `litere/lat/<literă>.json` și în `latina_ro_live.jsonl`; lemele lungi
    sunt publicate doar după asamblarea tuturor bucăților, niciodată ca definiții
    parțiale.
 
@@ -97,7 +97,7 @@ pierde sens din definiții.
    activă și pornește `python3 traduce_ls_adaptiv.py --restart-from-a1`.
    Aceasta șterge fișierele de progres/live și reface traducerea; dicționarele
    aplicației sunt actualizate pe măsură ce sunt acceptate definițiile complete.
-   Arhiva `data/litere/litere vechi/` nu este atinsă.
+   Arhiva `litere/litere vechi/` nu este atinsă.
 
 Progresul pe bucăți și rezultatul intermediar sunt salvate în
 `date_brute/lucru_latina/`, ca să poată continua după întreruperi.

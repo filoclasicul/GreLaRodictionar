@@ -14,7 +14,7 @@ from pathlib import Path
 # CONFIGURARE
 # =============================================================================
 RADACINA_PROIECT = Path(__file__).resolve().parent.parent
-FOLDER_IESIRE = RADACINA_PROIECT / "data" / "texte"
+FOLDER_IESIRE = RADACINA_PROIECT / "texte"
 FOLDERE_EXISTENTE = [FOLDER_IESIRE]
 
 # True = descarcă la final și papirusurile literare fragmentare (DCLP - mii de fișiere scurte)

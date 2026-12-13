@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const output = resolve(root, 'public');
-const copyTargets = ['index.html', '_headers', 'css', 'js', 'data'];
+const copyTargets = ['index.html', '_headers', 'css', 'js', 'data', 'litere', 'texte'];
 const excludedPaths = [
   resolve(root, 'data/paradigma/greaca/tabele_backup'),
   resolve(root, 'data/paradigma/greaca/tabele_tmp'),
@@ -18,8 +18,8 @@ for (const target of copyTargets) {
     recursive: true,
     filter: source => !excludedPaths.some(path => source === path || source.startsWith(`${path}/`))
       && !source.includes('/__pycache__/')
-      && !source.endsWith('/data/texte/_istoric_descarcari.json')
-      && !source.endsWith('/data/texte/README.md')
+      && !source.endsWith('/texte/_istoric_descarcari.json')
+      && !source.endsWith('/texte/README.md')
   });
 }
 

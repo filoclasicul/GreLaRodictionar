@@ -308,7 +308,7 @@ function getTextLanguageGroup(path) {
 
 function textDocumentUrl(reference) {
   const path = reference.path.split('/').map(encodeURIComponent).join('/');
-  return `data/texte/${path}`;
+  return `texte/${path}`;
 }
 
 function getTextAuthorProfile(reference) {
@@ -2908,7 +2908,7 @@ function renderAboutTextSources() {
   });
   const manifestItem = document.createElement('li');
   const manifestLink = document.createElement('a');
-  manifestLink.href = 'data/texte/texte.json';
+  manifestLink.href = 'texte/texte.json';
   manifestLink.target = '_blank';
   manifestLink.rel = 'noopener noreferrer';
   manifestLink.textContent = 'Manifestul complet al corpusului';
@@ -2929,7 +2929,7 @@ async function loadTextCatalog() {
         console.info('Descoperirea dinamică a textelor nu este disponibilă; se folosește manifestul local.', error);
         return null;
       });
-      const manifestPromise = fetch('data/texte/texte.json').then(
+      const manifestPromise = fetch('texte/texte.json').then(
         response => ({ response }),
         error => ({ error })
       );
@@ -3310,7 +3310,7 @@ async function loadTextDatabase() {
     } catch (error) {
       textDatabaseLoaded = false;
       console.error('Nu s-a putut încărca baza de texte.', error);
-      setTextsSearchStatus('Nu s-au putut încărca documentele. Verifică data/texte/texte.json și reîncearcă.', 'error');
+      setTextsSearchStatus('Nu s-au putut încărca documentele. Verifică texte/texte.json și reîncearcă.', 'error');
       return false;
     }
   })();

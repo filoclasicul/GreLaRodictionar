@@ -1,6 +1,6 @@
 # Baza de texte
 
-Adaugă fișierele în `lat/<autor>/` sau `gr/<autor>/` și regenerează lista cu:
+Adaugă fișierele în `texte/lat/<autor>/` sau `texte/gr/<autor>/` și regenerează lista cu:
 
 ```bash
 node scripts/build-text-manifest.mjs
