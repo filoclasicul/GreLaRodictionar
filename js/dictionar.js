@@ -1762,8 +1762,31 @@ function runReverseSearch(query) {
   });
 }
 
+function translateParadigmText(value) {
+  const text = String(value);
+  const exactTranslations = {
+    unattested: 'neatestat',
+    'gender unattested': 'gen neatestat'
+  };
+  if (exactTranslations[text]) return exactTranslations[text];
+
+  return [
+    ['present active indicative of sum', 'indicativ prezent activ al verbului sum'],
+    ['imperfect active indicative of sum', 'indicativ imperfect activ al verbului sum'],
+    ['future active indicative of sum', 'indicativ viitor activ al verbului sum'],
+    ['present active subjunctive of sum', 'conjunctiv prezent activ al verbului sum'],
+    ['imperfect active subjunctive of sum', 'conjunctiv imperfect activ al verbului sum'],
+    ['gender unattested', 'gen neatestat'],
+    ['with movable nu', 'cu ni mobil'],
+    ['m indeclinable', 'm., indeclinabil'],
+    ['f indeclinable', 'f., indeclinabil'],
+    ['n indeclinable', 'n., indeclinabil'],
+    ['unattested', 'neatestat']
+  ].reduce((result, [english, romanian]) => result.replaceAll(english, romanian), text);
+}
+
 function renderParadigmValue(value) {
-  return `<span class="paradigm-form-options">${String(value).split(' / ').map(form =>
+  return `<span class="paradigm-form-options">${translateParadigmText(value).split(' / ').map(form =>
     `<span class="paradigm-form-option">${escapeHtml(form)}</span>`
   ).join('')}</span>`;
 }
@@ -1798,14 +1821,22 @@ function renderStructuredParadigm(partOfSpeech, block) {
     prep: 'Prepoziție',
     conj: 'Conjuncție',
     interj: 'Interjecție',
-    num: 'Numeral'
+    intj: 'Interjecție',
+    num: 'Numeral',
+    det: 'Determinant',
+    article: 'Articol',
+    particle: 'Particulă',
+    postp: 'Postpoziție',
+    prep_phrase: 'Locuțiune prepozițională',
+    combining_form: 'Element de compunere',
+    contraction: 'Contracție'
   };
   const basePartOfSpeech = partOfSpeech.replace(/_\d+$/u, '');
   const title = labels[basePartOfSpeech] || partOfSpeech.replaceAll('_', ' ');
   const sections = [];
 
   if (block._c) {
-    sections.push(`<p class="paradigm-canonical-form"><span>Forma canonică</span><strong>${escapeHtml(block._c)}</strong></p>`);
+    sections.push(`<p class="paradigm-canonical-form"><span>Forma canonică</span><strong>${escapeHtml(translateParadigmText(block._c))}</strong></p>`);
   }
 
   if (block.moduri) {
@@ -1816,11 +1847,11 @@ function renderStructuredParadigm(partOfSpeech, block) {
           for (const [number, persons] of Object.entries(numbers)) {
             for (const [person, form] of Object.entries(persons)) {
               rows.push([
-                escapeHtml(mood),
-                escapeHtml(tense),
-                escapeHtml(voice),
-                escapeHtml(person),
-                escapeHtml(number),
+                escapeHtml(translateParadigmText(mood)),
+                escapeHtml(translateParadigmText(tense)),
+                escapeHtml(translateParadigmText(voice)),
+                escapeHtml(translateParadigmText(person)),
+                escapeHtml(translateParadigmText(number)),
                 renderParadigmValue(form)
               ]);
             }
@@ -1839,7 +1870,11 @@ function renderStructuredParadigm(partOfSpeech, block) {
     const rows = [];
     for (const [type, forms] of Object.entries(block.nepersonale)) {
       for (const [description, form] of Object.entries(forms)) {
-        rows.push([escapeHtml(type), escapeHtml(description), renderParadigmValue(form)]);
+        rows.push([
+          escapeHtml(translateParadigmText(type)),
+          escapeHtml(translateParadigmText(description)),
+          renderParadigmValue(form)
+        ]);
       }
     }
     sections.push(renderParadigmTable(
@@ -1855,9 +1890,9 @@ function renderStructuredParadigm(partOfSpeech, block) {
       for (const [grammaticalCase, numbers] of Object.entries(cases)) {
         for (const [number, form] of Object.entries(numbers)) {
           rows.push([
-            escapeHtml(group),
-            escapeHtml(grammaticalCase),
-            escapeHtml(number),
+            escapeHtml(translateParadigmText(group)),
+            escapeHtml(translateParadigmText(grammaticalCase)),
+            escapeHtml(translateParadigmText(number)),
             renderParadigmValue(form)
           ]);
         }
@@ -1874,7 +1909,11 @@ function renderStructuredParadigm(partOfSpeech, block) {
     const rows = [];
     for (const [grammaticalCase, numbers] of Object.entries(block.declinare)) {
       for (const [number, form] of Object.entries(numbers)) {
-        rows.push([escapeHtml(grammaticalCase), escapeHtml(number), renderParadigmValue(form)]);
+        rows.push([
+          escapeHtml(translateParadigmText(grammaticalCase)),
+          escapeHtml(translateParadigmText(number)),
+          renderParadigmValue(form)
+        ]);
       }
     }
     sections.push(renderParadigmTable(
@@ -1886,7 +1925,7 @@ function renderStructuredParadigm(partOfSpeech, block) {
 
   if (block.alte_forme) {
     const rows = Object.entries(block.alte_forme).map(([description, form]) => [
-      escapeHtml(description),
+      escapeHtml(translateParadigmText(description)),
       renderParadigmValue(form)
     ]);
     sections.push(renderParadigmTable(
@@ -2018,7 +2057,15 @@ function renderParadigmTables(paradigm) {
     prep: 'Prepoziție',
     conj: 'Conjuncție',
     interj: 'Interjecție',
-    num: 'Numeral'
+    intj: 'Interjecție',
+    num: 'Numeral',
+    det: 'Determinant',
+    article: 'Articol',
+    particle: 'Particulă',
+    postp: 'Postpoziție',
+    prep_phrase: 'Locuțiune prepozițională',
+    combining_form: 'Element de compunere',
+    contraction: 'Contracție'
   };
   const columns = [
     ['person', new Set(['1', '2', '3'])],
@@ -2029,7 +2076,8 @@ function renderParadigmTables(paradigm) {
     ['number', new Set(['sg', 'pl', 'du'])],
     ['gender', new Set(['m', 'f', 'n', 'common'])]
   ];
-  const translateTag = part => labels[part] || part.replaceAll('_', ' ').replaceAll('-', ' ');
+  const translateTag = part => labels[part]
+    || translateParadigmText(part.replaceAll('_', ' ').replaceAll('-', ' '));
   const splitParadigmKey = key => {
     const values = {
       person: '—',
@@ -2159,7 +2207,15 @@ function getParadigmAnalyses(paradigm, query, language) {
     prep: 'Prepoziție',
     conj: 'Conjuncție',
     interj: 'Interjecție',
-    num: 'Numeral'
+    intj: 'Interjecție',
+    num: 'Numeral',
+    det: 'Determinant',
+    article: 'Articol',
+    particle: 'Particulă',
+    postp: 'Postpoziție',
+    prep_phrase: 'Locuțiune prepozițională',
+    combining_form: 'Element de compunere',
+    contraction: 'Contracție'
   };
   const analyses = [];
   const matchesValue = value => String(value).split(' / ').some(option =>
@@ -2169,7 +2225,7 @@ function getParadigmAnalyses(paradigm, query, language) {
     const basePart = partOfSpeech.replace(/_\d+$/u, '');
     analyses.push({
       partOfSpeech: partOfSpeechLabels[basePart] || basePart.replaceAll('_', ' '),
-      labels: path.filter(Boolean)
+      labels: path.filter(Boolean).map(translateParadigmText)
     });
   };
 
