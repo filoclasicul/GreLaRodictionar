@@ -575,6 +575,43 @@ function matchesSearchPrefix(text, queryKey) {
   return getGreekSearchKeyVariants(queryKey).some(variant => textKey.startsWith(variant));
 }
 
+function reverseSearchWords(text) {
+  return cleanUniversal(text).match(/[\p{L}\p{N}]+/gu) || [];
+}
+
+function getReverseDefinitionMatches(definition, query) {
+  const queryWords = reverseSearchWords(query);
+  if (!queryWords.length) return [];
+
+  const plainDefinition = decodeDictionaryText(definition);
+  const senses = plainDefinition
+    .split(/\s*(?:¶(?:\s*(?:\d+|[IVX]+)\.)?|[IVX]+\.|\d+\.|[a-z]\))\s*/u)
+    .map(sense => sense.trim())
+    .filter(Boolean);
+  const matches = [];
+
+  senses.forEach((sense, index) => {
+    const words = reverseSearchWords(sense);
+    if (words.length < queryWords.length || !queryWords.every(word => words.includes(word))) return;
+
+    let phraseIndex = -1;
+    for (let position = 0; position <= words.length - queryWords.length; position++) {
+      if (queryWords.every((word, offset) => words[position + offset] === word)) {
+        phraseIndex = position;
+        break;
+      }
+    }
+
+    matches.push({
+      index,
+      text: sense,
+      score: (phraseIndex >= 0 ? 10000 : 5000) - index - words.length / 10000 - (phraseIndex >= 0 ? phraseIndex : 0)
+    });
+  });
+
+  return matches.sort((left, right) => right.score - left.score);
+}
+
 function getGreekSearchKeyVariants(key) {
   const variants = new Set([key]);
   const alternatives = [
@@ -1589,7 +1626,6 @@ function runOmniaPrefixSearch(query) {
   const raw = query.trim();
   const prefixKey = greekSearchKey(raw);
   const reverse = currentMode === 'omnia-rev';
-  const definitionPrefix = cleanUniversal(raw);
   const matches = Object.values(lexiconData).map(item => {
     if (!reverse) {
       const matchesPrefix = matchesSearchPrefix(item.id, prefixKey)
@@ -1598,21 +1634,14 @@ function runOmniaPrefixSearch(query) {
     }
 
     const matchedDefinition = item.defs.map((definition, index) => {
-      const plainDefinition = decodeDictionaryText(definition);
-      const lines = plainDefinition.split(/¶/);
-      const matchingLine = lines.find(line => cleanUniversal(line)
-        .split(/[^\p{L}\p{N}]+/u)
-        .some(word => word.startsWith(definitionPrefix)));
-      if (!matchingLine) return null;
-      const matchingWord = [...matchingLine.matchAll(/[\p{L}\p{N}]+/gu)]
-        .find(match => cleanUniversal(match[0]).startsWith(definitionPrefix));
-      const excerptStart = Math.max(0, (matchingWord?.index ?? 0) - 70);
-      const excerpt = `${excerptStart ? '…' : ''}${matchingLine.slice(excerptStart).trimStart()}`;
+      const match = getReverseDefinitionMatches(definition, raw)[0];
+      if (!match) return null;
       return {
         num: index + 1,
-        text: truncateFeaturedText(excerpt, 220)
+        text: truncateFeaturedText(match.text, 220),
+        score: match.score
       };
-    }).find(Boolean);
+    }).filter(Boolean).sort((left, right) => right.score - left.score)[0];
 
     return matchedDefinition ? { item, matchedDefinition } : null;
   }).filter(Boolean);
@@ -1620,12 +1649,15 @@ function runOmniaPrefixSearch(query) {
   if (!matches.length) {
     const message = document.createElement('p');
     message.className = 'favorites-empty';
-    message.textContent = `Nu există cuvinte care încep cu „${raw}”.`;
+    message.textContent = reverse
+      ? `Nu există definiții care conțin exact „${raw}”.`
+      : `Nu există cuvinte care încep cu „${raw}”.`;
     display.replaceChildren(message);
     return;
   }
 
-  matches.sort((left, right) => left.item.id.localeCompare(right.item.id, 'ro', { sensitivity: 'base' }));
+  matches.sort((left, right) => (right.matchedDefinition?.score ?? 0) - (left.matchedDefinition?.score ?? 0)
+    || left.item.id.localeCompare(right.item.id, 'ro', { sensitivity: 'base' }));
   display.innerHTML = `<div class="reverse-results-container">${matches.map(({ item, matchedDefinition }) => `
     <div class="reverse-item-card" data-omnia-lemma="${escapeHtmlAttribute(item.lemmaKey)}" tabindex="0" role="button">
       <div class="reverse-header">
@@ -1663,7 +1695,6 @@ function runReverseSearch(query) {
   }
 
   const raw = query.trim();
-  const cleanQ = cleanUniversal(raw);
   const matches = [];
 
   for (let key in lexiconData) {
@@ -1673,9 +1704,13 @@ function runReverseSearch(query) {
 
     const matchedDefs = [];
     item.defs.forEach((def, idx) => {
-      if (cleanUniversal(def).includes(cleanQ)) {
-        matchedDefs.push({ num: idx + 1, text: def });
-      }
+      const definitionMatches = getReverseDefinitionMatches(def, raw);
+      if (!definitionMatches.length) return;
+      matchedDefs.push({
+        num: idx + 1,
+        text: escapeHtml(definitionMatches[0].text),
+        score: definitionMatches[0].score
+      });
     });
 
     if (matchedDefs.length > 0) {
@@ -1685,16 +1720,22 @@ function runReverseSearch(query) {
         lang: item.lang,
         pos: item.pos,
         forms: item.forms,
-        defs: matchedDefs
+        defs: matchedDefs,
+        score: Math.max(...matchedDefs.map(definition => definition.score))
       });
     }
   }
 
   if (matches.length === 0) {
-    display.innerHTML = '';
+    const message = document.createElement('p');
+    message.className = 'favorites-empty';
+    message.textContent = `Nu există definiții care conțin exact „${raw}”.`;
+    display.replaceChildren(message);
     return;
   }
 
+  matches.sort((left, right) => right.score - left.score
+    || left.displayLemma.localeCompare(right.displayLemma, 'ro', { sensitivity: 'base' }));
   let html = `<div class="reverse-results-container">`;
   matches.forEach(m => {
     html += `
