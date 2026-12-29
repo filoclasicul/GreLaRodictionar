@@ -47765,5 +47765,789 @@
     "pos": "f.",
     "definitie_ro": "Ca AVARITIA.",
     "paradigma": ["-ēi"]
+  },
+  "āvārus": {
+    "variante": [],
+    "indicatii": "răd. AV, cf. aveo; comp. avarior (Cic.); superl. avarissimus (Cic.)",
+    "pos": "adj.",
+    "definitie_ro": "Care râvnește; lacom, nemăsurat în dorințele sale. ~ Venter avarus. Hor. Pântece lacom. ~ Publicæ pecuniæ avarus. Tac. Lacom de banii publici. ~ Laudis —. Hor. Lacom de laude. ¶ Cæcil. Ter. Cic. Cupid, zgârcit, avar. ~ Subst. Avarus, -i, m. Varr. Hor. Avarul, zgârcitul. ~ Avaræ. Tibull. Femei zgârcite (lacome). ~ Litus avarum. Virg. Țărm locuit de un popor lacom.",
+    "paradigma": ["-a", "-um"]
+  },
+  "āvĕho": {
+    "variante": [],
+    "indicatii": "a, veho",
+    "pos": "tr.",
+    "definitie_ro": "Plaut. Virg. Liv. A duce cu sine (într-un car, într-o corabie); a lua, a transporta departe. ~ Avehere amicum secum ex Samo. Plaut. A lua cu sine un prieten din Samos. ~ — alias oras. Virg. A duce spre un alt țărm. ~ — aliquem instanti leto. Sil. A smulge pe cineva dintr-o moarte iminentă. ~ Avehi. Virg. A pleca, a se depărta (pe apă, călare). ~ Domum e castris avectus. Liv. A fost dus acasă din tabără. ~ Avectus ab suis. Liv. Dus departe de ai săi (de calul său).",
+    "paradigma": ["-vexi", "-vectum", "-ĕre"]
+  },
+  "Avella": {
+    "variante": [],
+    "indicatii": "",
+    "pos": "",
+    "definitie_ro": "Voy. ABELLA.",
+    "paradigma": []
+  },
+  "Avellānus": {
+    "variante": [],
+    "indicatii": "",
+    "pos": "",
+    "definitie_ro": "Voy. ABELLANUS.",
+    "paradigma": []
+  },
+  "āvello": {
+    "variante": ["avellier (inf. paragogic, Hor.)"],
+    "indicatii": "a, vello",
+    "pos": "tr.",
+    "definitie_ro": "A smulge; a lua cu forța. ~ Poma ex arboribus cruda si sint, vi avelluntur. Cic. Dacă poamele sunt încă necoapte, ele sunt smulse cu forța din pomi. ~ Quæ avelli inveterata non possunt. Cic. Lucruri care nu mai pot fi smulse odată ce s-au înrădăcinat. ¶ Fig. A despărți cu violență, a smulge. ~ De matris complexu aliquem avellere. Cic. A smulge pe cineva din brațele mamei sale. ~ Complexu avulsus Iuli. Virg. Smuls din îmbrățișările lui Iulus. ~ An tibi mavis pretium avellier? Hor. Preferi oare să ți se smulgă banii? ~ Fundus emptori avelli non potest. Marc. Dig. O proprietate funciară nu poate fi luată de la cumpărător.",
+    "paradigma": ["-velli (Curt.)", "-vulsi (Sen. Lucan. Aug.)", "-vulsum", "-ĕre"]
+  },
+  "āvēna": {
+    "variante": [],
+    "indicatii": "",
+    "pos": "f.",
+    "definitie_ro": "Virg. Plin. Ovăz. ~ Avenæ steriles, vanæ. Virg. ~ — vacuæ. Prud. Ovăz sălbatic (odos). ¶ Virg. Ov. Plin. Pai (tulpină) de ovăz; pai de cereală; tub, țeavă. ¶ Virg. Ca FISTULA. Fluieraș (caval din pai). ~ Avenæ structæ. Ov. Nai (fluierul lui Pan).",
+    "paradigma": ["-æ"]
+  },
+  "ăvēnācĕŭs": {
+    "variante": [],
+    "indicatii": "avena; Plin.",
+    "pos": "adj.",
+    "definitie_ro": "De ovăz.",
+    "paradigma": ["-a", "-um"]
+  },
+  "ăvēnārĭŭs": {
+    "variante": [],
+    "indicatii": "avena; Plin.",
+    "pos": "adj.",
+    "definitie_ro": "Referitor la ovăz; de ovăz.",
+    "paradigma": ["-a", "-um"]
+  },
+  "āvēnco": {
+    "variante": [],
+    "indicatii": "Thes. nov. lat. (p. 21)",
+    "pos": "intr.",
+    "definitie_ro": "A smulge ovăzul.",
+    "paradigma": ["-āre"]
+  },
+  "Ăvennĭcus": {
+    "variante": [],
+    "indicatii": "",
+    "pos": "adj. / m.",
+    "definitie_ro": "Greg.-Tur. Din Avignon. ¶ Subst. Avennicus, -i, m. Sidon. Locuitor din Avignon; avignonezii (colectiv).",
+    "paradigma": ["-a", "-um"]
+  },
+  "Ăvennĭo": {
+    "variante": [],
+    "indicatii": "Mela. Plin. Greg.-Tur.",
+    "pos": "f.",
+    "definitie_ro": "Oraș din Galia Narbonensis (ast. Avignon).",
+    "paradigma": ["-ōnis"]
+  },
+  "ăvēno": {
+    "variante": [],
+    "indicatii": "avena; Pelag. vet.",
+    "pos": "tr.",
+    "definitie_ro": "A hrăni cu ovăz; a hrăni (animalele de povară).",
+    "paradigma": ["-āre"]
+  },
+  "āvens": {
+    "variante": [],
+    "indicatii": "aveo¹",
+    "pos": "part. / p. adj.",
+    "definitie_ro": "Participiu de la aveo¹. Voy. AVEO¹. ¶ P. adj. Læv. ap. Gell. Ca LIBENS.",
+    "paradigma": ["-entis"]
+  },
+  "āventĕr": {
+    "variante": [],
+    "indicatii": "avens",
+    "pos": "adv.",
+    "definitie_ro": "Amm. Cu lăcomie (aviditate). ¶ Fig. Amm. Sid. Bucuros, cu dragă inimă.",
+    "paradigma": []
+  },
+  "Ăventicensis": {
+    "variante": [],
+    "indicatii": "Aventicum; Inscr.",
+    "pos": "adj.",
+    "definitie_ro": "Din Aventicum. ~ Subst. pl. Aventicenses, -ium, m. Inscr. Locuitorii din Aventicum.",
+    "paradigma": ["-e"]
+  },
+  "Ăventīcum": {
+    "variante": [],
+    "indicatii": "Αὐάντικον; Tac. Amm. Inscr.",
+    "pos": "n.",
+    "definitie_ro": "Oraș al helveților, lângă lacul Morat, ale cărui ruine se văd la Avenches (Wiflisburg).",
+    "paradigma": ["-i"]
+  },
+  "Ăventīnensis": {
+    "variante": [],
+    "indicatii": "Val.-Max. Fest. Inscr.",
+    "pos": "adj.",
+    "definitie_ro": "De pe Aventin.",
+    "paradigma": ["-e"]
+  },
+  "Ăventīnum": {
+    "variante": [],
+    "indicatii": "Liv.",
+    "pos": "n.",
+    "definitie_ro": "Voy. AVENTINUS².",
+    "paradigma": ["-i"]
+  },
+  "Ăventīnus¹": {
+    "variante": [],
+    "indicatii": "Varr. Serv.",
+    "pos": "m.",
+    "definitie_ro": "Rege al Albei care, după cum se spune, a dat numele său colinei Aventin.",
+    "paradigma": ["-i"]
+  },
+  "Ăventīnus²": {
+    "variante": [],
+    "indicatii": "Cic. Sil.",
+    "pos": "m.",
+    "definitie_ro": "Aventinul, una dintre cele șapte coline ale Romei, între Palatin și Cœlius. ~ Mons Aventinus. Cic. Același sens.",
+    "paradigma": ["-i"]
+  },
+  "Ăventīnus³": {
+    "variante": [],
+    "indicatii": "Ov. Inscr.",
+    "pos": "adj.",
+    "definitie_ro": "De pe Aventin. ~ Aventina Diana. Prop. Diana de pe Aventin, unde avea un sanctuar străvechi și vestit.",
+    "paradigma": ["-a", "-um"]
+  },
+  "ăvĕo¹": {
+    "variante": ["haveo"],
+    "indicatii": "",
+    "pos": "tr.",
+    "definitie_ro": "Enn. Lucr. Hor. A dori, a râvni cu înflăcărare. De obicei însoțit de un inf.: ~ Valde aveo scire quid agas. Cic. Doresc nespus de mult să știu ce faci. ~ Avere te certo scio, quid hic agatur. Cic. Știu sigur că dorești să afli ce se petrece aici.",
+    "paradigma": ["-ēre"]
+  },
+  "ăvĕo²": {
+    "variante": ["haveo"],
+    "indicatii": "",
+    "pos": "intr.",
+    "definitie_ro": "Mamert. A saluta. ¶ În limba clasică, folosit numai la imperativ și la infinitiv: ~ Ave. Cic. Salut! Bună ziua! ~ In perpetuum, frater, have atque vale! Catull. Pentru vecie, frate, salut și rămas-bun! (formulă de salut adresată unui mort). ~ Marcus avere jubet. Mart. Marcus vă trimite salutări.",
+    "paradigma": ["-ēre"]
+  },
+  "Ăvernālis": {
+    "variante": [],
+    "indicatii": "Avernus²; Hor. Ov.",
+    "pos": "adj.",
+    "definitie_ro": "Al Avernului.",
+    "paradigma": ["-e"]
+  },
+  "Ăvernus¹": {
+    "variante": [],
+    "indicatii": "ἄορνος, fără păsări; Lucr.",
+    "pos": "adj.",
+    "definitie_ro": "Mefitic, pestilențial.",
+    "paradigma": ["-a", "-um"]
+  },
+  "Ăvernus²": {
+    "variante": [],
+    "indicatii": "Ἄορνος",
+    "pos": "m.",
+    "definitie_ro": "Cic. Virg. Liv. Lacul Avernus, în Campania, unde se afla, după cum se spunea, intrarea în Infern. ¶ Ov. Infernul.",
+    "paradigma": ["-i"]
+  },
+  "Ăvernus³": {
+    "variante": [],
+    "indicatii": "Avernus²; Lucr. Virg.",
+    "pos": "adj.",
+    "definitie_ro": "Al lacului Avernus; al Infernului.",
+    "paradigma": ["-a", "-um"]
+  },
+  "āverro": {
+    "variante": [],
+    "indicatii": "a, verro; Licin. Macr. ap. Prisc. Hor.",
+    "pos": "tr.",
+    "definitie_ro": "A mătura; a lua, a înlătura.",
+    "paradigma": ["-verri", "-ĕre"]
+  },
+  "āverrunco": {
+    "variante": [],
+    "indicatii": "arh. averruncassint (Pacuv., = averruncant); inf. viit. averruncassere (Pacuv.)",
+    "pos": "tr.",
+    "definitie_ro": "(Termen din limbajul religios.) Cato. Cic. Liv. A îndepărta (abate) o nenorocire. ~ Averruncare mala. Cic. A îndepărta relele. ~ Absol. Dii, inquis, averruncent! Cic. Ferească zeii, spui tu! ¶ Fig. Ambr. A reprima, a interzice.",
+    "paradigma": ["-āre"]
+  },
+  "Āverruncus": {
+    "variante": [],
+    "indicatii": "averto; Varr. Gell.",
+    "pos": "m.",
+    "definitie_ro": "Divinitate care îndepărtează nenorocirile.",
+    "paradigma": ["-i"]
+  },
+  "āversābĭlis": {
+    "variante": [],
+    "indicatii": "aversor; Lucr. Arn.",
+    "pos": "adj.",
+    "definitie_ro": "Abominabil, vrednic de dezgust.",
+    "paradigma": ["-e"]
+  },
+  "āversātĭo": {
+    "variante": [],
+    "indicatii": "aversor; Sen. Quint.",
+    "pos": "f.",
+    "definitie_ro": "Aversiune; dezgust.",
+    "paradigma": ["-ōnis"]
+  },
+  "āversātrix": {
+    "variante": [],
+    "indicatii": "aversor; Tert. Aug. Vulg.",
+    "pos": "f.",
+    "definitie_ro": "Cea care are aversiune, groază față de...",
+    "paradigma": ["-trīcis"]
+  },
+  "āversĭo": {
+    "variante": [],
+    "indicatii": "averto",
+    "pos": "f.",
+    "definitie_ro": "Acțiunea de a întoarce (abate). ~ Ex aversione. Auct. b. Hisp. Pe la spate; de-a-ndoaselea. ~ Aversione (per aversionem) emere, vendere, locare. Jct. A cumpăra, a vinde, a închiria ceva cu ridicata, la grămadă (fără a cerceta în detaliu). ¶ Fig. (t. de ret.) Cic. Un fel de apostrofă prin care oratorul abate auditoriul de la subiectul său. ¶ Arn. Aug. Vulg. Acțiunea de a se abate (îndepărta). ~ A divina religione aversio. Aug. Îndepărtarea de religia divină, apostazie. ~ Fig. Arn. Dict. Aversiune, dezgust.",
+    "paradigma": ["-ōnis"]
+  },
+  "āverso": {
+    "variante": [],
+    "indicatii": "averto; Hier. in Amos I ad 1, 3",
+    "pos": "intr.",
+    "definitie_ro": "A se abate (îndepărta) de la.",
+    "paradigma": ["-āre"]
+  },
+  "āversŏr¹": {
+    "variante": ["avorsor"],
+    "indicatii": "averto",
+    "pos": "dep. intr. / dep. tr.",
+    "definitie_ro": "Cic. Tac. A se întoarce cu spatele, a se îndepărta (din ciudă, rea-voință sau dispreț). ¶ Fig. Enn. Sall. Ov. Curt. Tac. A respinge, a disprețui. ~ Aversari afflictum amicum. Ov. A se îndepărta de un prieten aflat la necaz. ~ — preces. Liv. A respinge rugămințile. ~ — dicentem. Tac. A înceta să-l asculte pe cel care vorbește. ~ Aversati sunt prælium facere. Auct. b. Hisp. Nu au vrut să primească bătălia.",
+    "paradigma": ["-ātus sum", "-āri"]
+  },
+  "āversŏr²": {
+    "variante": [],
+    "indicatii": "averto; Cic.",
+    "pos": "m.",
+    "definitie_ro": "Cel care deturnează (în folosul său banii publici), delapidator.",
+    "paradigma": ["-ōris"]
+  },
+  "āversŭs": {
+    "variante": [],
+    "indicatii": "averto; comp. aversior (Sen. Quint.); superl. aversissimus (Cic.)",
+    "pos": "p. adj.",
+    "definitie_ro": "Cic. Liv. Dict. Întors în altă parte; cu spatele sau pe la spate. ~ Adversus et aversus. Cic. Atât din față, cât și din spate. ~ Aversor aversus. Cic. Avocat care întoarce spatele publicului. ~ Aversos boves traxit. Liv. A tras boii de-a-ndăratelea. ~ Aversa porta. Liv. Poarta din spate. ~ Aversa pars capitis. Plin. Partea din spate a capului. ~ Subst. Aversa, -æ, f. Plin. Partea opusă. ~ Aversum, -i, n. Plin. Același sens. La pl. Liv. Vell. Plin. Părțile, ținuturile opuse; părțile îndepărtate. ¶ Fig. Cic. Quint. Tac. Dezgustat de, pornit împotriva. ~ Aversus a vero. Cic. Dușman al adevărului. ~ Aversissimo animo esse ab aliquo. Cic. A fi foarte prost dispus față de cineva. ~ Illius vultus aversior visus est. Sen. Chipul lui a arătat prea multă ostilitate (prejudecată).",
+    "paradigma": ["-a", "-um"]
+  },
+  "āverta": {
+    "variante": [],
+    "indicatii": "ἀορτήρ; Edict.-Diocl. Cod.-Theod.",
+    "pos": "f.",
+    "definitie_ro": "Desagă mare (valiză) dusă călare, cobur.",
+    "paradigma": ["-æ"]
+  },
+  "āvertārĭus": {
+    "variante": [],
+    "indicatii": "averta; Cod.-Theod.",
+    "pos": "m.",
+    "definitie_ro": "Cal care poartă desaga (bagajul).",
+    "paradigma": ["-ĭi"]
+  },
+  "āverto": {
+    "variante": ["avorto (-vorti, -vorsum)"],
+    "indicatii": "a, verto",
+    "pos": "tr.",
+    "definitie_ro": "A întoarce, a abate, a îndepărta. ~ Quor ted avortisti? Plaut. De ce te-ai întors cu spatele? ~ Lepidus se avertit. Cic. Lepidus s-a întors. ~ Avertere flumina. Cic. A abate cursul râurilor. ~ — iter ab Arari. Cæs. A se îndepărta de Saône. ~ — sese eo itinere. Cæs. A apuca într-o altă direcție. ~ Cu ac. (poet.): Regnum Italiæ Libycas averterat oras. Virg. Strămutase stăpânirea Italiei pe țărmurile Libiei. ~ La pasiv-mediu: Averti. Virg. Stat. Gell. A se întoarce. ~ Aversus ab suo itinere. Liv. Abătându-se din drumul său. ~ Aversa vultus. Prud. Întorcându-și chipul. ~ Avertitur fontes. Virg. (Calul) se întoarce de la izvoare (apă). ~ Mors miseros avertitur. Boet. Moartea se abate de la cei nenorociți, îi disprețuiește. ~ La activ reflexiv: Avertere. Plaut. Virg. Același sens. ¶ Fig. A îndepărta cu forța; a alunga, a respinge. ~ Barbaros avertere a portis castrorum. Cæs. A-i alunga pe barbari de la porțile taberei. ~ — mille acies. Liv. A pune pe fugă o mie de oști. ¶ A deturna, a-și însuși. ~ — pecuniam publicam. Cic. ~ — prædam. Liv. A delapida banii publici, a-și însuși prada. ¶ (În general.) A abate, a îndepărta. ~ — pestem ab Ægyptiis. Cic. A-i feri pe egipteni de o molimă. ~ — causam in aliquem. Cic. A arunca vina asupra altuia. ~ — incendia Teucris. Virg. A-i feri pe troieni de incendiu. ~ — periculum imminens in caput suum. Sen. A abate asupra propriului cap primejdia ce amenință pe cineva. ¶ A face să renunțe (a disuada); a înstrăina, a face să piardă prietenia. ~ Populi opinionem a spe adipiscendi avertere. Cic. A face poporul să creadă că orice speranță de izbândă este pierdută. ~ Mentem alicujus a defensione avertere. Cic. A abate pe cineva de la hotărârea de a apăra pe cineva. ~ Avertitur (mediu) a certamine animus. Liv. Se pierde hotărârea de a lupta. ~ Avertere se (aliquem) ab alicujus amicitia. Cæs. A se desprinde (a desprinde pe cineva) din prietenia cuiva. ~ Animi ab eo avertuntur. Cæs. Bunăvoința (oamenilor) se îndepărtează de el. ~ Avertere alicui mentem deorum. Catull. A înstrăina de cineva bunăvoința zeilor.",
+    "paradigma": ["-verti", "-versum", "-ĕre"]
+  },
+  "ăvĭa¹": {
+    "variante": [],
+    "indicatii": "avus",
+    "pos": "f.",
+    "definitie_ro": "Plaut. Cic. Bunică. ~ Fig. Veteres aviæ (meton.). Pers. Prejudecăți băbești, vechi prejudecăți.",
+    "paradigma": ["-æ"]
+  },
+  "avia²": {
+    "variante": [],
+    "indicatii": "Col. Veg.",
+    "pos": "f.",
+    "definitie_ro": "Ca SENECIO.",
+    "paradigma": ["-æ"]
+  },
+  "āvĭānus": {
+    "variante": [],
+    "indicatii": "avius; Thes. nov. lat. (p. 51)",
+    "pos": "adj.",
+    "definitie_ro": "Care este în afara drumului, lăturalnic.",
+    "paradigma": ["-a", "-um"]
+  },
+  "ăvĭārĭum": {
+    "variante": [],
+    "indicatii": "",
+    "pos": "n.",
+    "definitie_ro": "Varr. Cic. Virg. Volieră, coteț de păsări; crâng. ¶ Gloss.-Labb. Creștere a păsărilor de curte și a celorlalte păsări.",
+    "paradigma": ["-ĭi"]
+  },
+  "ăvĭārĭŭs¹": {
+    "variante": [],
+    "indicatii": "avis; Varr.",
+    "pos": "adj.",
+    "definitie_ro": "De pasăre; pentru păsări, referitor la păsări.",
+    "paradigma": ["-a", "-um"]
+  },
+  "ăvĭārĭŭs²": {
+    "variante": [],
+    "indicatii": "Col. Apic. Inscr.",
+    "pos": "m.",
+    "definitie_ro": "Păsărar; crescător de păsări sau de orătănii.",
+    "paradigma": ["-ĭi"]
+  },
+  "āvĭātĭcŭs": {
+    "variante": [],
+    "indicatii": "avia; Jct.",
+    "pos": "adj.",
+    "definitie_ro": "Referitor la bunică. ~ Subst. pl. Aviatici, -orum, m. Inscr. Nepoți; urmași.",
+    "paradigma": ["-a", "-um"]
+  },
+  "ăvĭcella": {
+    "variante": [],
+    "indicatii": "avica pentru auca; Varr.",
+    "pos": "f.",
+    "definitie_ro": "Păsărică.",
+    "paradigma": ["-æ"]
+  },
+  "ăvĭcŭla": {
+    "variante": [],
+    "indicatii": "avis; Suet. Fronto. Gell. Apul.",
+    "pos": "f.",
+    "definitie_ro": "Păsărică.",
+    "paradigma": ["-æ"]
+  },
+  "āvĭcŭlārĭŭs": {
+    "variante": [],
+    "indicatii": "avicula; Thes. nov. lat. (p. 47)",
+    "pos": "m.",
+    "definitie_ro": "Negustor de păsări.",
+    "paradigma": ["-ĭi"]
+  },
+  "ăvĭdē": {
+    "variante": [],
+    "indicatii": "avidus; comp. avidius (Liv.); superl. avidissime; Cic.",
+    "pos": "adv.",
+    "definitie_ro": "Cu lăcomie, avid (la propriu și la figurat). ~ Avide prandere. Hor. A mânca cu lăcomie. ~ — exspectare litteras. Cic. A aștepta cu nerăbdare o scrisoare.",
+    "paradigma": []
+  },
+  "āvĭdĕo": {
+    "variante": [],
+    "indicatii": "avidus",
+    "pos": "tr.",
+    "definitie_ro": "Auct. itin. Alex. (p. 34). A dori (cu ardoare). ¶ Gloss.-Labb. A fi flămând.",
+    "paradigma": ["-ēre"]
+  },
+  "ăvĭdĭtās": {
+    "variante": [],
+    "indicatii": "avidus",
+    "pos": "f.",
+    "definitie_ro": "Dorință instinctivă, nerăbdătoare; aviditate. ~ Aviditas cibi, pecuniæ. Cic. Poftă de mâncare; sete de bani. ~ — fluminis. Tac. Folosire abuzivă a apei Tibrului. ~ Aviditates. Plin. Poftele. ¶ Plaut. Cic. Lăcomie, cupiditate. ~ Hujus mendicitas aviditati conjuncta in fortunas nostras imminebat. Cic. Sărăcia lui unită cu lăcomia era o amenințare ce atârna deasupra bunurilor noastre. ~ Aviditas ingenii humani. Liv. Lăcomia firească a omului. ¶ Cels. Plin. Lăcomie la mâncare, voracitate.",
+    "paradigma": ["-ātis"]
+  },
+  "āvĭdĭtĕr": {
+    "variante": [],
+    "indicatii": "avidus; Val.-Ant. ap. Arn. Apul. Gloss.-Placid.",
+    "pos": "adv.",
+    "definitie_ro": "Ca AVIDE.",
+    "paradigma": []
+  },
+  "ăvĭdŭs": {
+    "variante": [],
+    "indicatii": "aveo¹; comp. avidior (Cic. Ov.); superl. avidissimus (Cic. Sen.)",
+    "pos": "adj.",
+    "definitie_ro": "Care dorește cu înflăcărare, avid de, pasionat de. ~ Avidus cibi. Ter. Plin de poftă de mâncare. ~ — divitiarum. Sall. Lacom de bogății. ~ — novarum rerum. Sall. Răzvrătit, dornic de răsturnări. ~ — sermonum. Tac. Vorbăreț. ~ Avidus cognoscendi. Cic. ~ — cognoscere. Ov. Avid, dornic de a cunoaște. ~ Avida in novas res ingenia. Liv. Firi înclinate să caute prefaceri (răsturnări). ~ Avidus ad pugnam. Liv. Războinic, bătăios din fire. ¶ Lacom, cupid. ~ — hospes. Plaut. Gazdă zgârcită. ~ Avidus (subst.). Cic. Avarul, lacomul. ¶ Lacom la mâncare, mâncăcios. ~ Avidi convivæ. Hor. Meseni înfometați. ~ — leones. Ov. Lei însetați de sânge. ~ Avidæ libidines. Cic. Patimi sălbatice. ~ Avidus morbus. Lucr. Boală mistuitoare. ~ — morsus. Ov. Dinți nerăbdători să înșface. ¶ Nerăbdător, pătimaș. ~ — Vulcanus. Hor. Vulcan nerăbdător să lupte. ~ Rex avidior quam patientior. Curt. Regele mai pătimaș decât răbdător. ¶ Prin meton. Lucr. Care cuprinde mult, spațios, vast. ~ Avida pars. Lucr. Spații vaste.",
+    "paradigma": ["-a", "-um"]
+  },
+  "Aviēnus": {
+    "variante": [],
+    "indicatii": "Serv.",
+    "pos": "m.",
+    "definitie_ro": "Rufus Festus Avienus, poet didactic din secolul al IV-lea, traducător al Fenomenelor lui Aratos.",
+    "paradigma": ["-i"]
+  },
+  "ăvĭpēs": {
+    "variante": [],
+    "indicatii": "avis, pes; Seren. ap. Mart.-Cap.",
+    "pos": "adj.",
+    "definitie_ro": "Care are picioare de pasăre; ușor (iute) ca pasărea.",
+    "paradigma": ["-pĕdis"]
+  },
+  "ăvis": {
+    "variante": [],
+    "indicatii": "",
+    "pos": "f.",
+    "definitie_ro": "Cic. Ov. Pasăre. ~ Aves palustres. Mela. Păsări de baltă. ~ Aves domesticæ. Col. Păsări de curte (domestice). ¶ Plaut. Hor. Ov. Liv. Prevestire, semn (dat de păsări). ~ Avibus bonis. Ov. Sub auspicii bune. ~ Avi sinistra. Plaut. ~ — adversa. Poët. ap. Cic. ~ — mala. Hor. Sub auspicii rele.",
+    "paradigma": ["-is"]
+  },
+  "ăvĭtĭum": {
+    "variante": [],
+    "indicatii": "avis; Apul.",
+    "pos": "n.",
+    "definitie_ro": "Neamul păsărilor; lumea înaripată.",
+    "paradigma": ["-ĭi"]
+  },
+  "ăvītŭs": {
+    "variante": [],
+    "indicatii": "avus; Varr. Cic. Tac. Suet.",
+    "pos": "adj.",
+    "definitie_ro": "Referitor la bunic sau la strămoși, strămoșesc. ~ Avitus ager. Sen. Moșie părintească (patrimonială), ereditară. ~ Avita nobilitas. Tac. Noblețe ereditară. ~ Avitum merum (fig.). Ov. Vin vechi (străvechi).",
+    "paradigma": ["-a", "-um"]
+  },
+  "Avītŭs": {
+    "variante": [],
+    "indicatii": "Cic.",
+    "pos": "m.",
+    "definitie_ro": "Nume de familie roman.",
+    "paradigma": ["-i"]
+  },
+  "āvĭŭs": {
+    "variante": [],
+    "indicatii": "a, via",
+    "pos": "adj.",
+    "definitie_ro": "Sall. Virg. Hor. Liv. Departe de drum, lăturalnic; neumblat; greu de străbătut. ~ Subst. Avium, -ĭi, n. Cornif. și mai ales la pl. Avia, -orum. Virg. Ov. Tac. Locuri pustii, singurătăți; poteci lăturalnice. ¶ Fig. (poet.) Lucr. Virg. Care se abate de la cale. ~ Avius errat animus. Lucr. Mintea rătăcește pe o cale greșită. ~ Volat avia. Virg. (Iuturna) se depărtează prin ocolișuri. ~ Disciplina avia veri. Tert. Învățătură care se rătăcește departe de adevăr.",
+    "paradigma": ["-a", "-um"]
+  },
+  "āvŏcāmentum": {
+    "variante": [],
+    "indicatii": "avoco; Plin. j. Apul. Arn. Aug.",
+    "pos": "n.",
+    "definitie_ro": "Distracție, destindere, divertisment.",
+    "paradigma": ["-i"]
+  },
+  "āvŏcātĭo": {
+    "variante": [],
+    "indicatii": "avoco",
+    "pos": "f.",
+    "definitie_ro": "Cic. Acțiunea de a distrage (a abate). ~ Avocatio a cogitandi molestia. Cic. Abatere de la tristețea gândurilor. ~ Sine avocatione. Sen. Fără răgaz, fără întrerupere. ~ Avocationes. Just. Distracțiile.",
+    "paradigma": ["-ōnis"]
+  },
+  "āvŏcātŏr": {
+    "variante": [],
+    "indicatii": "avoco; Tert.",
+    "pos": "m.",
+    "definitie_ro": "Cel care cheamă înapoi (la sine pe cei vii).",
+    "paradigma": ["-ōris"]
+  },
+  "āvŏcātrix": {
+    "variante": [],
+    "indicatii": "avocator; Tert.",
+    "pos": "f.",
+    "definitie_ro": "Cea care abate, care îndepărtează.",
+    "paradigma": ["-trīcis"]
+  },
+  "āvŏco": {
+    "variante": ["avocarier (inf. paragogic, Lex. Serv.)"],
+    "indicatii": "a, voco",
+    "pos": "tr.",
+    "definitie_ro": "A chema înapoi pe cineva de undeva; a îndepărta, a abate, a ține deoparte. ~ Avocare partem exercitus ad bellum. Liv. A chema o parte din armată la război. ~ — milites a signis. Traj. ap. Plin. j. A îndepărta soldații de sub steagurile lor. (T. teh.) ~ Consul ab omnibus magistratibus et comitiatum et contionem avocare potest. Mess. ap. Gell. Consulul îi poate împiedica pe toți magistrații să convoace comițiile și să țină cuvântări în fața poporului. ~ Fig. Quos jam ætas a præliis avocabat. Cic. Pe care vârsta îi împiedica de acum să mai ia parte la război. ~ A rebus occultis avocare philosophiam. Cic. A abate filosofia de la cercetarea lucrurilor ascunse. ~ Avocare fossa aquam. Ulp. A abate apa printr-un canal. ~ — arma. Quint. A face o fentă (la scrimă). ¶ A distrage, a recrea, a înveseli. ~ Ab iis quæ avocant abductus. Plin. j. Ținut departe de orice distracții. ~ Avocare se. Arn. A se distra, a se recrea. ¶ (T. jur.) A revendica, a reclama. ~ Avocare possessionem. Pompon. Dig. A revendica o proprietate. ~ Fig. — factum. Ulp. A revoca ceea ce s-a făcut, a anula.",
+    "paradigma": ["-āvi", "-ātum", "-āre"]
+  },
+  "āvŏlātĭo": {
+    "variante": [],
+    "indicatii": "avolo; Aug.",
+    "pos": "f.",
+    "definitie_ro": "Acțiunea de a zbura departe, de a se furișa; fugă.",
+    "paradigma": ["-ōnis"]
+  },
+  "āvŏlo": {
+    "variante": [],
+    "indicatii": "a, volo",
+    "pos": "intr.",
+    "definitie_ro": "Catull. Suet. A-și lua zborul, a zbura departe. ¶ Fig. Cic. Virg. A fugi repede, a se mistui. ~ Voluptas avolat. Cic. Plăcerea are aripi (zboară repede).",
+    "paradigma": ["-āvi", "-ātum", "-āre"]
+  },
+  "avolsio": {
+    "variante": [],
+    "indicatii": "",
+    "pos": "",
+    "definitie_ro": "Voy. AVULSIO.",
+    "paradigma": []
+  },
+  "avolsor": {
+    "variante": [],
+    "indicatii": "",
+    "pos": "",
+    "definitie_ro": "Voy. AVULSOR.",
+    "paradigma": []
+  },
+  "Avŏna": {
+    "variante": [],
+    "indicatii": "Tac.",
+    "pos": "m.",
+    "definitie_ro": "Râu din Marea Britanie (ast. Avon).",
+    "paradigma": ["-æ"]
+  },
+  "avonculus": {
+    "variante": [],
+    "indicatii": "",
+    "pos": "",
+    "definitie_ro": "Voy. AVUNCULUS.",
+    "paradigma": []
+  },
+  "ăvŏnōmĭcŭs": {
+    "variante": [],
+    "indicatii": "avus, nomino; Explan. in Donat.",
+    "pos": "adj.",
+    "definitie_ro": "Format după numele bunicului.",
+    "paradigma": ["-a", "-um"]
+  },
+  "ăvos": {
+    "variante": [],
+    "indicatii": "",
+    "pos": "",
+    "definitie_ro": "Voy. AVUS.",
+    "paradigma": []
+  },
+  "āvulsĭo": {
+    "variante": ["avolsio"],
+    "indicatii": "avello",
+    "pos": "f.",
+    "definitie_ro": "[Acțiunea de a smulge.] Plin. (meton.) Butaș (lăstar rupt pentru sădire). ¶ Fig. Cypr. Paul.-Nol. Despărțire violentă sau crudă (provocată de moarte).",
+    "paradigma": ["-ōnis"]
+  },
+  "āvulsŏr": {
+    "variante": ["avolsor"],
+    "indicatii": "avello; Plin.",
+    "pos": "m.",
+    "definitie_ro": "Cel care smulge.",
+    "paradigma": ["-ōris"]
+  },
+  "ăvuncŭlus": {
+    "variante": ["avonculus (arh.)"],
+    "indicatii": "avus",
+    "pos": "m.",
+    "definitie_ro": "Unchi (fratele mamei). ~ Magnus avunculus. Cic. Fratele bunicii. ~ Major avunculus. Jct. Fratele străbunicii; uneori (Vell. 2, 59, 3): fratele bunicii. ~ Maximus avunculus. Jct. Fratele stră-străbunicii. ~ Fig. Sen. Unchi prin alianță, soțul mătușii dinspre mamă. ¶ Tac. Ca magnus avunculus.",
+    "paradigma": ["-i"]
+  },
+  "ăvus": {
+    "variante": ["avos (arh.)"],
+    "indicatii": "",
+    "pos": "m.",
+    "definitie_ro": "Plaut. Cic. Tac. Bunic. ¶ Virg. Hor. Străbun, strămoș.",
+    "paradigma": ["-i"]
+  },
+  "axāmenta": {
+    "variante": [],
+    "indicatii": "axo; Paul. ex Fest. Gloss.-Labb.",
+    "pos": "n. pl.",
+    "definitie_ro": "Versuri (cântece) cântate de preoții salii.",
+    "paradigma": ["-orum"]
+  },
+  "axĕārĭus": {
+    "variante": [],
+    "indicatii": "axis¹; Inscr.",
+    "pos": "m.",
+    "definitie_ro": "Meșter de osii, rotar.",
+    "paradigma": ["-ĭi"]
+  },
+  "axēdo": {
+    "variante": [],
+    "indicatii": "axis²; Marc.-Emp.",
+    "pos": "f.",
+    "definitie_ro": "Capac făcut dintr-o scândurică.",
+    "paradigma": ["-dĭnis"]
+  },
+  "Axēnus": {
+    "variante": [],
+    "indicatii": "Ἄξενος; Ov. Mela.",
+    "pos": "m.",
+    "definitie_ro": "Vechiul nume al Pontului Euxin (Marea Neagră).",
+    "paradigma": ["-i"]
+  },
+  "axĭcĭa": {
+    "variante": [],
+    "indicatii": "asseco; Plaut.",
+    "pos": "f.",
+    "definitie_ro": "Foarfecă de bărbier (de frizer).",
+    "paradigma": ["-æ"]
+  },
+  "axĭcŭlus¹": {
+    "variante": [],
+    "indicatii": "axis¹; Vitr.",
+    "pos": "m.",
+    "definitie_ro": "Ax mic; sul, cilindru.",
+    "paradigma": ["-i"]
+  },
+  "axĭcŭlus²": {
+    "variante": ["assiculus"],
+    "indicatii": "axis²; Amm.",
+    "pos": "m.",
+    "definitie_ro": "Scândurică, șipcă. ~ Axiculi. Amm. Tăbliile (lamelele) scutului.",
+    "paradigma": ["-i"]
+  },
+  "axilla": {
+    "variante": [],
+    "indicatii": "ala; Cic. Gloss.-Labb.",
+    "pos": "f.",
+    "definitie_ro": "Subsuoară (axilă).",
+    "paradigma": ["-æ"]
+  },
+  "axim": {
+    "variante": [],
+    "indicatii": "arh.; Pacuv. tr. 297",
+    "pos": "",
+    "definitie_ro": "Formă arhaică pentru egerim.",
+    "paradigma": []
+  },
+  "axĭnŏmantĭa": {
+    "variante": [],
+    "indicatii": "ἀξινομαντεία; Plin.",
+    "pos": "f.",
+    "definitie_ro": "Ghicire cu ajutorul securii (axinomanție).",
+    "paradigma": ["-æ"]
+  },
+  "Axīnus": {
+    "variante": [],
+    "indicatii": "Ἄξεινος; Cic.",
+    "pos": "m.",
+    "definitie_ro": "Ca AXENUS.",
+    "paradigma": ["-i"]
+  },
+  "axĭo": {
+    "variante": [],
+    "indicatii": "Plin.",
+    "pos": "f.",
+    "definitie_ro": "Bufniță, ciuf.",
+    "paradigma": ["-ōnis"]
+  },
+  "axĭōma": {
+    "variante": [],
+    "indicatii": "ἀξίωμα; Apul. Boet.",
+    "pos": "n.",
+    "definitie_ro": "Propoziție fundamentală, axiomă.",
+    "paradigma": ["-mătis"]
+  },
+  "axis¹": {
+    "variante": [],
+    "indicatii": "cf. gr. ἄξων",
+    "pos": "m.",
+    "definitie_ro": "Virg. Liv. Plin. Ax, osie; prin ext. car. ¶ Vitr. Cilindru (al unei clepsidre). ¶ Lucr. Cic. Axa lumii; de aici: pol; cer; zonă, climă. ¶ Vitr. (T. de arhit.) Supapă (a unei țevi); margine (a unei volute).",
+    "paradigma": ["-is", "abl. axe", "abl. axi (mai rar)"]
+  },
+  "axis²": {
+    "variante": ["assis"],
+    "indicatii": "f. la Pallad. 4, 9, 2; Vitr. Plin. Pallad.",
+    "pos": "m. / f.",
+    "definitie_ro": "Scândură, dulap (bârnă). ~ Trabes axibus religare. Cæs. A lega grinzile între ele cu scânduri (dulapi).",
+    "paradigma": ["-is"]
+  },
+  "axĭtĭōnes": {
+    "variante": [],
+    "indicatii": "Placid. gloss. 8, 46",
+    "pos": "f. pl.",
+    "definitie_ro": "= conspirationes, factiones (uneltiri, facțiuni).",
+    "paradigma": []
+  },
+  "axĭtĭōsŭs": {
+    "variante": [],
+    "indicatii": "ago; Plaut. ap. Varr.",
+    "pos": "adj.",
+    "definitie_ro": "Răzvrătit, facțios.",
+    "paradigma": ["-a", "-um"]
+  },
+  "Axĭŭs": {
+    "variante": [],
+    "indicatii": "Ἄξιος; Liv. Mela. Plin.",
+    "pos": "m.",
+    "definitie_ro": "Axius, cel mai mare fluviu al Macedoniei (ast. Vardar).",
+    "paradigma": ["-ĭi"]
+  },
+  "axo": {
+    "variante": [],
+    "indicatii": "pentru acso, frecv. de la ago; Paul. ex Fest.",
+    "pos": "tr.",
+    "definitie_ro": "A numi.",
+    "paradigma": ["-āre"]
+  },
+  "axōn": {
+    "variante": [],
+    "indicatii": "ἄξων",
+    "pos": "m.",
+    "definitie_ro": "Vitr. Acul (stilul) cadranului solar. ¶ Vitr. Cilindru (al unei baliste). ¶ Axones (οἱ ἄξονες). Amm. Tăblițe de lemn pe care erau gravate legile lui Solon, la Atena, și care se roteau în jurul unui ax.",
+    "paradigma": ["-ōnis"]
+  },
+  "Axŏna": {
+    "variante": [],
+    "indicatii": "Αὔξουνος; Cæs. Aus.",
+    "pos": "m.",
+    "definitie_ro": "Râu din Galia Belgică (ast. Aisne).",
+    "paradigma": ["-æ"]
+  },
+  "axungĭa": {
+    "variante": [],
+    "indicatii": "axis, ungo",
+    "pos": "f.",
+    "definitie_ro": "Plin. Edict.-Diocl. Gloss.-Labb. Unsoare pentru osii; păcură (unsoare neagră). ¶ Col. Plin. Osânză, untură de porc pentru alifie.",
+    "paradigma": ["-æ"]
+  },
+  "Axur": {
+    "variante": [],
+    "indicatii": "",
+    "pos": "",
+    "definitie_ro": "Voy. ANXUR.",
+    "paradigma": []
+  },
+  "Azān": {
+    "variante": [],
+    "indicatii": "Ἀζάν; Stat.",
+    "pos": "m.",
+    "definitie_ro": "Munte din Arcadia închinat lui Cybele.",
+    "paradigma": ["-ānis"]
+  },
+  "ăzānĭæ nuces": {
+    "variante": [],
+    "indicatii": "ἀζάνιοι; Plin.",
+    "pos": "f. pl.",
+    "definitie_ro": "Conuri de pin uscate în copac și care se crapă.",
+    "paradigma": []
+  },
+  "āzōni dĭi": {
+    "variante": [],
+    "indicatii": "ἄζωνοι; Mart.-Cap.",
+    "pos": "m. pl.",
+    "definitie_ro": "Zei care nu locuiesc într-o zonă determinată; zei adorați pretutindeni.",
+    "paradigma": []
+  },
+  "Azōtĭcē": {
+    "variante": [],
+    "indicatii": "Azotus; Vulg.",
+    "pos": "adv.",
+    "definitie_ro": "Ca locuitorii din Azot (Așdod).",
+    "paradigma": []
+  },
+  "Azōtĭs": {
+    "variante": [],
+    "indicatii": "Azotus; Vulg.",
+    "pos": "f.",
+    "definitie_ro": "Din Azot (Așdod).",
+    "paradigma": ["-ĭdis", "ac. pl. -ĭdas"]
+  },
+  "Azōtĭŭs": {
+    "variante": [],
+    "indicatii": "Azotus; Vulg.",
+    "pos": "adj.",
+    "definitie_ro": "Din Azot (Așdod). ~ Azotii. Sulp.-Sev. Vulg. Locuitorii din Azot.",
+    "paradigma": ["-a", "-um"]
+  },
+  "Azōtŏs": {
+    "variante": ["Azōtūs"],
+    "indicatii": "Ἄζωτος; Plin. Vulg. Sulp.-Sev.",
+    "pos": "f.",
+    "definitie_ro": "Azot sau Așdod, oraș din Palestina (ast. Așdod / Esdud).",
+    "paradigma": ["-i"]
+  },
+  "āzȳmŏn": {
+    "variante": [],
+    "indicatii": "ἄζυμον; Eccl.",
+    "pos": "n.",
+    "definitie_ro": "Pâine nedospită, azimă. ~ Dies azymorum. Oros. Sărbătoarea Azimelor.",
+    "paradigma": ["-i"]
+  },
+  "āzȳmŭs": {
+    "variante": [],
+    "indicatii": "ἄζυμος; Scribon.",
+    "pos": "adj.",
+    "definitie_ro": "Nedospit, fără aluat (azim).",
+    "paradigma": ["-a", "-um"]
   }
 }
