@@ -113,12 +113,25 @@ progresul sunt excluse din Git.
 
 ## Feedback prin email
 
-Configurează în Cloudflare Worker:
+Formularul trimite mesajele la `greclaro2026@gmail.com` prin Resend. Pentru
+activare:
 
-- `RESEND_API_KEY`: secret Resend
-- `RESEND_FROM_EMAIL`: expeditor verificat, exemplu `GrecLaRo <mesaje@domeniul.ro>`
+1. Creează un cont Resend și verifică un domeniu sau subdomeniu propriu,
+   adăugând în DNS înregistrările cerute de Resend.
+2. Creează o cheie API Resend cu permisiune de trimitere.
+3. În Cloudflare, la Workerul `grelarodictionar`, adaugă următoarele
+   secrete și publică modificările:
+   - `RESEND_API_KEY`: cheia API Resend.
+   - `RESEND_FROM_EMAIL`: expeditor de pe domeniul verificat, de exemplu
+     `GrecLaRo <mesaje@greclaro.com>` dacă `greclaro.com` a fost verificat.
+4. Trimite un mesaj de test din formular și verifică inboxul și folderul spam.
 
-Nu păstra cheia API în repository. Endpointul `/api/feedback` include validare, limită de dimensiune și honeypot anti-spam.
+Adresa destinatarului nu trebuie folosită ca expeditor decât dacă aparține unui
+domeniu verificat în Resend. Nu păstra cheia API în repository și nu o trimite
+prin formular sau chat. Până la configurare, pagina Contact oferă și o legătură
+directă către adresa de email, care folosește aplicația de email a vizitatorului.
+Endpointul `/api/feedback` include validare, limită de dimensiune și honeypot
+anti-spam.
 
 ## Text-to-Speech
 
