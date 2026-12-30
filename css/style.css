@@ -1241,51 +1241,51 @@ main {
 
 .texts-search-filters {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-  align-items: end;
-  gap: 0.65rem;
-  margin-top: 0.75rem;
-  background: var(--gold-light);
-  padding: 1rem;
-  border-radius: 12px;
-  border: 1px solid var(--border-accent);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
 }
 
 .texts-search-filters-wrapper {
+  margin-top: 1.1rem;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-page);
+}
+
+.texts-search-filters-heading {
   display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
 }
 
 .texts-search-filters-label {
-  font: 600 0.8rem var(--font-body);
+  font: 700 0.8rem var(--font-body);
   color: var(--text-muted);
-  letter-spacing: 0.5px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  margin-left: 0.3rem;
-  opacity: 0.9;
 }
 
 .texts-search-filter {
   min-width: 0;
-  flex: 1;
   display: grid;
-  gap: 0.35rem;
+  gap: 0.4rem;
   color: var(--text-main);
   font: 600 0.8rem var(--font-body);
-  letter-spacing: 0.3px;
 }
 
 .texts-search-filter input {
   width: 100%;
-  min-height: 2.65rem;
-  padding: 0.65rem 0.85rem;
-  border: 2px solid var(--bg-card);
+  min-height: 2.85rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   background: var(--bg-card);
   color: var(--text-main);
-  font: 500 0.9rem var(--font-body);
-  transition: all 0.2s ease;
+  font: 500 0.88rem var(--font-body);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .texts-search-filter input::placeholder {
@@ -1297,7 +1297,6 @@ main {
   border-color: var(--crimson);
   outline: none;
   box-shadow: 0 0 0 3px var(--gold-light);
-  background: var(--bg-page);
 }
 
 .texts-search-filter input:disabled {
@@ -1315,27 +1314,25 @@ main {
 .texts-filter-toggle {
   position: absolute;
   top: 50%;
-  right: 0.35rem;
+  right: 0.3rem;
   width: 2.25rem;
   height: 2.25rem;
   transform: translateY(-50%);
-  border: 1px solid var(--border-accent);
-  border-radius: 8px;
-  background: var(--gold-light);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
   color: var(--crimson);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-size: 1.25rem;
+  font-weight: 700;
   line-height: 1;
   cursor: pointer;
 }
 
 .texts-filter-toggle:hover,
 .texts-filter-toggle:focus-visible {
-  border-color: var(--crimson);
-  background: var(--crimson);
-  color: #fff;
-  outline: 3px solid var(--gold-light);
+  background: var(--gold-light);
+  outline: 2px solid var(--border-accent);
+  outline-offset: -2px;
 }
 
 .texts-filter-toggle:disabled {
@@ -1345,7 +1342,7 @@ main {
 }
 
 .texts-filter-control input {
-  padding-right: 2.6rem;
+  padding-right: 3rem;
 }
 
 .texts-filter-list {
@@ -1369,12 +1366,13 @@ main {
 .texts-filter-option {
   width: 100%;
   display: block;
-  padding: 0.68rem 0.75rem;
+  padding: 0.65rem 0.8rem;
   border: 0;
   border-bottom: 1px solid var(--border-color);
   background: transparent;
   color: var(--text-main);
-  font: 600 0.88rem var(--font-body);
+  font: 500 0.88rem var(--font-body);
+  line-height: 1.4;
   text-align: left;
   cursor: pointer;
 }
@@ -1391,26 +1389,21 @@ main {
 }
 
 .texts-search-filter-clear {
-  min-height: 2.65rem;
-  padding: 0.65rem 1.1rem;
-  border: 2px solid var(--crimson);
-  border-radius: 8px;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
   background: transparent;
   color: var(--crimson);
-  font: 600 0.85rem var(--font-body);
+  font: 600 0.8rem var(--font-body);
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s ease;
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
 }
 
 .texts-search-filter-clear:hover,
 .texts-search-filter-clear:focus-visible {
-  background: var(--crimson);
-  color: var(--bg-page);
+  border-color: var(--border-accent);
+  background: var(--gold-light);
   outline: none;
-  box-shadow: 0 4px 12px rgba(130, 232, 239, 0.3);
 }
 
 .texts-search-input {
@@ -2755,6 +2748,12 @@ main {
 
 }
 
+@media (max-width: 800px) {
+  .texts-search-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 640px) {
   .texts-chapter-segment {
     grid-template-columns: 2.75rem minmax(0, 1fr) 1.2rem;
@@ -2786,13 +2785,6 @@ main {
     min-height: 2.9rem;
   }
 
-  .texts-search-filters {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: stretch;
-    gap: 0.85rem;
-    margin-top: 1rem;
-  }
-
   .texts-search-filter {
     gap: 0.4rem;
     font-size: 0.85rem;
@@ -2807,11 +2799,6 @@ main {
     height: 2.5rem;
   }
 
-  .texts-search-filter-clear {
-    width: 100%;
-    min-height: 2.9rem;
-    font-size: 0.88rem;
-  }
 }
 
 .search-actions {

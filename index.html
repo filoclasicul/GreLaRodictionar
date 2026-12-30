@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261231-01">
+  <link rel="stylesheet" href="css/style.css?v=20261231-03">
 </head>
 <body>
 
@@ -312,33 +312,35 @@
         <button class="texts-search-submit" type="submit">🔎 Caută</button>
       </form>
       <div class="texts-search-filters-wrapper">
-        <div class="texts-search-filters-label">Filtrează după:</div>
+        <div class="texts-search-filters-heading">
+          <div class="texts-search-filters-label">Filtrează după</div>
+          <button class="texts-search-filter-clear" id="textsClearFilters" type="button">Șterge filtrele</button>
+        </div>
         <div class="texts-search-filters" aria-label="Filtrează căutarea">
-          <label class="texts-search-filter">
-            <span>Autor latin</span>
-            <span class="texts-filter-control">
+          <div class="texts-search-filter">
+            <label for="textsLatinAuthorFilter">Autor latin</label>
+            <div class="texts-filter-control">
               <input id="textsLatinAuthorFilter" type="text" autocomplete="off" placeholder="Scrie exact autorul">
               <button class="texts-filter-toggle" type="button" data-action="toggle-text-filter" data-filter-target="textsLatinAuthors" aria-label="Retrage lista autorilor latini" aria-expanded="false">⌃</button>
               <div class="texts-filter-list" id="textsLatinAuthors" role="listbox" hidden></div>
-            </span>
-          </label>
-          <label class="texts-search-filter">
-            <span>Autor grec</span>
-            <span class="texts-filter-control">
+            </div>
+          </div>
+          <div class="texts-search-filter">
+            <label for="textsGreekAuthorFilter">Autor grec</label>
+            <div class="texts-filter-control">
               <input id="textsGreekAuthorFilter" type="text" autocomplete="off" placeholder="Scrie exact autorul">
               <button class="texts-filter-toggle" type="button" data-action="toggle-text-filter" data-filter-target="textsGreekAuthors" aria-label="Retrage lista autorilor greci" aria-expanded="false">⌃</button>
               <div class="texts-filter-list" id="textsGreekAuthors" role="listbox" hidden></div>
-            </span>
-          </label>
-          <label class="texts-search-filter">
-            <span>Operă</span>
-            <span class="texts-filter-control">
+            </div>
+          </div>
+          <div class="texts-search-filter">
+            <label for="textsWorkFilter">Operă</label>
+            <div class="texts-filter-control">
               <input id="textsWorkFilter" type="text" autocomplete="off" placeholder="Scrie opera dorită">
               <button class="texts-filter-toggle" type="button" data-action="toggle-text-filter" data-filter-target="textsWorkOptions" aria-label="Retrage lista operelor" aria-expanded="false">⌃</button>
               <div class="texts-filter-list" id="textsWorkOptions" role="listbox" hidden></div>
-            </span>
-          </label>
-          <button class="texts-search-filter-clear" id="textsClearFilters" type="button">Șterge filtrele</button>
+            </div>
+          </div>
         </div>
       </div>
       <div class="texts-autocomplete" id="textsAutocomplete" role="listbox" aria-label="Recomandări în texte">
