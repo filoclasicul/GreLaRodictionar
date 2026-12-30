@@ -119,19 +119,23 @@ activare:
 1. Creează un cont Resend și verifică un domeniu sau subdomeniu propriu,
    adăugând în DNS înregistrările cerute de Resend.
 2. Creează o cheie API Resend cu permisiune de trimitere.
-3. În Cloudflare, la Workerul `grelarodictionar`, adaugă următoarele
-   secrete și publică modificările:
+3. În Cloudflare, la Workerul care deservește `greclaro.com` (în prezent
+   `dictionargrecolatin`), adaugă următoarele secrete și publică modificările:
    - `RESEND_API_KEY`: cheia API Resend.
-   - `RESEND_FROM_EMAIL`: expeditor de pe domeniul verificat, de exemplu
-     `GrecLaRo <mesaje@greclaro.com>` dacă `greclaro.com` a fost verificat.
+   - `RESEND_FROM_EMAIL`: expeditor de pe domeniul verificat, în prezent
+     `GrecLaRo <mesaje@outbound.greclaro.com>`.
 4. Trimite un mesaj de test din formular și verifică inboxul și folderul spam.
 
 Adresa destinatarului nu trebuie folosită ca expeditor decât dacă aparține unui
 domeniu verificat în Resend. Nu păstra cheia API în repository și nu o trimite
-prin formular sau chat. Până la configurare, pagina Contact oferă și o legătură
-directă către adresa de email, care folosește aplicația de email a vizitatorului.
+prin formular sau chat. Pagina Contact oferă și o legătură directă către
+adresa de email, care folosește aplicația de email a vizitatorului.
 Endpointul `/api/feedback` include validare, limită de dimensiune și honeypot
 anti-spam.
+
+Configurația `wrangler.toml` din acest repository folosește numele
+`grelarodictionar`, diferit de Workerul de producție. Verifică ținta înainte
+de orice deploy și configurează separat secretele pentru fiecare Worker.
 
 ## Text-to-Speech
 
