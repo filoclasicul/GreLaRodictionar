@@ -941,7 +941,7 @@ main {
   text-transform: uppercase;
 }
 
-.about-intro h1 {
+.about-intro h2 {
   margin: 0.2rem 0 0.45rem;
   font: 700 clamp(2rem, 5vw, 3rem)/1.15 var(--font-title);
 }

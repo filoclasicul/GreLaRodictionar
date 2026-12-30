@@ -5,6 +5,7 @@ Aplicație statică pentru căutarea în dicționar, texte clasice și paradigme
 ## Structura aplicației
 
 - `index.html`: interfața aplicației.
+- `robots.txt` și `sitemap.xml`: indicații pentru crawlere și adresa canonică a paginii publice.
 - `css/`: stiluri și teme.
 - `js/`: căutare, corpus, paradigme și citire vocală.
 - `litere/`: dicționarele active, separate de celelalte date.
@@ -20,6 +21,10 @@ Aplicație statică pentru căutarea în dicționar, texte clasice și paradigme
 - Director generat: `public/`
 - Deploy: `npm run deploy`
 - `worker.js` servește activele și ruta `POST /api/feedback`.
+
+Aplicația are o singură pagină HTML; secțiunile folosesc fragmente URL și nu
+sunt pagini indexabile separat. Dacă se adaugă pagini HTML publice, include
+adresele lor canonice în `sitemap.xml`.
 
 ## Dezvoltare
 

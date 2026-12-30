@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const output = resolve(root, 'public');
-const copyTargets = ['index.html', '_headers', 'css', 'js', 'data', 'litere', 'texte'];
+const copyTargets = ['index.html', 'robots.txt', 'sitemap.xml', '_headers', 'css', 'js', 'data', 'litere', 'texte'];
 const excludedPaths = [
   resolve(root, 'data/paradigma/greaca/tabele_backup'),
   resolve(root, 'data/paradigma/greaca/tabele_tmp'),

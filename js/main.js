@@ -291,7 +291,7 @@ function syncSitePageFromLocation() {
       ? 'Texte clasice — GrecLaRo'
       : showingDictionary
         ? dictionaryPageTitle
-        : 'GrecLaRo — Dicționar și texte clasice';
+        : 'GreClaRo — Dicționar greacă veche, latină și texte clasice în română';
 
   if (showingTexts) {
     initializeTextBrowserHistory();
