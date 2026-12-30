@@ -1,11 +1,11 @@
 :root {
   color-scheme: light;
-  --bg-page: #f4f7fc;
-  --bg-card: #ffffff;
-  --border-color: #dce5f2;
-  --border-accent: #a9b8f5;
-  --text-main: #182238;
-  --text-muted: #66738b;
+  --bg-page: #e9eef4;
+  --bg-card: #f5f7fa;
+  --border-color: #cbd7e4;
+  --border-accent: #8f9fda;
+  --text-main: #111b2d;
+  --text-muted: #4c5a70;
   --crimson: #635bdb;
   --crimson-hover: #4e46c4;
   --gold: #078f9c;
@@ -42,12 +42,12 @@
 }
 
 html[data-color-theme="green"] {
-  --bg-page: #edf1eb;
-  --bg-card: #f8faf6;
+  --bg-page: #e5ebe3;
+  --bg-card: #f1f5ef;
   --border-color: #d1dccf;
   --border-accent: #91a995;
-  --text-main: #2a382c;
-  --text-muted: #586756;
+  --text-main: #202f23;
+  --text-muted: #485a48;
   --crimson: #426948;
   --crimson-hover: #35563a;
   --gold: #718c70;
@@ -59,12 +59,12 @@ html[data-color-theme="green"] {
 }
 
 html[data-color-theme="blue"] {
-  --bg-page: #edf1f4;
-  --bg-card: #f8fafb;
+  --bg-page: #e4eaee;
+  --bg-card: #f1f5f7;
   --border-color: #d0dbe2;
   --border-accent: #91a5b3;
-  --text-main: #293744;
-  --text-muted: #56636c;
+  --text-main: #1f303d;
+  --text-muted: #455764;
   --crimson: #46657f;
   --crimson-hover: #355269;
   --gold: #758b99;
@@ -76,12 +76,12 @@ html[data-color-theme="blue"] {
 }
 
 html[data-color-theme="yellow"] {
-  --bg-page: #f3f0e5;
-  --bg-card: #faf8f0;
+  --bg-page: #ebe5d5;
+  --bg-card: #f5f1e6;
   --border-color: #e0d8c1;
   --border-accent: #ae9c6e;
-  --text-main: #3d3526;
-  --text-muted: #635b48;
+  --text-main: #30291d;
+  --text-muted: #514936;
   --crimson: #80630b;
   --crimson-hover: #664e08;
   --gold: #a48b4e;
@@ -93,12 +93,12 @@ html[data-color-theme="yellow"] {
 }
 
 html[data-color-theme="red"] {
-  --bg-page: #f3eeeb;
-  --bg-card: #faf7f4;
+  --bg-page: #ebe3de;
+  --bg-card: #f4eeea;
   --border-color: #e2d2ca;
   --border-accent: #bb8e83;
-  --text-main: #402f2b;
-  --text-muted: #65514d;
+  --text-main: #32231f;
+  --text-muted: #55413c;
   --crimson: #a34f45;
   --crimson-hover: #854038;
   --gold: #ad796a;
@@ -110,12 +110,12 @@ html[data-color-theme="red"] {
 }
 
 html[data-color-theme="purple"] {
-  --bg-page: #f1eef3;
-  --bg-card: #f9f7fa;
+  --bg-page: #e9e3ec;
+  --bg-card: #f3eff5;
   --border-color: #d9d0df;
   --border-accent: #a392af;
-  --text-main: #362d3d;
-  --text-muted: #5f5568;
+  --text-main: #2a2132;
+  --text-muted: #4f4459;
   --crimson: #705383;
   --crimson-hover: #59406a;
   --gold: #927d9d;
@@ -127,12 +127,12 @@ html[data-color-theme="purple"] {
 }
 
 html[data-color-theme="teal"] {
-  --bg-page: #edf2ef;
-  --bg-card: #f8faf8;
+  --bg-page: #e2ebe6;
+  --bg-card: #eff5f1;
   --border-color: #d0ded8;
   --border-accent: #89aa9e;
-  --text-main: #263a36;
-  --text-muted: #52655e;
+  --text-main: #1d302c;
+  --text-muted: #425a51;
   --crimson: #3e7063;
   --crimson-hover: #315d52;
   --gold: #729084;
@@ -144,12 +144,12 @@ html[data-color-theme="teal"] {
 }
 
 html[data-color-theme="rose"] {
-  --bg-page: #f3eeed;
-  --bg-card: #faf7f6;
+  --bg-page: #ebe3e1;
+  --bg-card: #f4eeee;
   --border-color: #e2d3d1;
   --border-accent: #be9995;
-  --text-main: #3e3030;
-  --text-muted: #655253;
+  --text-main: #302223;
+  --text-muted: #554244;
   --crimson: #995b5b;
   --crimson-hover: #7e4646;
   --gold: #a9847d;
@@ -161,12 +161,12 @@ html[data-color-theme="rose"] {
 }
 
 html[data-color-theme="sand"] {
-  --bg-page: #f2f0e8;
-  --bg-card: #faf8f2;
+  --bg-page: #e9e4d8;
+  --bg-card: #f3f0e7;
   --border-color: #ded8c8;
   --border-accent: #aa9b76;
-  --text-main: #39352c;
-  --text-muted: #605a4c;
+  --text-main: #2d2920;
+  --text-muted: #50493b;
   --crimson: #786541;
   --crimson-hover: #615136;
   --gold: #9d865a;
@@ -178,12 +178,12 @@ html[data-color-theme="sand"] {
 }
 
 html[data-color-theme="slate"] {
-  --bg-page: #eef0f0;
-  --bg-card: #f8f9f9;
+  --bg-page: #e3e8e8;
+  --bg-card: #f0f3f3;
   --border-color: #d3dad9;
   --border-accent: #94a5a4;
-  --text-main: #293638;
-  --text-muted: #546364;
+  --text-main: #202d2f;
+  --text-muted: #455658;
   --crimson: #4b6b6b;
   --crimson-hover: #3b5757;
   --gold: #7e9290;
