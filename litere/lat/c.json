@@ -30608,5 +30608,1027 @@
     "pos": "m.",
     "definitie_ro": "Sol care merge și se întoarce (epitet dat lui Mercur, însărcinat cu călăuzirea sufletelor în infern).",
     "paradigma": ["ōris"]
+  },
+  "commĕātūs": {
+    "variante": [],
+    "indicatii": "commeo; Plaut.",
+    "pos": "m.",
+    "definitie_ro": "(Propriu-zis) Acțiunea de a merge și de a veni, de a intra și de a ieși; loc pe unde se trece, trecere. ~ Perfodi parietem, quā commeatus esset (Plaut.), am străpuns zidul ca să fie o trecere / comunicare. ~ Viæ publicæ exemptus commeatus (Dig.), circulație oprită pe drumul public. ¶ Permisie, concediu (mai ales permisie militară), încuviințare de a-și părăsi postul ~ Aliquem in commeatum mittere (Liv.), a trimite pe cineva în permisie. ~ In commeatu esse (Liv.), a fi în permisie. ~ Ad commeatus diem non adesse (Quint.), a nu fi la post la încheierea permisiei. ~ Petere vivendi commeatum (Paul.-Nol.), a cere (îngăduința de a trăi) cruțarea vieții. ¶ Fig. (Tert., ad nat. II, 1; apol. 46; an. 30) Răgaz, amânare. ¶ Transport, convoi, expediție, caravană; mijloc de transport, poștă / releu ~ Duobus commeatibus exercitum reportare (Cæs.), a trece armata înapoi în două transporturi. ~ Commeatus per municipia disponere (Suet.), a rândui relee / stații de schimb prin municipii. ¶ (Suet.) Trenul de bagaje (al armatei). ¶ Convoi de mărfuri, de merinde, provizii ~ Commeatum convehere (Liv.), portare (Sall.), a aduce, a transporta un convoi de provizii. ~ Commeatu prohibere (Cæs.), privare (Nep.), a tăia proviziile / aprovizionarea. ~ Commeatum intercludere (Plaut.), excipere, intercipere (Liv.), a tăia / a intercepta un convoi. ~ Proficisci ad commeatum argentarium (Plaut.), a porni în căutarea unui convoi de argint (a unui câștig în afaceri).",
+    "paradigma": ["ūs"]
+  },
+  "com-mĕdĭtŏr": {
+    "variante": [],
+    "indicatii": "Cornif.",
+    "pos": "dep. tr.",
+    "definitie_ro": "A-și întipări cu grijă în minte. ¶ (Lucr.) A-și înfățișa în minte, a imita.",
+    "paradigma": ["āri"]
+  },
+  "com-mĕjŏ": {
+    "variante": [],
+    "indicatii": "*; Char.",
+    "pos": "tr.",
+    "definitie_ro": "A urina pe.",
+    "paradigma": ["ĕre"]
+  },
+  "com-mĕlēto": {
+    "variante": [],
+    "indicatii": "*; cuvânt hibrid din cum și μελετάω; Hyg.",
+    "pos": "tr.",
+    "definitie_ro": "A se strădui / a se apleca cu seriozitate asupra.",
+    "paradigma": ["āre"]
+  },
+  "com-membrātus": {
+    "variante": [],
+    "indicatii": "*; cum, membrum; Paul.-Nol.",
+    "pos": "adj.",
+    "definitie_ro": "(Despre legături) Strâns îmbinate, alcătuite din mădulare. ~ Commembrata compago in corpore Domini (Paul.-Nol.), strânsa unire a mădularelor în trupul Domnului.",
+    "paradigma": ["a", "um"]
+  },
+  "commembris": {
+    "variante": [],
+    "indicatii": "*; Adamnan. (v. Col. II, 30)",
+    "pos": "adj.",
+    "definitie_ro": "Cel sau cea care face parte din același trup.",
+    "paradigma": ["e"]
+  },
+  "com-membrum": {
+    "variante": [],
+    "indicatii": "*; Aug.",
+    "pos": "n.",
+    "definitie_ro": "Membru / mădular (al aceluiași trup, al unei societăți).",
+    "paradigma": ["i"]
+  },
+  "com-mĕmĭnī": {
+    "variante": [],
+    "indicatii": "Plaut. Cic.",
+    "pos": "tr.",
+    "definitie_ro": "A-și aduce aminte, a-și aminti. ¶ (Gell.) A pomeni / a face mențiune despre.",
+    "paradigma": ["isse"]
+  },
+  "commĕmōrābĭlis": {
+    "variante": [],
+    "indicatii": "commemoro; Cic.",
+    "pos": "adj.",
+    "definitie_ro": "Vrednic de pomenire, memorabil.",
+    "paradigma": ["e"]
+  },
+  "commĕmōrāmentum": {
+    "variante": [],
+    "indicatii": "*; commemoro; Cæcil.",
+    "pos": "n.",
+    "definitie_ro": "Pomenire, reamintire.",
+    "paradigma": ["i"]
+  },
+  "commĕmōrātĭo": {
+    "variante": [],
+    "indicatii": "commemoro; Ter. Cic.",
+    "pos": "f.",
+    "definitie_ro": "Acțiunea de a aduce aminte, pomenire, comemorare. ¶ (Cic.) Amintire, memorie.",
+    "paradigma": ["ōnis"]
+  },
+  "commĕmōrātŏr": {
+    "variante": [],
+    "indicatii": "*; commemoro; Eccl.",
+    "pos": "m.",
+    "definitie_ro": "Cel care reamintește / pomenește o amintire.",
+    "paradigma": ["ōris"]
+  },
+  "commĕmōrātōrĭum": {
+    "variante": [],
+    "indicatii": "*; commemoro; Eccl.",
+    "pos": "n.",
+    "definitie_ro": "Memoriu, pomelnic, catalog, registru.",
+    "paradigma": ["ĭi"]
+  },
+  "commĕmōrātrīx": {
+    "variante": [],
+    "indicatii": "*; commemorator; Hier. (in Is. hom. 5, 2)",
+    "pos": "f.",
+    "definitie_ro": "Cea care reamintește / pomenește.",
+    "paradigma": ["īcis"]
+  },
+  "com-mĕmŏro": {
+    "variante": [],
+    "indicatii": "Cic. Suet.",
+    "pos": "tr. / intr.",
+    "definitie_ro": "Tr. A-și aduce aminte, a-și reîmprospăta în memorie ~ Commemoro vesperi quid quoque die dixerim (Cic.), îmi reamintesc seara ce am spus în fiecare zi. ¶ A reaminti altuia ceva uitat ~ commemorare fœdus (Plaut.), beneficia, amicitiam, cognationem (Cic.), a reaminti un tratat, binefaceri, prietenia, rudenia. ¶ A aminti / a arăta un fapt bine cunoscut ~ Quam ob rem dem commemorabo (Ter.), voi arăta din ce pricină dau. ¶ Intr. ~ Illi de quibus ante commemoravi (Cic.), cei despre care am pomenit mai sus.",
+    "paradigma": ["āvi", "ātum", "āre"]
+  },
+  "commĕmŏrŏr": {
+    "variante": [],
+    "indicatii": "*; ātus sum, āri; S. S. Exod. 23, 13 (ap. Tert. idol. 20); Vulg.",
+    "pos": "dep. tr.",
+    "definitie_ro": "La fel ca articolul precedent (com-mĕmŏro).",
+    "paradigma": []
+  },
+  "commendābĭlis": {
+    "variante": [],
+    "indicatii": "commendo; comp. COMMENDABILIOR (Treb. Poll.)",
+    "pos": "adj.",
+    "definitie_ro": "Vrednic de prețuire / de laudă. ~ Nullo commendabilis merito (Liv.), (Perseu) nu se recomanda prin nicio însușire.",
+    "paradigma": ["e"]
+  },
+  "commendātīcĭŭs": {
+    "variante": [],
+    "indicatii": "commendatus; Cic.",
+    "pos": "adj. / f.",
+    "definitie_ro": "De recomandare. ¶ Subst. Commendaticiæ (subînțeles litteræ), ārum (f., Aug. ap. Macr., Ennod., ep. VIII, 23), scrisori de recomandare.",
+    "paradigma": ["a", "um"]
+  },
+  "commendātĭo": {
+    "variante": [],
+    "indicatii": "commendo; Cic.",
+    "pos": "f.",
+    "definitie_ro": "Recomandare, acțiunea de a recomanda. ~ Iis ex commendatione Pompeji ordines dederat (Suet.), (Cezar) le încredințase comenzi la recomandarea lui Pompei. Vorbind despre lucruri: ~ Facillime tenentur quæ oculorum commendatione animis traduntur (Cic.), se țin minte foarte ușor cele transmise sufletului prin mijlocirea ochilor. ~ In prima commendatione naturæ voluptatem dicere (Cic.), a susține că plăcerea este cea dintâi recomandare a naturii. ¶ Ceea ce recomandă, temei de recomandare ~ Formosa species muta commendatio est (P. Syr.), un chip frumos este o recomandare mută. ~ commendatio ingenii (Cic.), morum (Quint.), recomandarea talentului, a caracterului. ¶ (Vulg.) Lucru încredințat, depozit. ¶ (Eccl.) Încredințarea unui suflet în mâinile lui Dumnezeu (în slujba pentru răposați).",
+    "paradigma": ["ōnis"]
+  },
+  "commendātīvus": {
+    "variante": [],
+    "indicatii": "*; commendatus; Prisc.",
+    "pos": "adj.",
+    "definitie_ro": "Atributiv. ~ commendativus casus (Prisc.), dativul (cazul atribuirii).",
+    "paradigma": ["a", "um"]
+  },
+  "commendatŏr": {
+    "variante": [],
+    "indicatii": "commendo; Plin.",
+    "pos": "m.",
+    "definitie_ro": "Cel care recomandă.",
+    "paradigma": ["ōris"]
+  },
+  "commendātōrĭus": {
+    "variante": [],
+    "indicatii": "*; commendo; Sid.",
+    "pos": "adj.",
+    "definitie_ro": "Referitor la o recomandare, de recomandare.",
+    "paradigma": ["a", "um"]
+  },
+  "commendātrīx": {
+    "variante": [],
+    "indicatii": "commendator; Cic.",
+    "pos": "f.",
+    "definitie_ro": "Cea care recomandă. ~ commendatrix lex virtutum (Cic.), lege care recomandă virtuțile.",
+    "paradigma": ["īcis"]
+  },
+  "commendātus": {
+    "variante": [],
+    "indicatii": "commendo; cu comp. și superl.; Cic.",
+    "pos": "p. adj.",
+    "definitie_ro": "Încredințat, dat în păstrare. ¶ Recomandat, vrednic de recomandare, prețuit, prețios ~ Homines litterarum honore commendati (Plin.), oameni pe care îi recomandă faima lor literară. ~ Calami commendatiores (Plin.), trestii (de scris) mai prețuite, mai căutate.",
+    "paradigma": ["a", "um"]
+  },
+  "commendo": {
+    "variante": [],
+    "indicatii": "cum, mando; Cic.",
+    "pos": "tr.",
+    "definitie_ro": "A încredința, a da în grijă, a recomanda. ~ Mihi commendavit gnatam suam (Plaut.), mi-a încredințat fiica sa. ~ commendare filios apud hospites (Just.), a-și încredința fiii gazdelor. ~ commendare aliquem ad Nicomedem regem (Hyg.), a încredința pe cineva regelui Nicomedes. ¶ Fig. ~ commendare aliquid litteris (Brut. ap. Cic., a încredința scrisului), a așterne în scris. ~ commendare se fugæ (Auct. b. Afr., a se încredința fugii), a-și căuta scăparea în fugă. ~ commendare aliquem sau aliquid alicui magno opere, diligentissime, intime, de meliore notā (Cic.), a recomanda pe cineva sau ceva cuiva cu cea mai mare stăruință, din toată inima, în termenii cei mai favorabili. ¶ A scoate în relief, a pune în valoare ~ Me veterum commendant nomina parentum (Ov.), mă pun în valoare numele ilustre ale străbunilor mei. ¶ A lăuda, a slăvi, a proclama (cu laudă) ~ Ille probatus est quem Deus commendat (Vulg.), vrednic de laudă este cel pe care îl laudă Dumnezeu. ¶ Uneori în sens rău: ~ Suspectum commendare (Dig.), a face bănuit / suspect.",
+    "paradigma": ["āvi", "ātum", "āre"]
+  },
+  "commensūrābĭlis": {
+    "variante": [],
+    "indicatii": "*; commetior; Boëth.",
+    "pos": "adj.",
+    "definitie_ro": "În proporție cu, proporțional, simetric, comensurabil.",
+    "paradigma": ["e"]
+  },
+  "commensūrātĭo": {
+    "variante": [],
+    "indicatii": "*; commetior; Boëth.",
+    "pos": "f.",
+    "definitie_ro": "Proporționalitate, simetrie.",
+    "paradigma": ["ōnis"]
+  },
+  "commensūrātus": {
+    "variante": [],
+    "indicatii": "*; a, um; commetior; Boëth.",
+    "pos": "adj.",
+    "definitie_ro": "Vezi COMMENSURABILIS.",
+    "paradigma": []
+  },
+  "commensūs": {
+    "variante": [],
+    "indicatii": "*; commetior; Vitr.",
+    "pos": "m.",
+    "definitie_ro": "Raport potrivit, proporție, simetrie.",
+    "paradigma": ["ūs"]
+  },
+  "commentāriensis": {
+    "variante": [],
+    "indicatii": "*; commentarius; Jct. Hier.",
+    "pos": "m.",
+    "definitie_ro": "Redactor al unui registru oficial (commentarius; vezi acest cuvânt), cronicar, controlor, secretar, grefier. ¶ (Jct.) Registrul temniței; cel care ține acest registru. ¶ (Cic.) Registru militar, controlor militar.",
+    "paradigma": ["is"]
+  },
+  "commentārĭŏlum": {
+    "variante": ["commentārĭŏlus"],
+    "indicatii": "commentarius; n. (Q. Cic.) și m. (Hier.)",
+    "pos": "n. / m.",
+    "definitie_ro": "Însemnări făcute în grabă, schiță sumară, caiet de note.",
+    "paradigma": ["i"]
+  },
+  "commentārĭum": {
+    "variante": ["commentārĭus"],
+    "indicatii": "commentus; n. (subînțeles volumen, Gell.) și m. (subînțeles liber, Cic.)",
+    "pos": "n. / m.",
+    "definitie_ro": "Carnet, culegere de însemnări, registru zilnic, jurnal (al unei case particulare, al unui oraș, al unui colegiu preoțesc, al unui personaj de seamă, al unui împărat). ~ Referre in commentarios diurnos (Suet.), a înscrie în registrul zilnic (al casei lui Augustus). ~ commentarii rerum urbanarum (Sulp. ap. Cic.), cronica Romei. ¶ (Mai ales la pl.) Rezumat, sumar, schiță sumară și fără podoabe, memorii istorice, memorial ~ C. Julii Cæsaris commentarii (Cæs.), «Comentariile» lui Cezar (despre războiul galic și războiul civil). ¶ (Cic.) Protocol, formular pentru actele publice. ¶ (Quint.) Note luate la un curs, culegere de exemple, de extrase. ¶ (Gell., Quint.) Comentariu (lucrare care explică o altă lucrare). ¶ ~ A commentariis custodiarum (Inscr.), temnicer însărcinat cu registrul închisorii. ~ A commentariis (Hier.), cancelar / secretar (al regilor lui Iuda).",
+    "paradigma": ["ĭi"]
+  },
+  "commentātĭo": {
+    "variante": [],
+    "indicatii": "commentor¹; Cic.",
+    "pos": "f.",
+    "definitie_ro": "Cercetare serioasă, meditație adâncă, pregătire îngrijită, exersare atentă. ~ commentatio ferendi doloris (Cic.), meditație asupra răbdării în durere. ¶ (Quint.) Entimemă. ¶ (Plin.) Lucrare (asupra unui subiect), tratat științific, studiu ~ commentatio Atticæ (Gell.), descrierea Aticii.",
+    "paradigma": ["ōnis"]
+  },
+  "commentātŏr": {
+    "variante": [],
+    "indicatii": "*; commentor; Apul. Tert.",
+    "pos": "m.",
+    "definitie_ro": "Întâiul autor, născocitor. ¶ (Serv., Hier., Cod.-Just.) Comentator.",
+    "paradigma": ["ōris"]
+  },
+  "commentatrīx": {
+    "variante": [],
+    "indicatii": "*; commentator; Aldh. (septen. p. 218, M.)",
+    "pos": "f.",
+    "definitie_ro": "Cea care tălmăcește / interpretează.",
+    "paradigma": ["īcis"]
+  },
+  "commentīcĭŭs": {
+    "variante": [],
+    "indicatii": "commentus, a, um; Cic.",
+    "pos": "adj.",
+    "definitie_ro": "Născocit, închipuit, aflat. ¶ (Cic.) Fictiv, poetic, ideal. ¶ (Cic.) Fals, plăsmuit.",
+    "paradigma": ["a", "um"]
+  },
+  "com-mentĭŏr": {
+    "variante": [],
+    "indicatii": "*; Apul.",
+    "pos": "dep. intr. / dep. tr.",
+    "definitie_ro": "A minți, a se preface, a simula.",
+    "paradigma": ["ītus sum", "īri"]
+  },
+  "commento": {
+    "variante": [],
+    "indicatii": "*; āvi, āre; Apul. Paul.-Nol.",
+    "pos": "tr.",
+    "definitie_ro": "La fel ca COMMENTOR¹.",
+    "paradigma": []
+  },
+  "commentŏr¹": {
+    "variante": [],
+    "indicatii": "Plaut. Cic.",
+    "pos": "dep. tr. / dep. intr.",
+    "definitie_ro": "A chibzui temeinic, a medita adânc. ~ commentari futuras miserias (Cic.), a cugeta la nenorocirile viitoare. ~ commentari de populi romani libertate (Cic.), a chibzui la mijloacele de a reda libertatea poporului roman. ¶ A studia, a pregăti (un discurs) ~ commentari causam (Cic.), a studia o pricină. ~ Commentata oratio (Q. Cic.), discurs chibzuit, lucrat cu grijă. ¶ (Plaut.) A închipui, a născoci. ¶ A-și expune, a-și așterne gândurile prin viu grai sau în scris ~ commentari mimos (Cic.), a scrie mimi. ¶ A comenta, a explica ~ commentari carmina (Suet.), a comenta poeme.",
+    "paradigma": ["ātus sum", "āri"]
+  },
+  "commentŏr²": {
+    "variante": [],
+    "indicatii": "comminiscor; Ov. Solin.",
+    "pos": "m.",
+    "definitie_ro": "Născocitor, cel dintâi autor al.",
+    "paradigma": ["ōris"]
+  },
+  "commentum": {
+    "variante": [],
+    "indicatii": "commentus, de la comminiscor; Liv. Ter.",
+    "pos": "n.",
+    "definitie_ro": "Născocire, poveste, minciună. ~ Commenta opinionum (Cic.), păreri greșite, himere. ¶ (Suet.) Invenție, descoperire. ¶ (Just.) Plan, scop, proiect. ¶ (Quint.) Entimemă. ¶ (Col., VII, 5, 17) Comentariu (traducere a lui ὑπόμνημα).",
+    "paradigma": ["i"]
+  },
+  "com-mĕo": {
+    "variante": [],
+    "indicatii": "Liv. Cæs.",
+    "pos": "intr.",
+    "definitie_ro": "A merge repede și adesea undeva, a călători, a umbla încoace și încolo, a trece și a retrece. ~ commeare ultro citroque (Varr.), a umbla încoace și încolo (vorbind despre pești). ~ Mercatores ad eos minime sæpe commeant (Cæs.), negustorii trec foarte rar pe la ei. ~ commeare viam scrupulosam (Plaut.), a străbate un drum pietros / greu. ~ commeare ad spectacula in urbem (Suet.), a veni adesea în oraș la spectacole.",
+    "paradigma": ["āvi", "ātum", "āre"]
+  },
+  "com-mercātŏr": {
+    "variante": [],
+    "indicatii": "*; Evangel. Palat. 96 a U.; Gloss.",
+    "pos": "m.",
+    "definitie_ro": "Tovarăș / asociat de negoț.",
+    "paradigma": ["ōris"]
+  },
+  "commerciālis": {
+    "variante": [],
+    "indicatii": "*; commercium; Aug.",
+    "pos": "adj.",
+    "definitie_ro": "De negoț, comercial. ¶ Fig. (Fulg. Myth.) Reciproc.",
+    "paradigma": ["e"]
+  },
+  "commercĭŏr": {
+    "variante": [],
+    "indicatii": "*; commercium; Cassiod.",
+    "pos": "dep. intr.",
+    "definitie_ro": "A face negoț.",
+    "paradigma": ["āri"]
+  },
+  "commercĭum": {
+    "variante": [],
+    "indicatii": "cum, merx; Liv.",
+    "pos": "n.",
+    "definitie_ro": "Negoț, comerț, schimb ~ commercium strenarum (Suet.), schimb de mici daruri (de Anul Nou). ¶ Dreptul de a vinde și a cumpăra ~ commercium signorum (Cic.), equorum (Liv.), salis (Liv.), dreptul, îngăduința de a cumpăra statui, cai, sare. ¶ Dreptul de a dobândi și stăpâni bunuri potrivit legilor romane ~ Res commercio redimere (Diocl.), a reintra în stăpânirea bunurilor sale în temeiul unei clauze de răscumpărare. ¶ Mărfuri, obiecte de negoț, merinde, provizii ~ commercium annonæ impedire (Liv.), a tăia convoaiele de provizii. ~ Commercia militaria (Plin.), proviziile armatei. ¶ Loc unde se face negoț, piață, târg ~ Assyriæ commercia ripæ (Claud.), piețele scăldate de fluviile Asiriei. ¶ Preț, valoare a lucrurilor ~ Quæ queunt animæ commercia poni? (Juv.), cum s-ar putea pune preț pe un suflet? ¶ Legături, relații obișnuite (la propriu și la figurat) ~ Voluptas cum virtute nullum habet commercium (Cic.), plăcerea nu are nicio legătură cu virtutea. ~ Commercia belli (Virg., Tac.), legături între beligeranți (pentru predarea prizonierilor etc.). ¶ (Plaut.) Legătură trupească. ¶ (Cod.-Theod.) Înțelegere tainică, coluziune.",
+    "paradigma": ["ĭi"]
+  },
+  "commercŏr": {
+    "variante": [],
+    "indicatii": "*; Plaut.; part. perf. cu sens pasiv (Afran.)",
+    "pos": "dep. tr.",
+    "definitie_ro": "A cumpăra în bloc, a acapara. ¶ Part. perf. cu sens pasiv: ~ Commercata edulia (Afran.), merinde acaparate.",
+    "paradigma": ["ātus sum", "āri"]
+  },
+  "com-mĕrĕo": {
+    "variante": [],
+    "indicatii": "Ter. Ov.",
+    "pos": "tr.",
+    "definitie_ro": "A merita (de obicei în sens rău). ¶ (Plaut., Ter.) A săvârși (o greșeală).",
+    "paradigma": ["mĕrŭi", "mĕrĭtum", "ēre"]
+  },
+  "com-mĕrĕŏr": {
+    "variante": [],
+    "indicatii": "*; Gell.",
+    "pos": "dep. tr.",
+    "definitie_ro": "A merita.",
+    "paradigma": ["mĕrĭtus sum", "ēri"]
+  },
+  "commers": {
+    "variante": [],
+    "indicatii": "Plaut. (Stich. 518)",
+    "pos": "n.",
+    "definitie_ro": "Prescurtare din commercium.",
+    "paradigma": []
+  },
+  "com-mētĭŏr": {
+    "variante": [],
+    "indicatii": "Plaut. Cic.",
+    "pos": "dep. tr.",
+    "definitie_ro": "A măsura, a hotărnici. ¶ Fig. ~ Commetiri oportet cum tempore negotium (Cic.), trebuie comparat timpul cu fapta (să se vadă dacă una s-a putut petrece în timpul celuilalt).",
+    "paradigma": ["mensus sum", "īri"]
+  },
+  "com-mēto¹": {
+    "variante": [],
+    "indicatii": "*; commeo; intr. cu ad; Afran.",
+    "pos": "tr. / intr.",
+    "definitie_ro": "A frecventa, a umbla des pe la.",
+    "paradigma": ["āre"]
+  },
+  "com-mēto²": {
+    "variante": [],
+    "indicatii": "*; termen comic; Plaut.",
+    "pos": "tr.",
+    "definitie_ro": "A măsura de la un capăt la altul cu pumnii fața cuiva, a bate măr cu pumnii.",
+    "paradigma": ["āvi", "āre"]
+  },
+  "commi": {
+    "variante": [],
+    "indicatii": "",
+    "pos": "",
+    "definitie_ro": "Vezi CUMMIS.",
+    "paradigma": []
+  },
+  "commictĭlis": {
+    "variante": [],
+    "indicatii": "*; commingo; Pomp.",
+    "pos": "adj.",
+    "definitie_ro": "(Vrednic de a fi mânjit cu urină), josnic, vrednic de dispreț.",
+    "paradigma": ["e"]
+  },
+  "com-migrātĭo": {
+    "variante": [],
+    "indicatii": "commigro; Sen. Hier.",
+    "pos": "f.",
+    "definitie_ro": "Trecere, mutare (dintr-un loc în altul).",
+    "paradigma": ["ōnis"]
+  },
+  "com-migro": {
+    "variante": [],
+    "indicatii": "Plaut. Liv. Aur.-Vict.",
+    "pos": "intr.",
+    "definitie_ro": "A trece / a se muta dintr-un loc în altul.",
+    "paradigma": ["āvi", "ātum", "āre"]
+  },
+  "com-mīlēs": {
+    "variante": [],
+    "indicatii": "*; Inscr.",
+    "pos": "m.",
+    "definitie_ro": "Tovarăș de arme.",
+    "paradigma": ["ĭtis"]
+  },
+  "com-mīlĭtĭum": {
+    "variante": [],
+    "indicatii": "com, miles; Vell. Tac.",
+    "pos": "n.",
+    "definitie_ro": "Serviciu militar sub aceleași steaguri, tovărășie de arme. ¶ Fig. (Apul., Ov.) Comunitate (de gusturi, de studii etc.).",
+    "paradigma": ["ĭi"]
+  },
+  "com-mīlĭto¹": {
+    "variante": [],
+    "indicatii": "Flor. Aug. Cassiod.",
+    "pos": "intr.",
+    "definitie_ro": "A fi tovarăș de arme, a sluji sub același steag.",
+    "paradigma": ["āre"]
+  },
+  "commīlĭto²": {
+    "variante": [],
+    "indicatii": "cum, miles; Cic.",
+    "pos": "m.",
+    "definitie_ro": "Frate de arme, camarad.",
+    "paradigma": ["ōnis"]
+  },
+  "comminābundus": {
+    "variante": [],
+    "indicatii": "*; comminor; Tert.",
+    "pos": "adj.",
+    "definitie_ro": "Care rostește mari amenințări, amenințător.",
+    "paradigma": ["a", "um"]
+  },
+  "com-mīnantĕr": {
+    "variante": [],
+    "indicatii": "*; [Rufin.] in Amos II ad 7, 1459",
+    "pos": "adv.",
+    "definitie_ro": "Pe un ton amenințător / cominatoriu.",
+    "paradigma": []
+  },
+  "commīnātĭo": {
+    "variante": [],
+    "indicatii": "comminor; Plaut.",
+    "pos": "f.",
+    "definitie_ro": "Manifestare amenințătoare, amenințare. ¶ (Vulg.) Groază, spaimă (care urmează amenințărilor).",
+    "paradigma": ["ōnis"]
+  },
+  "comminātīvus": {
+    "variante": [],
+    "indicatii": "*; comminor; Tert.",
+    "pos": "adj.",
+    "definitie_ro": "Amenințător.",
+    "paradigma": ["a", "um"]
+  },
+  "comminātŏr": {
+    "variante": [],
+    "indicatii": "*; comminor; Tert. Aug.",
+    "pos": "m.",
+    "definitie_ro": "Cel care amenință.",
+    "paradigma": ["ōris"]
+  },
+  "comminax": {
+    "variante": [],
+    "indicatii": "*; [Rufin.] in Os. III ad 10, 519",
+    "pos": "adj.",
+    "definitie_ro": "Plin de amenințări, amenințător.",
+    "paradigma": ["ācis"]
+  },
+  "com-mingo": {
+    "variante": [],
+    "indicatii": "perf. și commixi (Dosith.); Hor. Plaut.",
+    "pos": "tr.",
+    "definitie_ro": "A uda / a inunda cu urină. ¶ Termen de ocară: ~ Commictum stercilinum (Plaut.), gunoi îmbibat de urină, murdărie scârboasă. ¶ (Catull.) A mânji, a spurca.",
+    "paradigma": ["minxi", "mictum / minctum", "ĕre"]
+  },
+  "comminisco": {
+    "variante": ["com-mĭnĭscor"],
+    "indicatii": "* comminisco, ĕre, tr. (Apul.) și com-mĭnĭscor, mentus sum, mĭnisci, dep. (Plaut., Cic.); part. COMMENTUS, a, um, cu sens pasiv",
+    "pos": "tr. / dep. tr.",
+    "definitie_ro": "A născoci, a plăsmui (de obicei în sens rău). ~ comminisci mendacium (Plaut.), a ticlui o minciună. ¶ A inventa, a face o descoperire ~ Novas litteras comminisci (Suet.), a inventa litere noi (pentru alfabet). ¶ Part. COMMENTUS, a, um, cu sens pasiv: ~ Gemitus ficti commentaque funera (Ov.), gemete prefăcute și o moarte închipuită.",
+    "paradigma": ["ĕre", "mentus sum", "mĭnisci"]
+  },
+  "commĭnister": {
+    "variante": [],
+    "indicatii": "*; cum, minister; Mar.-Mercat. Cass.",
+    "pos": "m.",
+    "definitie_ro": "Cel care îndeplinește aceeași slujire ca altul, confrate.",
+    "paradigma": ["tri"]
+  },
+  "com-mino": {
+    "variante": [],
+    "indicatii": "*; Apul.",
+    "pos": "tr.",
+    "definitie_ro": "A mâna împreună.",
+    "paradigma": ["āre"]
+  },
+  "com-minor": {
+    "variante": [],
+    "indicatii": "Plaut. Suet. Fronto. Apul.; part. perf. cu sens pasiv (Apul.)",
+    "pos": "dep. tr.",
+    "definitie_ro": "A rosti amenințări violente, a amenința. ~ comminari carcerem (Apul.), a amenința cu temnița. Cu acc. persoanei: ~ comminari aliquem (Dig.), a amenința pe cineva. ¶ Part. perf. cu sens pasiv: ~ Comminata mihi mors (Apul.), am fost amenințat cu moartea.",
+    "paradigma": ["ātus sum", "āri"]
+  },
+  "com-mĭnŭo": {
+    "variante": [],
+    "indicatii": "Plaut. Cic.",
+    "pos": "tr.",
+    "definitie_ro": "A face bucăți, a sfărâma, a zdrobi, a pisa. ~ comminuere fores securibus (Plaut.), a sparge o ușă cu topoarele. ~ comminuere alicui caput (Plaut.), a sparge capul cuiva. ¶ A micșora, a împuțina ~ comminuere argenti pondus et auri (Hor.), a împuțina o grămadă de aur și de argint. ¶ A ruina, a zdrobi ~ comminuere hostem (Flor.), a zdrobi un dușman. ~ Re familiari comminutum esse (Cic.), a-și fi pierdut averea părintească. ¶ Fig. ~ comminuere vires ingenii (Ov.), a slăbi puterile minții. ~ comminuere animum (Plin. j.), a lua sufletului tăria. ~ Comminui lacrimis (Ov.), a fi înmuiat / învins de lacrimi. ~ comminuere officium (Cic.), a încălca datoria.",
+    "paradigma": ["mĭnŭi", "mĭnūtum", "ĕre"]
+  },
+  "commĭnŭs": {
+    "variante": [],
+    "indicatii": "con, manus; Liv.",
+    "pos": "adv.",
+    "definitie_ro": "Corp la corp, om la om, de aproape. ~ comminus pugnare (Liv.), a lupta corp la corp. ~ comminus manus conserere (Liv.), a se încleșta în luptă. ~ comminus aggredi aliquem (Ov.), a ataca pe cineva de aproape / cu arma în mână. ~ comminus arva insequi (Virg.), a trece din nou peste ogor cu sapa în mână. ¶ Aproape, foarte aproape, direct ~ comminus ostentare faciem suam (Sall.), a-și arăta fața de aproape cuiva. ~ comminus habere arma (Val.-Flacc.), a-și avea armele la îndemână. ~ comminus accipere pecuniam (Jct.), a primi bani direct în mână. ¶ (Serv.) Pe loc, îndată.",
+    "paradigma": []
+  },
+  "commĭnūtim": {
+    "variante": [],
+    "indicatii": "*; comminuo; Apic.",
+    "pos": "adv.",
+    "definitie_ro": "În bucăți mici, mărunt.",
+    "paradigma": []
+  },
+  "commĭnūtĭo": {
+    "variante": [],
+    "indicatii": "*; comminuo; Hier. Anon. in Job. I p. 94",
+    "pos": "f.",
+    "definitie_ro": "Sfărâmare, zdrobire, pisare. ¶ Fig. (Claud.-Mam.) Zdrobire de inimă, căință.",
+    "paradigma": ["ōnis"]
+  },
+  "commis": {
+    "variante": [],
+    "indicatii": "",
+    "pos": "",
+    "definitie_ro": "Vezi CUMMIS.",
+    "paradigma": []
+  },
+  "com-miscĕo": {
+    "variante": [],
+    "indicatii": "Plaut. Suet.",
+    "pos": "tr.",
+    "definitie_ro": "A amesteca cu, a amesteca laolaltă, a uni, a confunda. ~ commiscere jus accusatoris cum jure testimonii (Cornif.), a confunda drepturile acuzatorului cu cele ale martorilor (a lăsa să fie încălcate). ~ commiscere aliquid consilii cum aliquo (Cic.), a pune la cale un plan împreună cu cineva. ~ Commixtā grandine nimbus (Virg.), furtună însoțită de grindină. ~ Commisceri rixæ alterius (Vulg.), a se amesteca în certurile altuia.",
+    "paradigma": ["miscŭi", "mixtum / mistum", "ēre"]
+  },
+  "commiscĭbĭlis": {
+    "variante": [],
+    "indicatii": "*; commisceo; Tert.",
+    "pos": "adj.",
+    "definitie_ro": "Care poate fi amestecat.",
+    "paradigma": ["e"]
+  },
+  "commĭsĕrātĭo": {
+    "variante": [],
+    "indicatii": "*; commiseror; Cic.",
+    "pos": "f.",
+    "definitie_ro": "Acțiunea de a stârni mila / compătimirea, arta de a înduioșa (termen de retorică).",
+    "paradigma": ["ōnis"]
+  },
+  "com-mĭsĕrĕor": {
+    "variante": [],
+    "indicatii": "*; Gell.",
+    "pos": "dep. tr.",
+    "definitie_ro": "A avea milă, a compătimi, a deplânge.",
+    "paradigma": ["rĭtus sum", "ēri"]
+  },
+  "com-mĭsĕresco": {
+    "variante": [],
+    "indicatii": "*; Enn. Plaut.",
+    "pos": "intr.",
+    "definitie_ro": "A avea milă, a se îndura. ¶ Impers. ~ Te hujus commiseresceret (Plaut.), ți s-ar face milă de ea.",
+    "paradigma": ["ĕre"]
+  },
+  "commĭsĕro¹": {
+    "variante": [],
+    "indicatii": "*; cum, miser; Tert.",
+    "pos": "m.",
+    "definitie_ro": "Tovarăș de nenorocire / de suferință.",
+    "paradigma": ["ōnis"]
+  },
+  "com-mĭsĕro²": {
+    "variante": ["com-mĭsĕrŏr"],
+    "indicatii": "* com-mĭsĕro, āre, tr. (Att.) și com-mĭsĕrŏr, ātus sum, āri, dep. tr. (Nep.)",
+    "pos": "tr. / dep. tr.",
+    "definitie_ro": "A compătimi, a deplânge. ¶ (Quint., termen de retorică) A stârni mila.",
+    "paradigma": ["āre", "ātus sum", "āri"]
+  },
+  "commissālĭa": {
+    "variante": [],
+    "indicatii": "*; pl.; [Isid.] Coll. Cassian. 7, 55",
+    "pos": "n.",
+    "definitie_ro": "Ospețe la care fiecare își plătește partea.",
+    "paradigma": ["ium"]
+  },
+  "commissĭo": {
+    "variante": [],
+    "indicatii": "committo; Cic. Ambr.",
+    "pos": "f.",
+    "definitie_ro": "Acțiunea de a îmbina, de a uni. ¶ (Ambr., Cassiod.) Punct de îmbinare, interstițiu. ¶ (De obicei) Acțiunea de a pune față în față doi rivali, deschiderea jocurilor publice ~ Ab commissione (Cic.), de la începutul jocurilor. || (Plin. j.) Concurs public (mai ales de poezie și de elocvență). || (Suet.) Lucrare de paradă alcătuită pentru aceste concursuri. ¶ (Arn.) Săvârșirea unei greșeli. ¶ (Eccl.) Calomnie.",
+    "paradigma": ["ōnis"]
+  },
+  "commissŏr": {
+    "variante": [],
+    "indicatii": "*; committo; Gloss.",
+    "pos": "m.",
+    "definitie_ro": "Cel care începe, care angajează (o luptă). ¶ (Eccl.) Cel care săvârșește (păcate).",
+    "paradigma": ["ōris"]
+  },
+  "commissōrĭus": {
+    "variante": [],
+    "indicatii": "*; committo; Dig.",
+    "pos": "adj. / f.",
+    "definitie_ro": "Comisoriu (se spune despre o clauză care, neîndeplinită, atrage nulitatea unui contract). ~ Commissoria lex sau simplu Commissoria, æ (f., Dig.), pact comisoriu / clauză comisorii.",
+    "paradigma": ["a", "um"]
+  },
+  "commissum": {
+    "variante": [],
+    "indicatii": "committo; Hor.",
+    "pos": "n.",
+    "definitie_ro": "Lucru încredințat, taină, depozit. ~ commissum tegere, tacere (Hor.), celare (Nep.), a păstra o taină. ~ Commissa negare (Claud.), a tăgădui un depozit. ¶ Greșeală săvârșită ~ commissum turpe plorare (Hor.), a plânge o greșeală rușinoasă. ¶ Confiscare, bun confiscat ~ In commissum venire (Quint.), commisso vindicari, tolli (Jct.), a cădea sub confiscare.",
+    "paradigma": ["i"]
+  },
+  "commissūra": {
+    "variante": [],
+    "indicatii": "committo; Cic.",
+    "pos": "f.",
+    "definitie_ro": "Îmbinare, încheietură, rost, nod, punct de unire, comisură. ~ commissura ossium, digitorum (Cic.), încheietura oaselor, a degetelor. ~ commissura colorum (Plin.), amestecul, trecerea între culori. ~ commissura lapidum (Sen.), rostul pietrelor într-o clădire (se ascundeau prin podoabe). ~ commissura piscium (Plin.), nodul, stelele care unesc cei doi pești în constelația cu acest nume. ¶ (Vorbind despre idei și cuvinte) Legătură, trecere, întâlnire, înlănțuire ~ Ne commissura pelluceat (Quint.), ca trecerea / îmbinarea să nu sară în ochi.",
+    "paradigma": ["æ"]
+  },
+  "commissūrālis": {
+    "variante": [],
+    "indicatii": "*; commissura; Veg.",
+    "pos": "adj.",
+    "definitie_ro": "Referitor la încheieturi / comisuri (vezi cuvântul precedent).",
+    "paradigma": ["e"]
+  },
+  "commistim": {
+    "variante": ["commistio", "commistura"],
+    "indicatii": "",
+    "pos": "",
+    "definitie_ro": "Vezi COMMIXTIO etc.",
+    "paradigma": []
+  },
+  "commistus": {
+    "variante": [],
+    "indicatii": "*; ūs; Appendix Probi (Gram. Lat. IV, p. 193, 4)",
+    "pos": "m.",
+    "definitie_ro": "Vezi COMMIXTUS.",
+    "paradigma": []
+  },
+  "com-mītĭgo": {
+    "variante": [],
+    "indicatii": "*; Ter. Aug.",
+    "pos": "tr.",
+    "definitie_ro": "A înmuia (cu lovituri), a zdrobi, a strivi.",
+    "paradigma": ["āre"]
+  },
+  "com-mitto": {
+    "variante": [],
+    "indicatii": "COMMISTI (Ter.), sincop. pentru commisisti; Cic. Liv.",
+    "pos": "tr. / intr.",
+    "definitie_ro": "Tr. A îmbina, a alătura, a uni, a lega (la propriu și la figurat). ~ Nondum commissa inter se munimenta (Liv.), lucrări de apărare care nu sunt încă unite între ele. ~ committere dextram dextræ (Ov.), a-și da mâna. ~ committere manum Teucris (Virg.), a se încleșta în luptă cu troienii. ~ Implexi arborum rami silvas committunt (Curt.), ramurile împletite ale copacilor alcătuiesc o pădure neîntreruptă, de nepătruns. ~ Taurus Caucaso committitur (Curt.), muntele Taurus se leagă de Caucaz. ¶ A pune față în față, a face să se lupte împreună, a pune să se întreacă ~ committere pugiles Latinos cum Græcis (Suet.), a pune să lupte împreună pugiliști latini și greci. ~ Omnes inter se committere (Suet.), a-i pune pe toți la harță între ei (într-o dispută). ~ committere musicum agona (Plaut.), a deschide o întrecere de muzică. ~ committere duos canes in conspectu populi (Fronto), a asmuți doi câini unul asupra altuia în fața poporului. ¶ A compara, a pune în cumpănă ~ committere vates (Juv.), a face o paralelă între poeți. ~ committere sua scripta antiquæ Corinnæ (Prop.), a-și compara scrierile cu ale vechii Corinna. ¶ (Suet., vorbind despre un autor) A citi în public o lucrare. ¶ A începe, a rândui, a angaja, a da, a inaugura ~ committere prœlium (Cæs.), pugnam (Cic.), a da o luptă, o bătălie. ~ committere bellum (Liv.), a începe războiul. ~ committere obsidionem (Curt.), a începe un asediu. ~ committere spectaculum (Liv.), ludos (Cic.), a inaugura un spectacol, niște jocuri. ~ Judicium committitur (Cic., tribunalul se întrunește), se deschide / se dă o judecată. ¶ (Absol.) A lupta, a purta război, a se încăiera ~ Priusquam committeretur (Suet.), înainte de a se încinge lupta. ¶ (Cic., Ov.) A săvârși o faptă rea, a greși, a se face vinovat, a încălca o lege ~ committere scelus (Cic.), a săvârși o crimă, o nelegiuire. ~ committere cædem (Ov.), a săvârși un omor. ~ committere contra legem sau in legem (Jct.), a lucra împotriva legii. ~ committere lege censoriā (Varr.), a încălca un edict al cenzorilor. Absol. ~ Nemo committeret (Cic.), nimeni nu ar încălca legea. ¶ Cu ut, cur, quare (sau inf. poet.): a face greșeala să, a se expune să, a face în așa fel încât ~ Non committam ut tibi insanire videar (Cic.), nu mă voi expune să-ți par nebun. ¶ A-și atrage o pedeapsă ~ committere multam (Cic.), pœnam (Quint.), a-și atrage o amendă, o pedeapsă. ¶ La pasiv: a deveni aplicabil (vorbind despre o lege încălcată), a reveni fiscului, a fi dobândit de un creditor (ca gaj pentru plata unei amenzi, a unei datorii oarecare) ~ Committitur cautio (Dig.), cauțiunea devine exigibilă. ~ Commissa lex (Ulp.), lege aplicabilă. ~ Periculum erat ne prædia in publicum committerentur (Jct.), era primejdie ca moșiile să fie confiscate în folosul statului. ~ Commissæ hypothecæ (Cic.), ipoteci intrate în stăpânirea creditorului (neplătit). ¶ A încredința, a da în grijă, a lăsa, a preda ~ committere se fidei, in fidem alicujus (Cic.), a se lăsa la bunul plac / în paza cuiva. ~ committere alicui salutem suam (Curt.), a-și încredința viața cuiva. Absol. ~ Sanan' es, quæ isti committas? (Plaut.), ești în toate mințile să-i încredințezi acestuia așa ceva? ~ Senatus ei commisit ut videret, ne... (Cic.), senatul i-a încredințat grija să vegheze ca nu cumva... ~ Committere se in senatum (Cic.), a îndrăzni să se arate în senat. ~ committere rempublicam in discrimen (Liv.), a pune republica în primejdie.",
+    "paradigma": ["mīsi", "missum", "ĕre"]
+  },
+  "commixtīcĭŭs": {
+    "variante": [],
+    "indicatii": "*; commixtus; Hier.",
+    "pos": "adj.",
+    "definitie_ro": "Amestecat, alcătuit din elemente felurite.",
+    "paradigma": ["a", "um"]
+  },
+  "commixtim": {
+    "variante": [],
+    "indicatii": "*; commixtus, de la commisceo; Eccl.",
+    "pos": "adv.",
+    "definitie_ro": "De-a valma, amestecat.",
+    "paradigma": []
+  },
+  "commixtĭo": {
+    "variante": [],
+    "indicatii": "*; commisceo; Apul. Hier.",
+    "pos": "f.",
+    "definitie_ro": "Amestec, amestecare. ¶ (Arn., Theod.-Prisc., Marc.-Emp.) Mixtură, amestec.",
+    "paradigma": ["ōnis"]
+  },
+  "commixtrīx": {
+    "variante": [],
+    "indicatii": "*; commisceo; Aug. (nupt. et concup. II, 13)",
+    "pos": "f.",
+    "definitie_ro": "Cea care amestecă.",
+    "paradigma": ["īcis"]
+  },
+  "commixtūra": {
+    "variante": [],
+    "indicatii": "*; Cato; Mar.-Mercat. Nestor. ep. 4, 5",
+    "pos": "f.",
+    "definitie_ro": "Amestec, amestecare.",
+    "paradigma": ["æ"]
+  },
+  "commixtŭs": {
+    "variante": [],
+    "indicatii": "*; commisceo; Jul. ap. Aug. (c. sec. resp. Jul. V, 47)",
+    "pos": "m.",
+    "definitie_ro": "Unire, împreunare (a sexelor).",
+    "paradigma": ["ūs"]
+  },
+  "commōbĭlis": {
+    "variante": [],
+    "indicatii": "*; commoveo; Cæl.-Aur.",
+    "pos": "adj.",
+    "definitie_ro": "Care se mișcă / mișcă ușor.",
+    "paradigma": ["e"]
+  },
+  "commŏdātē": {
+    "variante": [],
+    "indicatii": "*; commodatus; cu comp. și superl.; Fronto",
+    "pos": "adv.",
+    "definitie_ro": "Cum se cuvine, potrivit.",
+    "paradigma": []
+  },
+  "commŏdātĭo": {
+    "variante": [],
+    "indicatii": "*; commodo; Apul.",
+    "pos": "f.",
+    "definitie_ro": "Acțiunea de a împrumuta, împrumut.",
+    "paradigma": ["ōnis"]
+  },
+  "commŏdātŏr": {
+    "variante": [],
+    "indicatii": "*; commodo; Jct.",
+    "pos": "m.",
+    "definitie_ro": "Cel care dă cu împrumut, comodant.",
+    "paradigma": ["ōris"]
+  },
+  "commodātum": {
+    "variante": [],
+    "indicatii": "commodatus; Jct.",
+    "pos": "n.",
+    "definitie_ro": "Împrumut; lucru împrumutat. ¶ (Jct.) Contract de comodat.",
+    "paradigma": ["i"]
+  },
+  "commŏdē": {
+    "variante": [],
+    "indicatii": "commodus; cu comp. și superl.; Plaut.",
+    "pos": "adv.",
+    "definitie_ro": "Potrivit împrejurărilor, cum se cuvine, bine. ~ commode saltare (Nep.), a dansa cu grație. ~ Minus commode audire (Cic.), a nu avea un renume prea bun. ~ Non sum commode amictus (Plaut.), nu sunt bine îmbrăcat. ¶ Tocmai, întocmai, precis ~ commode dicere (Cic.), a vorbi cu precizie / cum se cuvine. ~ Emerseram commode cum in me incurrit (Cic.), tocmai ieșisem când a dat peste mine. ¶ Îndatoritor, cu bunăvoință ~ Aliquid huic responde commode (Plaut.), dă-i un răspuns binevoitor. ~ commode facis quod... (Cic.), ești îndatoritor față de mine, căci... ¶ Comod, în voie, fără greutate ~ commode vallem transire (Cæs.), a trece fără greutate o vale. ¶ (Scrib.) A avea leac / a fi eficace (vorbind despre un remediu).",
+    "paradigma": []
+  },
+  "com-mŏdĕrātus": {
+    "variante": [],
+    "indicatii": "*; Cod.-Theod.",
+    "pos": "adj.",
+    "definitie_ro": "Măsurat, proporționat.",
+    "paradigma": ["a", "um"]
+  },
+  "Commŏdĭānus¹": {
+    "variante": [],
+    "indicatii": "Spart.",
+    "pos": "adj.",
+    "definitie_ro": "Al împăratului Commodus.",
+    "paradigma": ["a", "um"]
+  },
+  "Commŏdĭānus²": {
+    "variante": [],
+    "indicatii": "Hier.",
+    "pos": "m.",
+    "definitie_ro": "Commodianus, episcop și poet creștin din secolul al III-lea.",
+    "paradigma": ["i"]
+  },
+  "commŏdĭtās": {
+    "variante": [],
+    "indicatii": "commodus; Cic.",
+    "pos": "f.",
+    "definitie_ro": "Dreaptă măsură, proporție, simetrie, potrivire. ~ commoditas corporis (Cic.), ușurință, grație a trupului. ~ commoditas domus (Cic.), drepte proporții ale unei clădiri. ¶ Fig. Proprietate, justețe, potrivire (a cuvintelor în discurs) ~ Ætas commoditati impedimento est (Cic.), tinerețea mea mă împiedică să vorbesc așa cum s-ar cuveni (să dau plângerilor mele toată tăria cuvenită). ~ commoditas orationis (Cornif.), cursivitate / ușurință a vorbirii. ¶ Folos, avantaj, interes, câștig, comoditate, plăcere ~ Ad commoditatem itineris (Liv.), pentru înlesnirea drumului / comunicațiilor. ¶ Prilej bun, clipă potrivită ~ In occasione commoditas ad faciendum idonea consideranda est (Cic.), într-un prilej trebuie avută în vedere clipa potrivită pentru a acționa. ¶ (Poet.) Atenție, bunăvoință, îngăduință ~ commoditas patris (Cæcil.), bunătatea tatălui meu. ¶ Termen de dezmierdare: ~ O mea commoditas! (Plaut.), o, sprijinul meu, providența mea!",
+    "paradigma": ["ātis"]
+  },
+  "Commŏdĭŭs": {
+    "variante": [],
+    "indicatii": "a, um; Lampr.",
+    "pos": "adj.",
+    "definitie_ro": "Vezi COMMODIANUS¹.",
+    "paradigma": []
+  },
+  "commŏdō¹": {
+    "variante": [],
+    "indicatii": "abl. de la commodum; Plaut.",
+    "pos": "adv.",
+    "definitie_ro": "Comod, la timp, tocmai la țanc.",
+    "paradigma": []
+  },
+  "commŏdō²": {
+    "variante": [],
+    "indicatii": "commodus; Col. Cat.",
+    "pos": "tr. / intr.",
+    "definitie_ro": "A potrivi, a adapta, a aplica. ~ commodare trapetum (Cat.), a monta o presă de măsline. ~ commodare orationi oculos, vocem, manum (Plin. j.), a potrivi privirea, glasul și gestul cu vorbele. ¶ A face pe placul cuiva, a-i fi de folos, a-l îndatora ~ Publice commodasti (Cic.), ai adus servicii statului. ~ Alicui tuā causā commodas (Cic.), îndatorezi pe cineva în interesul tău. ~ Alicui commodare omnibus in rebus (Cic.), a ajuta pe cineva în toate chipurile, în orice împrejurare. Cu acc.: ~ Illis quæcumque commodaris (Cic.), toate serviciile pe care le vei face lor. Cu un nume de lucru ca subiect: ~ Optamus evenisse quod nobis commodet (Macr.), dorim ca ceea ce s-a întâmplat să ne fie de folos. ¶ A împrumuta (pentru un timp un obiect care va fi înapoiat în natură; opus lui mutuum dare, a împrumuta un obiect al cărui echivalent urmează să fie înapoiat) ~ commodare ædes ad nuptias (Cornif.), a-și împrumuta casa pentru o nuntă. ~ commodare aurum (Cic.), pænulam (Quint.), a împrumuta veselă de aur, o mantie. ¶ Prin ext. ~ commodare aurem patientem (Hor.), a pleca o ureche ascultătoare (la sfaturile unui dascăl).",
+    "paradigma": ["āvi", "ātum", "āre"]
+  },
+  "com-mŏdŭlātĭo": {
+    "variante": [],
+    "indicatii": "*; Vitr.",
+    "pos": "f.",
+    "definitie_ro": "Proporție, simetrie, potrivire.",
+    "paradigma": ["ōnis"]
+  },
+  "commŏdŭlē": {
+    "variante": [],
+    "indicatii": "*; commode; Plaut.",
+    "pos": "adv.",
+    "definitie_ro": "Cum se cuvine, potrivit.",
+    "paradigma": []
+  },
+  "commŏdŭlum¹": {
+    "variante": [],
+    "indicatii": "*; commodum¹; Arn.",
+    "pos": "n.",
+    "definitie_ro": "Mic interes, mic avantaj.",
+    "paradigma": ["i"]
+  },
+  "commŏdŭlum²": {
+    "variante": [],
+    "indicatii": "commodum²; Plaut.",
+    "pos": "adv.",
+    "definitie_ro": "Vezi COMMODULE.",
+    "paradigma": []
+  },
+  "commŏdum¹": {
+    "variante": [],
+    "indicatii": "commodus; Cic.",
+    "pos": "n.",
+    "definitie_ro": "Comoditate, potrivire, plac. ~ Commodo meo (Cic.), după placul / comoditatea mea. ~ Ex commodo, per commodum (Liv.), la timp potrivit, în clipa prielnică. ~ Cum erit tuum commodum (Cic.), când vei avea timp, când îți va plăcea. ~ Per commodum copias exponere (Liv.), a-și desfășura trupele în voie. ~ Quod commodo tuo fiat (Cic.), ceea ce te rog să faci în voie, când nu te va stânjeni. ¶ Avantaj, folos, câștig, interes, bunăstare (folosit în acest sens mai ales la pl.) ~ Sui commodi causa nocere alicui (Cic.), a face rău cuiva pentru interesul său propriu. ~ Servire, consulere commodis alicujus (Cic.), a sluji interesele cuiva. ~ Commoda vitæ, pacis (Cic.), bunurile vieții, foloasele păcii. ~ Per commodum reipublicæ (Cic.), fără a vătăma interesele statului. ¶ Răsplată acordată de stat pentru servicii publice ~ commodum veteranorum (Cic.), răsplățile veteranilor. ~ commodum primipili (Jct.), prerogativele centurionului primipil. ¶ (Cic.) Împrumut, lucru împrumutat. ¶ (Suet.) Privilegiu. ¶ (Fulg.) Metru, măsură poetică.",
+    "paradigma": ["i"]
+  },
+  "commŏdum²": {
+    "variante": [],
+    "indicatii": "commodus; Plaut.",
+    "pos": "adv.",
+    "definitie_ro": "La timp, tocmai la țanc, întocmai. ¶ (Plaut.) Tocmai, precis.",
+    "paradigma": []
+  },
+  "commŏdŭs": {
+    "variante": [],
+    "indicatii": "com, modus; cu comp. și superl.; Plaut. Hor.",
+    "pos": "adj.",
+    "definitie_ro": "Care are dreapta măsură, întreg, deplin, în bună stare. ~ Talentum argenti commodum (Plaut.), un talant întreg de argint. ~ Novem cyathi commodi (Hor.), nouă cupe pline până la margini. ~ Commoda statura (Plaut.), statură înaltă. ~ Commodus capillus (Plaut.), păr lung. ¶ Comod, potrivit, nimerit, prielnic, fericit, avantajos ~ commoda valetudo (Cic.), sănătate deplină. ~ Commodius iter (Liv.), drum mai ușor. ~ Anni tempus commodius (Cic.), anotimp mai prielnic. ~ Nulla lex omnibus commoda est (Liv.), nu există lege care să fie prielnică tuturor (fără să atingă vreun interes). ~ Si tibi erit commodum (Cic.), dacă nu te stânjenește. ¶ Bun, îngăduitor, amabil, prevenitor, îndatoritor ~ Multo commodiorem esse nuntiant (Cic.), mi se vestește că ești mult mai înțelegător. ~ Mihi commodus uni (Hor.), este amabil numai cu mine. ~ Commoda stella homini (Prop.), stea prielnică unui muritor. ~ Commodus et patiens iambus (Hor.), iambul, îngăduitor și ușor de mânuit.",
+    "paradigma": ["a", "um"]
+  },
+  "Commŏdŭs¹": {
+    "variante": [],
+    "indicatii": "Lampr.",
+    "pos": "m.",
+    "definitie_ro": "Commodus, împărat roman.",
+    "paradigma": ["i"]
+  },
+  "Commŏdŭs²": {
+    "variante": [],
+    "indicatii": "a, um; Lampr. Inscr.",
+    "pos": "adj.",
+    "definitie_ro": "Vezi COMMODIANUS.",
+    "paradigma": []
+  },
+  "commœnĭo": {
+    "variante": [],
+    "indicatii": "īvi, ītum, īre",
+    "pos": "",
+    "definitie_ro": "Vezi COMMUNIO.",
+    "paradigma": []
+  },
+  "Commŏlenda": {
+    "variante": [],
+    "indicatii": "æ; commolo",
+    "pos": "f.",
+    "definitie_ro": "Vezi ADOLENDA.",
+    "paradigma": []
+  },
+  "com-mōlĭŏr": {
+    "variante": [],
+    "indicatii": "Lucr. Cæcil.",
+    "pos": "dep. tr.",
+    "definitie_ro": "A pune în mișcare. ¶ (Cæcil.) A încerca, a întreprinde.",
+    "paradigma": ["ītus sum", "īri"]
+  },
+  "com-mollĭo": {
+    "variante": [],
+    "indicatii": "*; Marc.-Emp. Anon. in Job. I, p. 102",
+    "pos": "tr.",
+    "definitie_ro": "A înmuia, a macera.",
+    "paradigma": ["īre"]
+  },
+  "com-mŏlo": {
+    "variante": [],
+    "indicatii": "Col.",
+    "pos": "tr.",
+    "definitie_ro": "A măcina, a pisa, a preface în pulbere.",
+    "paradigma": ["ŭi", "ĭtum", "ĕre"]
+  },
+  "commŏnĕfăcĭo": {
+    "variante": ["COMMONEFIO"],
+    "indicatii": "commoneo, facio; la pasiv COMMONEFIO, factus sum, fĭĕri; Cic.",
+    "pos": "tr.",
+    "definitie_ro": "A reaminti cu tărie, a face să-și aducă aminte viu, a face pe cineva să simtă ceva.",
+    "paradigma": ["fēci", "factum", "ĕre"]
+  },
+  "com-mŏnĕo": {
+    "variante": [],
+    "indicatii": "viitor heter. COMMONEAM (Vulg.); inf. arh. COMMONERIER (Plaut.)",
+    "pos": "tr.",
+    "definitie_ro": "A înștiința, a face să-și amintească, a reaminti, a preveni. ~ commonere grammaticos officii sui (Quint.), aliquem officium suum (Plaut.), a le reaminti gramaticienilor datoria lor, cuiva datoria sa. ~ Amice aliquid commonere (Quint.), a face o mustrare / observație prietenească. ~ Pudor non commoneat ut servem fidem! (Ter.), rușinea / cinstea nu mi-ar face o datorie să-i păstrez credința! ~ Aliorum exempla me commonent quam id sit facile (Ter.), pildele altora mă fac să văd cât de ușor este lucrul acesta.",
+    "paradigma": ["ŭi", "ĭtum", "ēre"]
+  },
+  "commŏnĭtĭo": {
+    "variante": [],
+    "indicatii": "commoneo; Quint. Hier. Rufin. Cod.-Just.",
+    "pos": "f.",
+    "definitie_ro": "Reamintire, acțiunea de a aduce aminte.",
+    "paradigma": ["ōnis"]
+  },
+  "commŏnĭtŏr": {
+    "variante": [],
+    "indicatii": "*; commoneo; Symm.",
+    "pos": "m.",
+    "definitie_ro": "Cel care reamintește, care aduce aminte.",
+    "paradigma": ["ōris"]
+  },
+  "commŏnĭtōrĭŏlum": {
+    "variante": [],
+    "indicatii": "*; commonitorium; Hier.",
+    "pos": "n.",
+    "definitie_ro": "Mică instrucțiune / mic îndrumar.",
+    "paradigma": ["i"]
+  },
+  "commŏnĭtōrĭum": {
+    "variante": [],
+    "indicatii": "*; commonitorius; Amm. Symm. Hier.",
+    "pos": "n.",
+    "definitie_ro": "Instrucțiune, îndrumar, memoriu. Fig. ~ Phœbus Thaliæ commonitorium (Sid.), Phoebus, îndrumarul / ajutorul de memorie al Thaliei.",
+    "paradigma": ["ĭi"]
+  },
+  "commŏnĭtōrĭŭs": {
+    "variante": [],
+    "indicatii": "*; commonitor; Cod.-Just.",
+    "pos": "adj.",
+    "definitie_ro": "Care servește la a reaminti.",
+    "paradigma": ["a", "um"]
+  },
+  "com-monstro": {
+    "variante": [],
+    "indicatii": "arh. COMMONSTRO (Plaut.); sinc. COMMONSTRASSO (Plaut.) pentru commonstravero; inf. COMMONSTRARIER (Ter.)",
+    "pos": "tr.",
+    "definitie_ro": "A arăta, a indica.",
+    "paradigma": ["āvi", "ātum", "āre"]
+  },
+  "commŏrātĭo": {
+    "variante": [],
+    "indicatii": "commoror; Cic.",
+    "pos": "f.",
+    "definitie_ro": "Ședere, popas prelungit. ¶ (Quint.) Comorație (figură de retorică: stăruirea asupra unui punct). ¶ (Vulg.) Loc de adăpost / de azil.",
+    "paradigma": ["ōnis"]
+  },
+  "com-mordĕo": {
+    "variante": [],
+    "indicatii": "Sen.",
+    "pos": "tr.",
+    "definitie_ro": "A mușca tare, a sfâșia cu dinții (la propriu și la figurat).",
+    "paradigma": ["ēre"]
+  },
+  "com-mōrĭgĕrŏr": {
+    "variante": [],
+    "indicatii": "*; Vit. S. Drausii 3",
+    "pos": "dep. intr.",
+    "definitie_ro": "A face pe placul cuiva, a se potrivi cu vederile cuiva.",
+    "paradigma": ["āri"]
+  },
+  "com-mŏrĭŏr": {
+    "variante": [],
+    "indicatii": "se construiește absol., cu dat. sau cu cum și abl.; Plin.",
+    "pos": "dep. intr.",
+    "definitie_ro": "A muri împreună cu, a muri laolaltă. ~ Commorientes (Ter.), «Cei care mor împreună» (titlul unei comedii pierdute a lui Plaut). ¶ Fig. (Eccl.) A lua sfârșit, a înceta, a se neutraliza (vorbind despre otrăvuri).",
+    "paradigma": ["mortuus sum", "mŏri"]
+  },
+  "commōro": {
+    "variante": ["com-mŏrŏr"],
+    "indicatii": "* commōro, āvi, āre, tr. (Sen. rh., Isid.) și com-mŏrŏr, ātus sum, āri (inf. COMMORARIER, Ter.), dep. intr. și tr. (Cic.)",
+    "pos": "tr. / dep. intr.",
+    "definitie_ro": "Intr. A se opri, a poposi, a zăbovi (o vreme) ~ commorari diutius in armis civilibus (Cic.), a rămâne mai multă vreme în războaiele civile. Fig. ~ commorari eadem sententia (Cic.), a stărui, a zăbovi asupra aceluiași gând. ¶ Tr. A reține, a opri ~ An te auspicium commoratum est? (Plaut.), oare auspiciile te-au întârziat? ~ Me nunc commoror (Plaut.), mă opresc acum aici.",
+    "paradigma": ["āvi", "āre", "ātus sum", "āri"]
+  },
+  "com-morsĭto": {
+    "variante": [],
+    "indicatii": "*; Apul.",
+    "pos": "tr.",
+    "definitie_ro": "A sfărâma, a zdrobi cu dinții.",
+    "paradigma": ["āre"]
+  },
+  "com-mortālis": {
+    "variante": [],
+    "indicatii": "Col.",
+    "pos": "adj.",
+    "definitie_ro": "Muritor (deopotrivă).",
+    "paradigma": ["e"]
+  },
+  "commortĭfĭco": {
+    "variante": [],
+    "indicatii": "*; Nestor. ep. (in Cœlestini papæ epist. 6, c. 2)",
+    "pos": "tr.",
+    "definitie_ro": "A ucide, a omorî în același timp.",
+    "paradigma": ["āre"]
+  },
+  "commōsĭs": {
+    "variante": [],
+    "indicatii": "κόμμωσις; Plin.",
+    "pos": "f.",
+    "definitie_ro": "Strat de propolis / rășină, temelia fagurilor dintr-un stup.",
+    "paradigma": ["is", "Acc. in"]
+  },
+  "commōtĭæ": {
+    "variante": [],
+    "indicatii": "*; (lymphæ); pl.; Varr. (L. L. V, 71)",
+    "pos": "f.",
+    "definitie_ro": "Agitate, mișcate (vorbind despre apele unui lac).",
+    "paradigma": ["ārum"]
   }
 }
