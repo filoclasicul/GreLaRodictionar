@@ -12,6 +12,19 @@ function decodeDictionaryText(value) {
   return dictionaryTextDecoder.textContent.replace(/<br\s*\/?>/gi, ' ').replace(/\s+/g, ' ').trim();
 }
 
+function isStandaloneDictionaryReference(definition) {
+  const text = decodeDictionaryText(definition)
+    .replace(/^(?:¶(?:\s*(?:\d+|[IVX]+)\.)?|[IVX]+\.|\d+\.|[a-z]\))\s*/i, '')
+    .trim();
+  return /^(?:v\.\s+\S+|(?:Vezi|Vide)\s+\S+(?:\s+etc\.)?)\s*[.!?]?\s*$/i.test(text);
+}
+
+function getDailyDefinition(entry) {
+  return entry.defs?.map(decodeDictionaryText).find(definition =>
+    definition && !isStandaloneDictionaryReference(definition)
+  ) || '';
+}
+
 async function loadDictionaryCatalog() {
   if (dictionaryCatalog) return dictionaryCatalog;
   if (!dictionaryCatalogLoadPromise) {
@@ -40,18 +53,29 @@ async function loadDictionaryCatalog() {
 }
 
 async function chooseRandomDictionaryEntry(language, catalog) {
-  const letter = randomItem(catalog[language]);
-  const target = buildDictionaryTargets(letter, language)[0];
-  if (!target) throw new Error(`Nu există un fișier de dicționar pentru litera ${letter}.`);
-  await loadDictionaryTarget(target);
-
   const languageName = language === 'gr' ? 'Greacă Veche' : 'Latină';
-  const entries = Object.values(lexiconData).filter(entry =>
-    entry.lang === languageName
-    && getDictionaryFileLetter(entry.lemmaKey) === letter
-    && entry.defs?.some(definition => decodeDictionaryText(definition))
-  );
-  if (!entries.length) throw new Error(`Nu există definiții disponibile pentru litera ${letter}.`);
+  const availableLetters = [...catalog[language]];
+  const startingIndex = Math.floor(Math.random() * availableLetters.length);
+  const letters = [
+    ...availableLetters.slice(startingIndex),
+    ...availableLetters.slice(0, startingIndex)
+  ];
+  let entries = [];
+
+  for (const letter of letters) {
+    const target = buildDictionaryTargets(letter, language)[0];
+    if (!target) continue;
+    await loadDictionaryTarget(target);
+    entries = Object.values(lexiconData).filter(entry =>
+      entry.lang === languageName
+      && getDictionaryFileLetter(entry.lemmaKey) === letter
+      && !entry.redirect
+      && getDailyDefinition(entry)
+    );
+    if (entries.length) break;
+  }
+
+  if (!entries.length) throw new Error(`Nu există intrări cu definiții complete pentru limba ${languageName}.`);
 
   const freshEntries = entries.filter(entry => entry.lemmaKey !== previousDailyLemmas[language]);
   const selected = randomItem(freshEntries.length ? freshEntries : entries);
@@ -94,7 +118,7 @@ function createDailyWordCard(language, entry) {
   wordRow.append(wordHeading, wordCell);
   body.appendChild(wordRow);
 
-  addRow('Definiție', truncateFeaturedText(decodeDictionaryText(entry.defs?.[0]), 220));
+  addRow('Definiție', truncateFeaturedText(getDailyDefinition(entry), 220));
   addRow('Etimologie', truncateFeaturedText(decodeDictionaryText(entry.etym), 180));
   table.appendChild(body);
   card.appendChild(table);

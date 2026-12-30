@@ -3299,14 +3299,20 @@ main {
 }
 
 .etymology-box {
-  font-style: italic;
-  color: var(--text-muted);
+  color: var(--text-main);
+  font-style: normal;
+  line-height: 1.72;
   margin-bottom: 1.25rem;
-  padding: 0.6rem 0.9rem;
+  padding: 0.75rem 0.95rem;
   background: var(--bg-page);
-  border-left: 3px solid var(--border-accent);
-  border-radius: 0 4px 4px 0;
-  font-size: 0.95rem;
+  border-left: 4px solid var(--border-accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.97rem;
+}
+
+.etymology-box strong {
+  color: var(--text-main);
+  font-weight: 700;
 }
 
 .dictionary-paradigm-form {
@@ -3498,22 +3504,23 @@ main {
 }
 
 .dictionary-reference-link {
-  color: var(--crimson);
+  color: inherit;
   font-style: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.14em;
+  font-weight: inherit;
+  text-decoration: none;
+  transition: font-weight 0.12s ease;
 }
 
 .dictionary-reference-link:hover,
 .dictionary-reference-link:focus-visible {
-  color: var(--crimson-hover);
-  text-decoration-thickness: 2px;
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
 }
 
 .dictionary-reference-link[aria-busy="true"] {
   cursor: progress;
-  opacity: 0.65;
+  font-weight: 650;
 }
 
 .related-word-link.featured {
