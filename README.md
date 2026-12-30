@@ -137,6 +137,13 @@ Configurația `wrangler.toml` din acest repository folosește numele
 `grelarodictionar`, diferit de Workerul de producție. Verifică ținta înainte
 de orice deploy și configurează separat secretele pentru fiecare Worker.
 
+Proiectul Cloudflare Pages `dictionar-greco-latin` este conectat la repository-ul
+`filoclasicul/dictionar-greco-latin`. Middleware-ul din `functions/_middleware.js`
+redirecționează adresa de producție `dictionar-greco-latin.pages.dev` către
+`https://greclaro.com`, păstrând calea și parametrii. Pentru activare, modificarea
+trebuie publicată în repository-ul conectat la Pages; previzualizările rămân
+independente.
+
 ## Text-to-Speech
 
 Citirea vocală folosește Web Speech API. Controalele permit pornire, pauză, oprire și viteză 0.5x–2.0x. Disponibilitatea și pronunția depind de vocea sistemului/browserului; Firefox poate avea suport parțial.
