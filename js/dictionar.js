@@ -1441,7 +1441,29 @@ function italicizeLatinExamples(text) {
   });
 }
 
-function formatDefinition(text) {
+function createDictionaryReferenceLink(word, language) {
+  return `<a
+    class="dictionary-reference-link"
+    href="#dictionar"
+    data-reference-lemma="${escapeHtmlAttribute(word)}"
+    data-reference-language="${language}"
+  >${escapeHtml(word)}</a>`;
+}
+
+function linkDictionaryReferences(text, defaultLanguage) {
+  const referencePattern = /(\b(?:Vezi|Vide|v\.)\s+)([\p{Script=Latin}][\p{Script=Latin}\p{M}\d'’\-]*[¹²³⁴⁵⁶⁷⁸⁹⁰]?)|[\u0370-\u03ff\u1f00-\u1fff][\u0370-\u03ff\u1f00-\u1fff\u0300-\u036f-]*/giu;
+  return String(text ?? '').split(/(<[^>]+>)/g).map(part => {
+    if (part.startsWith('<')) return part;
+    return part.replace(referencePattern, (match, prefix, referredWord) => {
+      if (referredWord) {
+        return `${prefix}${createDictionaryReferenceLink(referredWord, defaultLanguage)}`;
+      }
+      return createDictionaryReferenceLink(match, 'gr');
+    });
+  }).join('');
+}
+
+function formatDefinition(text, defaultLanguage) {
   const markerPattern = /(^|\s)(¶(?:\s*(?:\d+|[IVX]+)\.)?|[IVX]+\.|\d+\.|[a-z]\))(?=\s|$)/g;
   const markers = [];
   let match;
@@ -1468,8 +1490,11 @@ function formatDefinition(text) {
     const marker = label
       ? `<span class="definition-marker${label === '¶' ? ' definition-marker-symbol' : ''}" aria-hidden="true">${label}</span>`
       : '';
+    const formattedContent = italicizeLatinExamples(cleanContent);
     paragraphs.push(
-      `<p class="definition-subsection ${markerClass}">${marker}${italicizeLatinExamples(cleanContent)}</p>`
+      `<p class="definition-subsection ${markerClass}">${marker}${
+        defaultLanguage ? linkDictionaryReferences(formattedContent, defaultLanguage) : formattedContent
+      }</p>`
     );
   };
 
@@ -1587,6 +1612,49 @@ async function openRelatedWord(lemma, language) {
       message.textContent = error.message;
       message.hidden = false;
     }
+  }
+}
+
+async function openDictionaryReference(lemma, language, link) {
+  const display = document.getElementById('dictionaryDisplay');
+  const status = display.querySelector('.dictionary-reference-error');
+  const word = String(lemma ?? '').trim();
+  if (!word) return;
+
+  status.textContent = '';
+  status.hidden = true;
+  link.setAttribute('aria-busy', 'true');
+  try {
+    await loadRemoteDictionary(word, language);
+    let matchedLemma = findTextDictionaryLemma(word, language);
+    if (!matchedLemma) {
+      throw new Error(`Nu există încă o fișă pentru „${word}”.`);
+    }
+
+    const visited = new Set();
+    while (lexiconData[matchedLemma]?.redirect && !visited.has(matchedLemma)) {
+      visited.add(matchedLemma);
+      const redirect = lexiconData[matchedLemma].redirect.trim();
+      await loadRemoteDictionary(redirect, language);
+      const redirectedLemma = findTextDictionaryLemma(redirect, language);
+      if (!redirectedLemma) break;
+      matchedLemma = redirectedLemma;
+    }
+
+    const input = document.getElementById('searchInput');
+    setSearchMode(language === 'gr' ? 'greek-dir' : 'latin-dir');
+    input.value = matchedLemma;
+    updateHomeView(matchedLemma);
+    renderEntry(matchedLemma);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (error) {
+    const message = error?.status === 404 || /HTTP 404/.test(String(error?.message))
+      ? `Nu există încă o fișă pentru „${word}”.`
+      : error?.message || `Nu s-a putut deschide fișa pentru „${word}”.`;
+    status.textContent = message;
+    status.hidden = false;
+  } finally {
+    if (link.isConnected) link.removeAttribute('aria-busy');
   }
 }
 
@@ -2302,6 +2370,7 @@ function renderEntry(lemmaKey, searchedForm = '') {
   const display = document.getElementById('dictionaryDisplay');
   if (!data) return;
   showingFavoritesPage = false;
+  const language = data.lang === 'Greacă Veche' ? 'gr' : 'lat';
 
   const recentSearchMode = currentMode.endsWith('-rev')
     ? (data.lang === 'Greacă Veche' ? 'greek-dir' : 'latin-dir')
@@ -2367,18 +2436,18 @@ function renderEntry(lemmaKey, searchedForm = '') {
         <div class="etymology-box">
           ${data.forms ? `<strong>Forme canonice:</strong> ${data.forms}<br>` : ''}
           ${dictionaryParadigmHtml ? `${dictionaryParadigmHtml}<br>` : ''}
-          ${data.indicatii ? `<strong>Indicații:</strong> ${data.indicatii}<br>` : ''}
-          ${data.etym ? `<strong>Etimologie & Origine:</strong> ${data.etym}` : ''}
+          ${data.indicatii ? `<strong>Indicații:</strong> ${linkDictionaryReferences(data.indicatii, language)}<br>` : ''}
+          ${data.etym ? `<strong>Etimologie & Origine:</strong> ${linkDictionaryReferences(data.etym, language)}` : ''}
         </div>
       ` : ''}
 
-      ${data.redirect ? `<div class="morph-notice active">Formă flexionată. Trimite la: <strong>${data.redirect}</strong></div>` : ''}
+      ${data.redirect ? `<div class="morph-notice active">Formă flexionată. Trimite la: <strong>${createDictionaryReferenceLink(data.redirect, language)}</strong></div>` : ''}
 
       <aside class="inflection-summary" data-inflection-summary hidden aria-live="polite"></aside>
 
       <div class="section-title">Definiții & Sensuri (Limba Română)</div>
       <div class="definitions-list">
-        ${data.defs.map(definition => `<div class="definition-item">${formatDefinition(definition)}</div>`).join('')}
+        ${data.defs.map(definition => `<div class="definition-item">${formatDefinition(definition, language)}</div>`).join('')}
       </div>
 
       <section class="entry-paradigm" data-entry-paradigm hidden>
@@ -2403,6 +2472,7 @@ function renderEntry(lemmaKey, searchedForm = '') {
       ${citationsHtml}
       ${paradigmHtml}
       ${renderRelatedWords(data)}
+      <p class="dictionary-reference-error" role="status" aria-live="polite" hidden></p>
       <nav class="dictionary-navigation" aria-label="Navigare între cuvinte">
         <button type="button" data-direction="-1">← Anterior</button>
         <button type="button" data-direction="1">Următor →</button>
@@ -2472,6 +2542,17 @@ function renderEntry(lemmaKey, searchedForm = '') {
     link.addEventListener('click', event => {
       event.preventDefault();
       openRelatedWord(link.dataset.relatedLemma, link.dataset.relatedLanguage);
+    });
+  });
+
+  display.querySelectorAll('[data-reference-lemma]').forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      openDictionaryReference(
+        link.dataset.referenceLemma,
+        link.dataset.referenceLanguage,
+        link
+      );
     });
   });
 

@@ -3497,12 +3497,32 @@ main {
   background: var(--gold-light);
 }
 
+.dictionary-reference-link {
+  color: var(--crimson);
+  font-style: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+
+.dictionary-reference-link:hover,
+.dictionary-reference-link:focus-visible {
+  color: var(--crimson-hover);
+  text-decoration-thickness: 2px;
+}
+
+.dictionary-reference-link[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.65;
+}
+
 .related-word-link.featured {
   font-weight: 700;
 }
 
 .related-word-empty,
-.related-word-error {
+.related-word-error,
+.dictionary-reference-error {
   color: var(--text-muted);
   font-size: 0.88rem;
 }
