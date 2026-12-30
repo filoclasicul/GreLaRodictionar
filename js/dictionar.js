@@ -12,6 +12,16 @@ function decodeDictionaryText(value) {
   return dictionaryTextDecoder.textContent.replace(/<br\s*\/?>/gi, ' ').replace(/\s+/g, ' ').trim();
 }
 
+function formatHomographLemma(value) {
+  const text = String(value ?? '').trim();
+  const match = /^(\d+)\.\s*(\S.*)$/.exec(text);
+  if (!match) return text;
+
+  const superscriptDigits = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  const marker = [...match[1]].map(digit => superscriptDigits[Number(digit)]).join('');
+  return `${match[2]}${marker}`;
+}
+
 function isStandaloneDictionaryReference(definition) {
   const text = decodeDictionaryText(definition)
     .replace(/^(?:¶(?:\s*(?:\d+|[IVX]+)\.)?|[IVX]+\.|\d+\.|[a-z]\))\s*/i, '')
@@ -112,7 +122,7 @@ function createDailyWordCard(language, entry) {
   const wordButton = document.createElement('button');
   wordButton.className = 'daily-word-link';
   wordButton.type = 'button';
-  wordButton.textContent = entry.lemmaKey;
+  wordButton.textContent = entry.id;
   wordButton.addEventListener('click', () => openDailyDictionaryEntry(entry.lemmaKey, language));
   wordCell.appendChild(wordButton);
   wordRow.append(wordHeading, wordCell);
@@ -530,6 +540,8 @@ function openFavoriteWord(item) {
 function cleanUniversal(str) {
   if (!str) return '';
   return str
+    .replace(/^\s*\d+\.\s+/, '')
+    .replace(/[¹²³⁴⁵⁶⁷⁸⁹⁰]+\s*$/, '')
     .replace(/ў/g, 'y')
     .replace(/Ў/g, 'Y')
     .replace(/æ/gi, 'ae')
@@ -854,7 +866,7 @@ function normalizeRemoteEntry(lemma, entry, language) {
   return {
     ...entry,
     lemmaKey: lemma,
-    id: escape(entry.id ?? lemma),
+    id: escape(formatHomographLemma(entry.id ?? lemma)),
     lang: language === 'gr' ? 'Greacă Veche' : 'Latină',
     pos: escape(entry.pos ?? 'Parte de vorbire nespecificată'),
     forms: escape(Array.isArray(rawForms) ? rawForms.join(', ') : rawForms),
@@ -1436,9 +1448,10 @@ function updateLiveSuggestions(query) {
 
 function selectSuggestion(lemma, searchedForm = document.getElementById('searchInput').value) {
   const input = document.getElementById('searchInput');
-  input.value = lemma;
+  const displayLemma = lexiconData[lemma]?.id ?? formatHomographLemma(lemma);
+  input.value = displayLemma;
   document.getElementById('autocompleteDropdown').classList.remove('active');
-  updateHomeView(lemma);
+  updateHomeView(displayLemma);
   renderEntry(lemma, searchedForm);
 }
 

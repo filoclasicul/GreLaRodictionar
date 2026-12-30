@@ -14342,14 +14342,14 @@
     "definitie_ro": "Plin de bunăvoință, de tandrețe, afectuos.",
     "paradigma": ["-a", "-um"]
   },
-  "1. affectus": {
+  "affectus¹": {
     "variante": [],
     "indicatii": "sup. affectissimus (Vell.); Cic., Vell., Liv., Tac., Sil., Ter., Plaut.",
     "pos": "part. adj.",
     "definitie_ro": "Dispus (într-un fel sau altul). Probe affectus ad suum munus fungendum (Cic.) – bine pregătit pentru a-și îndeplini îndatorirea. Sic corporibus affectis, ut... (Cic.) – într-o asemenea stare încât... Oculus non probe affectus (Cic.) – un ochi care nu este în starea normală. Quomodo affecto cælo (Cic.) – în ce stare a cerului. ¶ Rău dispus, slăbit, bolnav. Affectus graviter (Cic.) – grav bolnav. Ætate, senectute affectus (Cic.) – copleșit de vârstă, de bătrânețe. Inopiā affectissimi (Vell.) – istoviți de lipsuri. ¶ Fig. Res affectæ (Liv.) – treburi compromise, situație precară. Affecta res familiaris (Liv.) – avere ruinată. Affecta fides (Tac.) – credit șubrezit. Affecti animi (Liv.) – spirite slăbite. ¶ Epuizat, foarte înaintat, aproape încheiat. Bellum affectum (Cic.) – război pe sfârșite. Æstate jam prope affecta (Cic.) – aproape de sfârșitul verii. Hieme affecta (Sil.) – iarna fiind pe sfârșite. ¶ Cu un substantiv de lucru la abl.: înzestrat, prevăzut. Affectus virtutibus (Cic.) – înzestrat cu virtuți. Affectus vitiis (Cic.) – stăpânit de vicii. Affectus audaciā (Ter.) – plin de îndrăzneală. Affectus virgis (Plaut.) – înarmat cu nuiele. Affectus præmio (Cic.) – răsplătit cu un premiu.",
     "paradigma": ["-a", "-um"]
   },
-  "2. affectŭs": {
+  "affectŭs²": {
     "variante": [],
     "indicatii": "din afficio; Cels., Cic., Ov., Plin., Quint., Plin. j., Suet., Luc., Dig., Labeo",
     "pos": "subst. m.",
@@ -14622,14 +14622,14 @@
     "definitie_ro": "Cea care lovește, care doboară.",
     "paradigma": ["-īcis"]
   },
-  "1. afflictus": {
+  "afflictus¹": {
     "variante": ["adflictus"],
     "indicatii": "comp. afflictior (Cic.); Liv., Oros., Cic., Tac., Macr.",
     "pos": "part. adj.",
     "definitie_ro": "Doborât, trântit la pământ, maltratat, nenorocit, nefericit. Res afflictæ (Liv., Oros.) – situație nenorocită. Afflictior condicio (Cic.) – situație disperată. Afflicta fides (Tac.) – credit/încredere prăbușită. ¶ Abătut, zdrobit, deznădăjduit. Ægritudine afflictus (Cic.) – doborât de boală/mâhnire. Excitare afflictos (Cic.) – a ridica spiritele abătute. ¶ Josnic, abject, disprețuit. Homo afflictus et perditus (Cic.) – om abject și pierdut. Afflicti mores (Macr.) – moravuri depravate.",
     "paradigma": ["-a", "-um"]
   },
-  "2. afflictŭs": {
+  "afflictŭs²": {
     "variante": ["adflictus"],
     "indicatii": "*; din affligo; Apul. (?)",
     "pos": "subst. m.",
@@ -15301,14 +15301,14 @@
     "definitie_ro": "În formă de dig sau de val de apărare.",
     "paradigma": ["-a", "-um"]
   },
-  "1. aggĕro": {
+  "aggĕro¹": {
     "variante": [],
     "indicatii": "din agger; Curt., Virg., Col.",
     "pos": "vb. tr.",
     "definitie_ro": "A rambleia, a umple (Curt.). ¶ A îngrămădi, a aduna în mormane. Aggerare cadavera (Virg.) – a îngrămădi cadavrele. Aggerare terram circa (Col.) – a ridica pământul de jur împrejur. Aggerare arbores (Col.) – a mușuroi pomii. ¶ A spori, a amplifica. Aggerare dictis iras (Virg.) – a ațâța mânia prin vorbe.",
     "paradigma": ["-āvi", "-ātum", "-āre"]
   },
-  "2. aggĕro": {
+  "aggĕro²": {
     "variante": ["adgero"],
     "indicatii": "se construiește și cu ad + ac. sau cu dat.; Plaut., Virg., Plin.",
     "pos": "vb. tr.",
@@ -15546,14 +15546,14 @@
     "definitie_ro": "Cea care pune în mișcare.",
     "paradigma": ["-īcis"]
   },
-  "1. ăgĭtātŭs": {
+  "ăgĭtātŭs¹": {
     "variante": [],
     "indicatii": "din agito; comp. agitatior (Quint., Sen., Tert.); Quint.",
     "pos": "part. adj.",
     "definitie_ro": "Însuflețit, vioi, plin de mișcare. Omnia agitatiora (Quint.) – toate rolurile cele mai pasionate/însuflețite.",
     "paradigma": ["-a", "-um"]
   },
-  "2. ăgĭtātŭs": {
+  "ăgĭtātŭs²": {
     "variante": [],
     "indicatii": "din agito; Varr., Macr.",
     "pos": "subst. m.",
@@ -15630,14 +15630,14 @@
     "definitie_ro": "În cete, în grupuri.",
     "paradigma": []
   },
-  "1. agna": {
+  "agna¹": {
     "variante": [],
     "indicatii": "din agnus; Varr., Hor., Sen.",
     "pos": "subst. f.",
     "definitie_ro": "Mielușea, oiță tânără.",
     "paradigma": ["-æ"]
   },
-  "2. agna": {
+  "agna²": {
     "variante": [],
     "indicatii": "*; Fest.",
     "pos": "subst. f.",
@@ -15910,21 +15910,21 @@
     "definitie_ro": "Agonensis porta (Fest.) – poartă a Romei (numită și Salaria, Collina și Quirinalis). ¶ Salii Agonenses (Varr.) – preoți adăugați de Tullus Hostilius colegiului preoților salieni; aduceau jertfe pe colina Agonus.",
     "paradigma": ["-e"]
   },
-  "1. ăgōnĭa": {
+  "ăgōnĭa¹": {
     "variante": [],
     "indicatii": "*; Fest., Placid.",
     "pos": "subst. f.",
     "definitie_ro": "Victimă (de sacrificiu).",
     "paradigma": ["-æ"]
   },
-  "2. ăgōnĭa": {
+  "ăgōnĭa²": {
     "variante": [],
     "indicatii": "*; din gr. ἀγωνία; Eccl.",
     "pos": "subst. f.",
     "definitie_ro": "Neliniște extremă, angoasă, agonie.",
     "paradigma": ["-æ"]
   },
-  "3. ăgōnĭa": {
+  "ăgōnĭa³": {
     "variante": [],
     "indicatii": "*; Ov.",
     "pos": "subst. n. pl.",
@@ -17520,14 +17520,14 @@
     "definitie_ro": "Privitor la elan, de elan.",
     "paradigma": ["-a", "-um"]
   },
-  "1. Alcis": {
+  "Alcis¹": {
     "variante": [],
     "indicatii": "Tac.",
     "pos": "subst. m.",
     "definitie_ro": "Alcis, o divinitate a naharvalilor.",
     "paradigma": []
   },
-  "2. Alcis": {
+  "Alcis²": {
     "variante": [],
     "indicatii": "din gr. Ἄλκις (< ἀλκή); Liv.",
     "pos": "subst. f.",
@@ -17891,14 +17891,14 @@
     "definitie_ro": "Vezi alium.",
     "paradigma": []
   },
-  "1. Alēūs": {
+  "Alēūs¹": {
     "variante": [],
     "indicatii": "trimitere la Eleus",
     "pos": "adj.",
     "definitie_ro": "Vezi Eleus.",
     "paradigma": ["-a", "-um"]
   },
-  "2. Alēūs": {
+  "Alēūs²": {
     "variante": [],
     "indicatii": "trimitere la Alea (Minerva)",
     "pos": "adj.",
@@ -18178,14 +18178,14 @@
     "definitie_ro": "Altădată, altă dată, deja, uneori. Sed de hoc alias (Cic.) – dar despre aceasta altă dată. Alias imperare soliti (Curt.) – obișnuiți odinioară să poruncească. Si quando alias (Suet.), si unquam alias ante (Liv.) – dacă vreodată, dacă vreodată mai înainte. Non unquam alias ante (Liv.), nunquam ante alias (Liv.), nunquam alias (Hor.) – niciodată până acum, niciodată. Sæpe alias (Cic.) – adeseori în alte împrejurări. Non alias (Liv.) – în nicio altă vreme. ¶ Fig. În altă parte, în alt loc, într-o altă direcție. Alias fluere cœpisse (Dig.) – a începe să curgă într-o altă direcție. ¶ Fig. Alias accipere aliquid (Dig.) – a înțelege ceva dintr-un alt punct de vedere. ¶ Când... când..., uneori... alteori... Contentius alias, alias summissius (Cic.) – când mai energic, când mai domol. Alias... alias... alias (Plin.) – când... când... când... Alias... plerumque (Cic.), interdum... alias... (Cic.), alias... alias... aliquando (Plin.) – uneori... alteori... Alias aliter (Cic.) – când într-un fel, când într-altul. Alii sunt alias (Cic.) – unii sunt dispuși într-un fel, alții într-altul. Alias aliud (Cic.) – când una, când alta. ¶ Altfel, într-un alt fel. Non alias magis quam (Curt.) – în niciun alt caz mai mult decât. ¶ De altfel, de altminteri. Sicut vir alias doctissimus Cornutus existimat (Macr.) – precum socotește Cornutus, bărbat de altfel foarte învățat.",
     "paradigma": []
   },
-  "1. ălĭātŭs": {
+  "ălĭātŭs¹": {
     "variante": ["alliatus"],
     "indicatii": "din alium, allium; Plaut., Ter.",
     "pos": "adj.",
     "definitie_ro": "Condimentat cu usturoi. ¶ Care se hrănește cu usturoi.",
     "paradigma": ["-a", "-um"]
   },
-  "2. ălĭātŭs": {
+  "ălĭātŭs²": {
     "variante": [],
     "indicatii": "Plaut.",
     "pos": "subst. m.",
@@ -18234,14 +18234,14 @@
     "definitie_ro": "Fată (femeie de moravuri ușoare) care stătea în fața morilor de alac.",
     "paradigma": ["-æ"]
   },
-  "1. ălīcārĭŭs": {
+  "ălīcārĭŭs¹": {
     "variante": ["halicarius"],
     "indicatii": "din alica; Plaut.",
     "pos": "adj.",
     "definitie_ro": "Privitor la alac. Reliquiæ alicariæ (Plaut.) – resturi/pleavă de la morari.",
     "paradigma": ["-a", "-um"]
   },
-  "2. ălīcārĭŭs": {
+  "ălīcārĭŭs²": {
     "variante": [],
     "indicatii": "Lucil., Fest.",
     "pos": "subst. m.",
@@ -18276,14 +18276,14 @@
     "definitie_ro": "Undeva, în vreun loc sau în vreo privință (Cic., Ter.). Alicubi... alicubi... alicubi (Sen.) – când... când... când...",
     "paradigma": []
   },
-  "1. ălĭcŭla": {
+  "ălĭcŭla¹": {
     "variante": [],
     "indicatii": "Mart., Petr., Dig.",
     "pos": "subst. f.",
     "definitie_ro": "Veșmânt de deasupra foarte ușor, mai ales cu mâneci (Mart., Petr.). ¶ Haină de copil (Dig.).",
     "paradigma": ["-æ"]
   },
-  "2. ălĭcŭla": {
+  "ălĭcŭla²": {
     "variante": ["halicula"],
     "indicatii": "dim. din alica; trimitere la alica; Not. Tir.",
     "pos": "subst. f.",
@@ -18381,14 +18381,14 @@
     "definitie_ro": "Ceea ce aparține altuia. Sui et alieni contemptus (Tac., Dial. 29) – disprețul față de sine și față de alții. ¶ Bunul altuia. Alieni appetens (Sall.) – râvnitor la bunul altuia.",
     "paradigma": ["-i"]
   },
-  "1. ălĭēnŭs": {
+  "ălĭēnŭs¹": {
     "variante": [],
     "indicatii": "Cic.",
     "pos": "subst. m.",
     "definitie_ro": "Străin. Potiores propinqui quam alieni (Cic.) – rudele trec înaintea străinilor.",
     "paradigma": ["-i"]
   },
-  "2. ălĭēnŭs": {
+  "ălĭēnŭs²": {
     "variante": [],
     "indicatii": "comp. alienior (Cic.), sup. alienissimus (Cic., Cæs.); se construiește cu gen., dat., abl., ab + abl., ad + ac., inf. sau absol.; Ter., Cic., Cæs., Plin. j., Sall., Plaut., Virg., Quint., Nep., Ov., Liv., Eccl., Firm., Scrib.",
     "pos": "adj.",
@@ -18444,14 +18444,14 @@
     "definitie_ro": "Vezi Elius.",
     "paradigma": ["-ōrum"]
   },
-  "1. ălĭmentārĭŭs": {
+  "ălĭmentārĭŭs¹": {
     "variante": [],
     "indicatii": "din alimentum; Amm., Symm., Dig., Cæl. ap. Cic.",
     "pos": "adj.",
     "definitie_ro": "Alimentar (Amm., Symm., Dig.). Alimentaria lex (Cæl. ap. Cic.) – lege privitoare la distribuirea alimentelor.",
     "paradigma": ["-a", "-um"]
   },
-  "2. ălĭmentārĭŭs": {
+  "ălĭmentārĭŭs²": {
     "variante": [],
     "indicatii": "din alimentum; Dig., Inscr.",
     "pos": "subst. m.",
@@ -18710,14 +18710,14 @@
     "definitie_ro": "Puțin.",
     "paradigma": []
   },
-  "1. ălĭquantŭlum": {
+  "ălĭquantŭlum¹": {
     "variante": [],
     "indicatii": "din aliquantulus; și cu comp.; Plaut., Gell.",
     "pos": "adv.",
     "definitie_ro": "Puțin. Pansa aliquantulum (Plaut.) – cu picioarele puțin lăbărțate. Cu un comp.: Aliquantulum breviora (Gell.) – ceva mai scurte.",
     "paradigma": []
   },
-  "2. ălĭquantŭlum": {
+  "ălĭquantŭlum²": {
     "variante": [],
     "indicatii": "Ter., Aus., Vulg.",
     "pos": "subst. n.",
@@ -18731,14 +18731,14 @@
     "definitie_ro": "Cam mic, în cantitate mică.",
     "paradigma": ["-a", "-um"]
   },
-  "1. ălĭquantŭm": {
+  "ălĭquantŭm¹": {
     "variante": [],
     "indicatii": "Cic., Liv.",
     "pos": "subst. n.",
     "definitie_ro": "O cantitate destul de mare.",
     "paradigma": ["-i"]
   },
-  "2. ălĭquantŭm": {
+  "ălĭquantŭm²": {
     "variante": [],
     "indicatii": "Liv., Plaut.",
     "pos": "adv.",
@@ -18759,14 +18759,14 @@
     "definitie_ro": "Până la o anumită distanță, destul de departe (Mel.). ¶ Până la un anumit grad (Sen.).",
     "paradigma": []
   },
-  "1. ălĭquĭ": {
+  "ălĭquĭ¹": {
     "variante": [],
     "indicatii": "din alius, qui; se construiește și cu ex + abl., gen. sau unus; Cic., Gell.",
     "pos": "adj. nehot.",
     "definitie_ro": "Un (nedeterminat), oricare, primul venit, un oarecare, o oarecare. Dolor aliqui (Cic.) – o durere oarecare. Deus aliqui (Cic.) – vreun zeu. Cu ex și abl.: Aliqui ex vobis (Cic.) – unul dintre voi. Cu gen.: Aliqui vestrum (Gell.) – cineva dintre voi. Cu unus: Sive plura sunt, sive aliquod unum (Cic.) – fie că sunt mai multe, fie că este unul singur, oricare ar fi. Unum aliquod de nefariis istius factis eligam (Cic.) – voi alege la întâmplare una dintre faptele sale nelegiuite.",
     "paradigma": ["ălĭquæ", "ălĭquod"]
   },
-  "2. ălĭquī": {
+  "ălĭquī²": {
     "variante": [],
     "indicatii": "abl. din aliquis; Varr., Plaut.",
     "pos": "adv.",
@@ -18899,14 +18899,14 @@
     "definitie_ro": "Hrană, hrănire.",
     "paradigma": ["-æ"]
   },
-  "1. ălĭtŭs": {
+  "ălĭtŭs¹": {
     "variante": [],
     "indicatii": "*; din alo; Donat.",
     "pos": "subst. m.",
     "definitie_ro": "Hrană, hrănire.",
     "paradigma": ["-ūs"]
   },
-  "2. ălĭtŭs": {
+  "ălĭtŭs²": {
     "variante": [],
     "indicatii": "trimitere la halitus",
     "pos": "subst. m.",
@@ -19123,14 +19123,14 @@
     "definitie_ro": "A atrage prin toate mijloacele cu putință, a ademeni.",
     "paradigma": ["-āvi", "-ātum", "-āre"]
   },
-  "1. allectŏr": {
+  "allectŏr¹": {
     "variante": ["adlector"],
     "indicatii": "din allicio; Col.",
     "pos": "subst. m.",
     "definitie_ro": "Cel care atrage, care ademenește.",
     "paradigma": ["-ōris"]
   },
-  "2. allectŏr": {
+  "allectŏr²": {
     "variante": ["adlector"],
     "indicatii": "*; din allego; Inscr.",
     "pos": "subst. m.",
@@ -19179,14 +19179,14 @@
     "definitie_ro": "Acțiunea de a trimite, însărcinare. Meo allegatu venit (Plaut.) – a venit chemat/trimis de mine.",
     "paradigma": ["-ū"]
   },
-  "1. allēgo": {
+  "allēgo¹": {
     "variante": ["adlego"],
     "indicatii": "Cic., Plaut., Ter., Plin. j., Suet., Ulp.",
     "pos": "vb. tr.",
     "definitie_ro": "A trimite în solie, a delega, a însărcina cu o misiune. Allegare amicos (Cic.) – a trimite prieteni. Fig.: Allegare philosophiam ad aliquem (Cic.) – a se folosi de filosofie ca mijlocitoare pe lângă cineva. ¶ A însărcina cu o treabă, a pune la cale/a așeza la pândă pe cineva (Plaut., Ter.). ¶ A invoca, a expune, a dovedi (prin probe). Allegare exemplum (Plin. j.) – a cita un exemplu. Allegare merita (Suet.) – a scoate în evidență meritele. Allegare se ex servitute in ingenuitatem (Ulp.) – a se elibera din sclavie dovedindu-și drepturile la condiția de om liber.",
     "paradigma": ["-āvi", "-ātum", "-āre"]
   },
-  "2. allēgo": {
+  "allēgo²": {
     "variante": ["adlego"],
     "indicatii": "se construiește cu dat., in + ac., in + abl. sau inter + ac.; Liv., Sen. tr., Inscr.",
     "pos": "vb. tr.",
@@ -19291,28 +19291,28 @@
     "definitie_ro": "A face mai ușor, a ușura.",
     "paradigma": ["-āvi", "-ātum", "-āre"]
   },
-  "1. allĕvo": {
+  "allĕvo¹": {
     "variante": ["adlevo"],
     "indicatii": "Ov., Quint., Curt., Suet., Cic., Tac.",
     "pos": "vb. tr.",
     "definitie_ro": "A ridica, a înălța. Allevare cubito artus (Ov.) – a se ridica într-un cot. Allevare brachium, pollicem, manum (Quint.), oculos (Curt.) – a ridica brațul, degetul mare, mâna, ochii. Allevare faciem alicujus manu (Suet.) – a ridica fața cuiva cu mâna. ¶ A ușura, a îndulci, a potoli, a alina, a sprijini. Allevare onus (Cic.) – a ușura povara. Allevare sollicitudines meas (Cic.) – a-mi potoli neliniștile. Allevare animum a mœrore (Curt.) – a-și alina sufletul de întristare. Pas.: Allevor cum loquor tecum absens (Cic.) – mă simt ușurat când stau de vorbă cu tine de la distanță. Cu ac.: Allevatur animum (Tac.) – se simte ușurat sufletește. Allevatæ noctes (Tac.) – nopțile grele au fost ușurate. Ne allevasse videretur (Tac.) – ca să nu pară că ar fi vrut să-l sprijine. ¶ A micșora, a slăbi. Adversariorum confirmatio allevatur (Cic.) – argumentarea adversarilor este slăbită.",
     "paradigma": ["-āvi", "-ātum", "-āre"]
   },
-  "2. allēvo": {
+  "allēvo²": {
     "variante": ["allævo", "adlēvo", "adlævo"],
     "indicatii": "Col.",
     "pos": "vb. tr.",
     "definitie_ro": "A face neted, a netezi.",
     "paradigma": ["-āre"]
   },
-  "1. allex": {
+  "allex¹": {
     "variante": [],
     "indicatii": "trimitere la allec",
     "pos": "subst. m. și f.",
     "definitie_ro": "Vezi allec.",
     "paradigma": []
   },
-  "2. allex": {
+  "allex²": {
     "variante": ["hallex"],
     "indicatii": "Isid., Plaut.",
     "pos": "subst. m.",
@@ -19977,14 +19977,14 @@
     "definitie_ro": "Al fluviului Alfeios.",
     "paradigma": ["-a", "-um"]
   },
-  "1. alphīta": {
+  "alphīta¹": {
     "variante": [],
     "indicatii": "*; sinonim cu alphita, -orum; Marc.-Emp., Th.-Prisc., Plin.-Val.",
     "pos": "subst. f.",
     "definitie_ro": "Cu același sens ca alphita, -orum (făină de orz).",
     "paradigma": ["-æ"]
   },
-  "2. alphīta": {
+  "alphīta²": {
     "variante": [],
     "indicatii": "*; din gr. ἄλφιτα; It.-Al.",
     "pos": "subst. n. pl.",
@@ -20068,14 +20068,14 @@
     "definitie_ro": "Din Alsium.",
     "paradigma": ["-a", "-um"]
   },
-  "1. alsĭŭs": {
+  "alsĭŭs¹": {
     "variante": [],
     "indicatii": "din algeo; Lucr.",
     "pos": "adj.",
     "definitie_ro": "Friguros, sensibil la frig.",
     "paradigma": ["-a", "-um"]
   },
-  "2. alsĭŭs": {
+  "alsĭŭs²": {
     "variante": [],
     "indicatii": "comp. n. din nefol. alsus; Cic.",
     "pos": "adj. n. comp.",
@@ -20278,28 +20278,28 @@
     "definitie_ro": "A face pe rând, a alterna, a varia. Alternare vices (Ov.) – a alterna, a schimba rolurile. Alternare fidem (Ov.) – când a da, când a retrage încrederea. Alternare cibum (Plin.) – a da hrană când unuia, când altuia (dintre pui). ¶ Intr. A alterna, a merge și a veni, a se schimba (Plin.). ¶ Fig. Alternans aqua (Prop.) – apă al cărei nivel când crește, când scade. Hæc alternanti potior sententia visa est (Virg.) – această hotărâre i s-a părut mai bună în mijlocul șovăielilor sale.",
     "paradigma": ["-āvi", "-ātum", "-āre"]
   },
-  "1. alternus": {
+  "alternus¹": {
     "variante": [],
     "indicatii": "din alter; arh. nom. pl. alternas = alterni (Plaut.); Cæs., Cic., Hor., Liv., Enn., Varr., Virg., Ov., Stat.",
     "pos": "adj.",
     "definitie_ro": "Alternativ, unul după altul, reciproc. Alternis trabibus ac saxis (Cæs.) – întrebuințând alternativ bârne și pietre. Ex duabus orationibus capita alterna recitare (Cic.) – a citi alternativ pasajele contradictorii din două discursuri. Alterna loqui (Hor.) – a dialoga. Alternis diebus (Liv.) – din două în două zile, alternativ. Alterna vice (Enn.), alternis vicibus (Varr.), alternis (Virg.), per alternas vices (Ov.) – pe rând. Alternis versibus (Hor.) – în versuri dialogate. Alterni sermones (Hor.) – dialog. Alternus metus (Liv.) – teamă reciprocă. Alternæ ripæ (Stat.) – maluri opuse. ¶ În limbajul juridic: Lex de alternis consiliis rejiciendis (Cic.) – lege care îngăduia celor două părți să recuze pe rând membrii tribunalului.",
     "paradigma": ["-a", "-um"]
   },
-  "2. alternus": {
+  "alternus²": {
     "variante": [],
     "indicatii": "trimitere la alaternus",
     "pos": "subst. f.",
     "definitie_ro": "Vezi alaternus.",
     "paradigma": ["-i"]
   },
-  "1. altĕro": {
+  "altĕro¹": {
     "variante": [],
     "indicatii": "*; din alter; Cæl.-Aur., Boet.",
     "pos": "vb. tr.",
     "definitie_ro": "A schimba, a altera, a agrava, a înrăutăți.",
     "paradigma": ["-āre"]
   },
-  "2. altĕrō": {
+  "altĕrō²": {
     "variante": [],
     "indicatii": "din alter; Fest.",
     "pos": "adv.",
@@ -20439,14 +20439,14 @@
     "definitie_ro": "Cel care are meseria de a îngrășa păsări de curte.",
     "paradigma": ["-ĭi"]
   },
-  "1. altĭlis": {
+  "altĭlis¹": {
     "variante": [],
     "indicatii": "din alo; Varr., Plin., Tert., Plaut., Macr.",
     "pos": "adj.",
     "definitie_ro": "Îngrășat, gras, mare (Varr., Plin.). Altiles boves (Varr.) – boi grași. Altiles asparagi (Plin.) – sparanghel crescut/îngrășat artificial. Altiles homines (Tert., despre atleți) – oameni foarte grași. ¶ Fig. Dos altilis atque opima (Plaut.) – zestre rotundă și bogată. ¶ Hrănitor, nutritiv (Macr.).",
     "paradigma": ["-e"]
   },
-  "2. altĭlis": {
+  "altĭlis²": {
     "variante": ["altĭlĭa"],
     "indicatii": "subînțeles avis; pl. altĭles, -ĭum, f. și altĭlĭa, -ĭum, n.; Juv., Lucil., Hor., Sen.",
     "pos": "subst. f. (n. pl.)",
@@ -20642,14 +20642,14 @@
     "definitie_ro": "Înălțime. Ædificia in altum edita (Tac.) – clădiri care se înalță până în văzduh. ¶ Regiunile înalte ale cerului. Ex alto (Plin.), ab alto (Virg.) – din înaltul cerului. ¶ Largul mării. In altum provehi (Liv.) – a înainta în largul mării. In alto destitui (Næv.) – a fi părăsit în plină mare. Fig.: Ego in alto vitiorum omnium sum (Sen.) – plutesc pe o mare de vicii. ¶ Adâncime, adânc. Ex alto emergere (Cic.) – a ieși din adâncul apei. Ex alto animi (Liv.) – din adâncul sufletului.",
     "paradigma": ["-i"]
   },
-  "1. altus": {
+  "altus¹": {
     "variante": [],
     "indicatii": "din alo (propriu: „care a crescut”); comp. altior (Cic.), sup. altissimus (Cic.); Liv., Virg., Hor., Cic., Sen., Curt., Tac., Quint., Plin. j., Commod., Catull., Cæs., Apul., Vop.",
     "pos": "part. adj.",
     "definitie_ro": "Înalt, ridicat. Mons altus (Liv.) – munte înalt. Alta Carthago (Virg.) – Cartagina cu ziduri înalte. Altæ urbes (Hor.) – cetăți așezate sus. Columella tribus cubitis non altior (Cic.) – stâlp funerar nu mai înalt de trei coți. Altiorem fieri (Cic.) – a se înălța. Altum incedere (Sen.) – a păși cu fruntea sus. ¶ Fig. Altissima fortuna (Curt.) – cea mai înaltă treaptă a norocului. Altissima cupere (Tac.) – a râvni la o situație înaltă. ¶ Mare, înalt, nobil. Homo alta mente præditus (Cic.) – om înzestrat cu un spirit ales. Nihil altum suspicere (Cic.) – a nu admira nimic măreț. Altiores artes, disciplinæ (Quint.) – studii superioare. Altus Apollo (Virg.) – augustul Apollo. Altus Æneas (Virg.) – Enea cel de obârșie înaltă. Alta oratio (Cic.) – stil elevat, sublim. Altissimæ conditiones (Plin. j.) – cele mai nobile, mai strălucite partide. De aici subst.: Altus și Altissimus (Commod.) – Cel Preaînalt. ¶ Înalt, răsunător (despre sunet). Altiore voce (Catull.) – cu glas destul de puternic. Altissimus sonus (Quint.) – sunet puternic. ¶ Care urcă departe în trecut, străvechi. Altior memoria (Cic.) – timpurile îndepărtate. Aliquid ex alto repetere (Cic.), petere (Virg.) – a relua ceva de departe din trecut. Alto a sanguine (Virg.) – de obârșie străveche. ¶ Adânc, profund. Altum flumen (Cæs.) – fluviu adânc. Altus saltus (Liv.) – pădure adâncă. Fig.: Somnus altus (Liv.), altus sopor (Curt.) – somn adânc. Altum silentium (Virg.) – tăcere adâncă. Alta nox (Sen., Apul.) – noapte adâncă. Altissima eruditio (Quint.) – erudiție profundă. ¶ Ascuns, disimulat, impenetrabil. Ut erat altus (Vop.) – disimulat cum era.",
     "paradigma": ["-a", "-um"]
   },
-  "2. altūs": {
+  "altūs²": {
     "variante": [],
     "indicatii": "*; din alo; atestat la abl. sg. -ū; Macr.",
     "pos": "subst. m.",
@@ -20747,14 +20747,14 @@
     "definitie_ro": "Cel care este hrănit, crescut, elev, discipol. Nemorum alumnus (Stat.) – copil al pădurilor. Alumnus legionum (Tac.) – fiu al legiunilor (crescut în tabere). Alumnus Platonis (Cic.) – discipol al lui Platon. Alumnus fortunæ (Plin.) – favorit al sorții. Alumnus grex (Prud.) – ceată de școlari. Noctis alumna (Sil.) – fiica nopții (Tisifona). ¶ Fig. Alumna Urbis Ostia (Flor.) – Ostia, care este ca o pupilă a Romei. ¶ Cel, cea care hrănește, hrănitor, hrănitoare (Serv., Avien., Mart.-Cap.). Dies alumnus (Mart.) – ziua de naștere.",
     "paradigma": ["-a", "-um"]
   },
-  "1. Aluntīnus": {
+  "Aluntīnus¹": {
     "variante": ["Haluntinus"],
     "indicatii": "Cic., Plin.",
     "pos": "adj.",
     "definitie_ro": "Din Aluntium.",
     "paradigma": ["-a", "-um"]
   },
-  "2. Aluntīnus": {
+  "Aluntīnus²": {
     "variante": [],
     "indicatii": "Cic.",
     "pos": "subst. m.",
@@ -22637,14 +22637,14 @@
     "definitie_ro": "Prieten apropiat, prieten devotat.",
     "paradigma": ["-i"]
   },
-  "1. ămīcŭs": {
+  "ămīcŭs¹": {
     "variante": ["amecus", "ameca"],
     "indicatii": "arh. amecus, ameca; dat. și abl. pl. amiceis / ameiceis (Inscr.), dat. pl. amicibus (Orell. Inscr. 4681), gen. pl. amicum (Ter.); comp. amicior (Cic., Liv.), sup. amicissimus (Cic.); se construiește și cu dat.; Cæs., Virg., Cic., Hor., Sen., Ov.",
     "pos": "adj.",
     "definitie_ro": "Prieten, afectuos, binevoitor, favorabil, prielnic, plăcut. Amicæ civitates (Cæs.) – cetăți prietene. Amicus vultus (Virg.) – chip prietenos, de prieten. Cu dat.: Tribuni plebis sunt nobis amici (Cic.) – tribunii plebei ne sunt prieteni. Amicum esse sibi (Hor.) – a se iubi pe sine. Esse amicum rebus suis (Sen.) – a fi mulțumit de situația sa. Ventus amicus (Ov.) – vânt prielnic. Amica dicta (Virg.) – vorbe plăcute. Amicum est mihi (cu prop. inf.) (Hor.) – îmi este plăcut, îmi place. Secundum te nihil est mihi amicius solitudine (Cic.) – după tine, nimic nu-mi este mai drag decât singurătatea.",
     "paradigma": ["-a", "-um"]
   },
-  "2. ămīcŭs": {
+  "ămīcŭs²": {
     "variante": [],
     "indicatii": "Ter., Cic., Sall., Vell., Ov., Hor., Juv., Curt., Suet.",
     "pos": "subst. m.",
@@ -24793,14 +24793,14 @@
     "definitie_ro": "Domeniul lui Cicero din vecinătatea orașului Anagnia.",
     "paradigma": ["-i"]
   },
-  "1. Anagnīnus": {
+  "Anagnīnus¹": {
     "variante": [],
     "indicatii": "Cic., Liv.",
     "pos": "subst. m.",
     "definitie_ro": "Locuitor din Anagnia (Cic.). La pl.: Anagnini, -orum, m. (Cic., Liv.) – locuitorii din Anagnia.",
     "paradigma": ["-i"]
   },
-  "2. Anagnīnus": {
+  "Anagnīnus²": {
     "variante": [],
     "indicatii": "Cic., Liv.",
     "pos": "adj.",
@@ -24877,14 +24877,14 @@
     "definitie_ro": "Anaitis, divinitate armenească.",
     "paradigma": ["-ĭdis"]
   },
-  "1. ănălecta": {
+  "ănălecta¹": {
     "variante": [],
     "indicatii": "Hor., Mart.",
     "pos": "subst. m.",
     "definitie_ro": "Sclav care strânge resturile de la masă.",
     "paradigma": ["-æ"]
   },
-  "2. ănălecta": {
+  "ănălecta²": {
     "variante": [],
     "indicatii": "Sen.",
     "pos": "subst. n. pl.",
@@ -24947,14 +24947,14 @@
     "definitie_ro": "Care are proporții egale, analog.",
     "paradigma": ["-ŏn"]
   },
-  "1. ănălȳtĭcē": {
+  "ănălȳtĭcē¹": {
     "variante": [],
     "indicatii": "*; din gr. ἀναλυτική; Boet.",
     "pos": "subst. f.",
     "definitie_ro": "Analiză, analitică (termen de logică).",
     "paradigma": ["-ēs"]
   },
-  "2. ănălȳtĭcē": {
+  "ănălȳtĭcē²": {
     "variante": [],
     "indicatii": "*; din analyticus; Boet.",
     "pos": "adv.",
@@ -25024,14 +25024,14 @@
     "definitie_ro": "Vers anapestic (Gell.). ¶ Tiradă în versuri anapestice (Cic.).",
     "paradigma": ["-i"]
   },
-  "1. ănăpæstŭs": {
+  "ănăpæstŭs¹": {
     "variante": [],
     "indicatii": "din gr. ἀνάπαιστος; Cic., Val.-Max., Amm.",
     "pos": "adj.",
     "definitie_ro": "Căruia i se bate măsura invers, anapestic.",
     "paradigma": ["-a", "-um"]
   },
-  "2. ănăpæstŭs": {
+  "ănăpæstŭs²": {
     "variante": [],
     "indicatii": "Quint., Diom., Cic.",
     "pos": "subst. m.",
@@ -25045,14 +25045,14 @@
     "definitie_ro": "Tânăra în repaus, tablou de Aristide din Teba (înfățișând-o pe Byblis adormită).",
     "paradigma": ["-ēs"]
   },
-  "1. Ănăpauŏmĕnŏs": {
+  "Ănăpauŏmĕnŏs¹": {
     "variante": [],
     "indicatii": "din gr. ἀναπαυόμενος; Plin.",
     "pos": "subst. m.",
     "definitie_ro": "Omul în repaus, tablou de Protogenes (un satir rezemat de un copac, cu un flaut în mână).",
     "paradigma": ["-i"]
   },
-  "2. Ănăpauŏmĕnŏs": {
+  "Ănăpauŏmĕnŏs²": {
     "variante": [],
     "indicatii": "Plin.",
     "pos": "subst. m.",
@@ -25150,14 +25150,14 @@
     "definitie_ro": "Anas, fluviu din Hispania (azi Guadiana).",
     "paradigma": ["-æ"]
   },
-  "1. ănăs": {
+  "ănăs¹": {
     "variante": ["anites"],
     "indicatii": "gen. pl. de obicei anatum, uneori anatium (Varr.); forme secundare de nom. și gen. pl. anites, anitum (Plaut., Cic.); Varr., Cic., Ov., Scrib.",
     "pos": "subst. m. și f.",
     "definitie_ro": "Rață, rățoi.",
     "paradigma": ["-ătis"]
   },
-  "2. ănăs": {
+  "ănăs²": {
     "variante": [],
     "indicatii": "Fest., Gloss.",
     "pos": "subst. f.",
@@ -25220,14 +25220,14 @@
     "definitie_ro": "Privitor la rațe.",
     "paradigma": ["-a", "-um"]
   },
-  "1. ănăthēma": {
+  "ănăthēma¹": {
     "variante": [],
     "indicatii": "din gr. ἀνάθημα; Prud.",
     "pos": "subst. n.",
     "definitie_ro": "Ofrandă votivă, ex-voto.",
     "paradigma": ["-ătis"]
   },
-  "2. ănăthēma": {
+  "ănăthēma²": {
     "variante": [],
     "indicatii": "din gr. ἀνάθεμα; formă secundară anathema, -æ (Eccl.); Eccl.",
     "pos": "subst. n.",
@@ -25346,14 +25346,14 @@
     "definitie_ro": "Anatomie.",
     "paradigma": ["-æ"]
   },
-  "1. ănătŏmĭca": {
+  "ănătŏmĭca¹": {
     "variante": [],
     "indicatii": "*; subînțeles ars; Macr.",
     "pos": "subst. f.",
     "definitie_ro": "Anatomie (știința/arta anatomiei).",
     "paradigma": ["-æ"]
   },
-  "2. ănătŏmĭca": {
+  "ănătŏmĭca²": {
     "variante": [],
     "indicatii": "*; Cæl.-Aur.",
     "pos": "subst. n. pl.",
@@ -25752,14 +25752,14 @@
     "definitie_ro": "Cot (Fortun.). ¶ Braț al unui compas (Vitr.). ¶ Consolă (în formă de S) care susține o cornișă (Vitr., Aug.). ¶ Pârghie/braț cotit al orgii hidraulice (Vitr.). ¶ Cârlig, scoabă îndoită pentru fixarea elementelor unei construcții (Vitr.). ¶ Furcă (pentru agățat plasele de vânătoare) (Grat.). ¶ Braț de scaun (Cæl.-Aur.). ¶ Vas cotit (folosit în taverne) (Dig.).",
     "paradigma": ["-ōnis"]
   },
-  "1. Ancōn": {
+  "Ancōn¹": {
     "variante": [],
     "indicatii": "din gr. Λευκοσύρων Ἀγκών; Val.-Fl.",
     "pos": "subst. f.",
     "definitie_ro": "Ancon, port și oraș din Pont.",
     "paradigma": ["-ōnis"]
   },
-  "2. Ancōn": {
+  "Ancōn²": {
     "variante": ["Ancōna"],
     "indicatii": "din gr. Ἀγκών; Cic., Cæs., Plin.",
     "pos": "subst. f.",
@@ -26011,14 +26011,14 @@
     "definitie_ro": "Anderitum, oraș din Aquitania.",
     "paradigma": ["-i"]
   },
-  "1. Andes": {
+  "Andes¹": {
     "variante": [],
     "indicatii": "trimitere la Andecavi; Cæs.",
     "pos": "subst. m. pl.",
     "definitie_ro": "Vezi Andecavi.",
     "paradigma": ["-ium"]
   },
-  "2. Andes": {
+  "Andes²": {
     "variante": [],
     "indicatii": "Donat., Prob.",
     "pos": "subst. f. pl.",
@@ -26095,14 +26095,14 @@
     "definitie_ro": "Vezi andrachle.",
     "paradigma": []
   },
-  "1. Andrĭa": {
+  "Andrĭa¹": {
     "variante": [],
     "indicatii": "Ter.",
     "pos": "subst. f.",
     "definitie_ro": "Fata din Andros (comedie a lui Terențiu).",
     "paradigma": ["-æ"]
   },
-  "2. Andria": {
+  "Andria²": {
     "variante": [],
     "indicatii": "Plin.",
     "pos": "subst. f.",
@@ -26116,14 +26116,14 @@
     "definitie_ro": "Andriaca, oraș din Licia.",
     "paradigma": ["-æ"]
   },
-  "1. Andrĭcus": {
+  "Andrĭcus¹": {
     "variante": [],
     "indicatii": "Cic.",
     "pos": "subst. m.",
     "definitie_ro": "Andricus, sclav al lui Cicero.",
     "paradigma": ["-i"]
   },
-  "2. Andrĭcus": {
+  "Andrĭcus²": {
     "variante": [],
     "indicatii": "Plin.",
     "pos": "subst. m.",
@@ -26459,14 +26459,14 @@
     "definitie_ro": "Întortocheat, sinuos.",
     "paradigma": ["-a", "-um"]
   },
-  "1. anfractus": {
+  "anfractus¹": {
     "variante": [],
     "indicatii": "*; Amm.",
     "pos": "adj.",
     "definitie_ro": "Întortocheat, sinuos.",
     "paradigma": ["-a", "-um"]
   },
-  "2. anfractus": {
+  "anfractus²": {
     "variante": [],
     "indicatii": "din an, frango; Liv., Virg., Plin., Cic., Quint.",
     "pos": "subst. m.",
@@ -26802,14 +26802,14 @@
     "definitie_ro": "Unghiuri, colțuri.",
     "paradigma": ["-ium"]
   },
-  "1. angūlāris": {
+  "angūlāris¹": {
     "variante": [],
     "indicatii": "din angulus; Cato, Vitr., Boet.",
     "pos": "adj.",
     "definitie_ro": "Care are unghiuri, colțuros, unghiular.",
     "paradigma": ["-e"]
   },
-  "2. angūlāris": {
+  "angūlāris²": {
     "variante": [],
     "indicatii": "*; Apic.",
     "pos": "subst. m.",
@@ -27089,14 +27089,14 @@
     "definitie_ro": "Al râului Anio. Aniensis tribus (Cic.) – tribul Aniensis (în teritoriul Tiburului, străbătut de Anio).",
     "paradigma": ["-e"]
   },
-  "1. Ănĭēnus": {
+  "Ănĭēnus¹": {
     "variante": [],
     "indicatii": "Cato, Virg.",
     "pos": "adj.",
     "definitie_ro": "Al râului Anio, privitor la Anio.",
     "paradigma": ["-a", "-um"]
   },
-  "2. Ănĭēnus": {
+  "Ănĭēnus²": {
     "variante": [],
     "indicatii": "Prop.",
     "pos": "subst. m.",
@@ -27208,14 +27208,14 @@
     "definitie_ro": "Ființă însuflețită, vietate. Animalia inanimaque (Liv.) – ființele însuflețite și lucrurile neînsuflețite. ¶ Animal, dobitoc. Fig.: Funestum illud animal (Cic.) – acel animal funest, acel monstru (despre Clodius).",
     "paradigma": ["-ālis"]
   },
-  "1. ănĭmālis": {
+  "ănĭmālis¹": {
     "variante": [],
     "indicatii": "din anima; Cic., Vitr., Plin., Serv., Macr., Arn., Tert., Hier., Vulg., Rufin.",
     "pos": "adj.",
     "definitie_ro": "De aer, aerian. Animalis natura (Cic.) – substanță aeriană. ¶ Care dă viață. Animalis spiritus (Vitr., Plin.) – suflu vital. Animalis intelligentia (Cic.) – inteligență dătătoare de viață. ¶ Viu, însuflețit. Animale exemplum (Cic.) – model viu. Dii animales (Serv.) – zei care fuseseră mai înainte oameni. Hostia animalis (Macr., Arn.) – victimă din care se oferă numai viața sau sufletul. ¶ În limbajul ecleziastic (traducere a gr. ψυχικός): privitor la suflet, sufletesc (Tert., Hier., Vulg., Rufin.).",
     "paradigma": ["-e"]
   },
-  "2. ănĭmālis": {
+  "ănĭmālis²": {
     "variante": [],
     "indicatii": "*; Apul.",
     "pos": "subst. f.",
@@ -27236,14 +27236,14 @@
     "definitie_ro": "Ca animalele, în chip animalic.",
     "paradigma": []
   },
-  "1. ănĭmans": {
+  "ănĭmans¹": {
     "variante": [],
     "indicatii": "din animo; Cic., Col.",
     "pos": "part. adj.",
     "definitie_ro": "Care însuflețește; care este însuflețit.",
     "paradigma": ["-antis"]
   },
-  "2. ănĭmans": {
+  "ănĭmans²": {
     "variante": [],
     "indicatii": "Cic., Lucr.",
     "pos": "subst. m., f. și n.",
@@ -27271,14 +27271,14 @@
     "definitie_ro": "Cea care însuflețește.",
     "paradigma": ["-īcis"]
   },
-  "1. ănĭmātŭs": {
+  "ănĭmātŭs¹": {
     "variante": [],
     "indicatii": "din animo; se construiește și cu erga + ac. sau in + ac.; Varr., Sen., Plin., Nep., Gell., Plaut., Cic., Suet., Liv.",
     "pos": "part. adj.",
     "definitie_ro": "Care are suflare/respirație. Optume animati erant (Varr.) – aveau o respirație bună. ¶ Însuflețit, viu. Corpora omnia aut animata aut inanima (Sen.) – toate corpurile sunt fie însuflețite, fie neînsuflețite. Animatum spartum (Plin.) – pipirig încă verde/proaspăt. ¶ Dispus (într-un fel sau altul). Animatus bene (Nep.) – bine dispus. Animatus male (Gell.) – rău dispus. Cu erga și ac.: Animatus erga aliquem (Plaut., Cic., Suet.) – dispus față de cineva. Același sens cu in și ac. (Cic., Liv.). Pompejus melius animatus quam paratus (Cic.) – Pompei, mai bine intenționat decât pregătit. ¶ Însuflețit, hotărât, plin de curaj. Animatus probe (Plaut.) – plin de curaj. Animatus infirme (Cic.) – slab hotărât, șovăielnic.",
     "paradigma": ["-a", "-um"]
   },
-  "2. ănĭmātŭs": {
+  "ănĭmātŭs²": {
     "variante": [],
     "indicatii": "din animo; Plin.",
     "pos": "subst. m.",
@@ -27418,14 +27418,14 @@
     "definitie_ro": "Aniversarea urcării pe tron a împăratului.",
     "paradigma": ["-ium"]
   },
-  "1. annālis": {
+  "annālis¹": {
     "variante": [],
     "indicatii": "Cic., Cass.-Fel., Cæl.-Aur., Varr., Liv.",
     "pos": "adj.",
     "definitie_ro": "Privitor la an, anual. Annalis lex (Cic.) – lege anuală (lege care stabilea vârsta legală de la care se putea candida la fiecare magistratură). Annalia tempora (Cass.-Fel., Cæl.-Aur.) – anotimpurile. ¶ Care durează un an. Annalis solis cursus (Varr.) – cursul anual al soarelui. ¶ Care are loc în fiecare an. Annalis clavus (Liv.) – cuiul anual (bătut în fiecare an la 13 septembrie de către cel dintâi magistrat al Republicii în peretele templului Minervei de pe Capitoliu).",
     "paradigma": ["-e"]
   },
-  "2. annālis": {
+  "annālis²": {
     "variante": ["annales"],
     "indicatii": "subînțeles liber / libri; mai obișnuit la pl. annales, -ium; Cic., Liv., Jorn.",
     "pos": "subst. m.",
@@ -27516,14 +27516,14 @@
     "definitie_ro": "Urmași ai familiei Annia.",
     "paradigma": ["-ārum"]
   },
-  "1. Anniānus": {
+  "Anniānus¹": {
     "variante": [],
     "indicatii": "Cic.",
     "pos": "adj.",
     "definitie_ro": "Privitor la un Annius sau la o Annia.",
     "paradigma": ["-a", "-um"]
   },
-  "2. Anniānus": {
+  "Anniānus²": {
     "variante": [],
     "indicatii": "Gell.",
     "pos": "subst. m.",
@@ -27649,14 +27649,14 @@
     "definitie_ro": "Vezi annisus.",
     "paradigma": []
   },
-  "1. anno": {
+  "anno¹": {
     "variante": ["adno"],
     "indicatii": "Cæs., Virg., Tac., Gell., Cic.",
     "pos": "vb. intr. și tr.",
     "definitie_ro": "A înota spre sau pe lângă. Annare naves (Cæs.) – a înota spre corăbii. Annare terris (Virg.) – a înota spre țărm. Pedites annantes equis (Tac.) – pedestrași care înoată alături de cai. Annare ad litus (Gell.) – a se apropia înotând de țărm. ¶ A sosi pe apă (despre mărfuri) (Cic.).",
     "paradigma": ["-āvi", "-ātum", "-āre"]
   },
-  "2. anno": {
+  "anno²": {
     "variante": [],
     "indicatii": "din annus; Macr.",
     "pos": "vb. intr.",
@@ -27712,14 +27712,14 @@
     "definitie_ro": "Recolta anului, proviziile pe un an. Annona vini (Col.) – recolta de vin. De aici: provizii (mai ales de grâne), produse alimentare. Provincia annonæ fecunda (Suet.) – provincie roditoare în grâne. ¶ Prețul produselor alimentare, de unde belșug și ieftinătate, sau lipsă și scumpete. Annonæ vilitas (Cic.) – mare ieftinătate a produselor. Annonæ caritas – scumpete, lipsă de produse alimentare. Annonam queri (Liv.) – a se plânge de scumpete/lipsă de alimente. Allevare annonam (Inscr.) – a ușura lipsa de alimente. ¶ În limbajul militar: provizii de hrană, rație. Annona decem et septem dierum (Amm.) – rație pentru șaptesprezece zile. Annonas accipere (Lampr.) – a primi rația militară de pâine. ¶ Prețul grâului și al produselor alimentare (pe piață). Annona salaria (Liv.) – prețul sării. Annona macelli (Suet.) – prețul mărfurilor de consum. Annona vetus (Liv.) – vechiul preț al grâului. Annonam excandefacere, incendere (Varr.), flagellare (Plin.) – a face să crească prețul produselor alimentare. Annonam levare, laxare (Liv.) – a face să scadă prețul produselor alimentare. Annona laxat (Liv.) – prețul grâului scade. Annona convalescit (Suet.) – prețul grâului se menține/crește. ¶ Fig. Vilis amicorum annona (Hor.) – prietenii nu costă scump. Hac annona (Plaut.) – la prețul de azi al grâului (fam.).",
     "paradigma": ["-æ"]
   },
-  "1. annōnārĭŭs": {
+  "annōnārĭŭs¹": {
     "variante": [],
     "indicatii": "din annona; Vitr., Arn., Ascon., Cod.-Theod.",
     "pos": "adj.",
     "definitie_ro": "Care privește alimentele/proviziile. Annonariæ species (Vitr.) – felurite soiuri de provizii. Annonaria caritas (Arn.) – scumpetea alimentelor. Annonaria lex (Ascon.) – lege privitoare la distribuirea alimentelor. Annonaria regio (Cod.-Theod.) – Italia de Nord, care asigura întreținerea curții imperiale în Imperiul Târziu.",
     "paradigma": ["-a", "-um"]
   },
-  "2. annōnārĭŭs": {
+  "annōnārĭŭs²": {
     "variante": [],
     "indicatii": "*; Cod.-Theod.",
     "pos": "subst. m.",
@@ -28034,14 +28034,14 @@
     "definitie_ro": "Nenumit, de nerostit (despre unul dintre eonii lui Valentin).",
     "paradigma": ["-ŏn"]
   },
-  "1. ănōny̆mŏs": {
+  "ănōny̆mŏs¹": {
     "variante": ["anonymus"],
     "indicatii": "*; din gr. ἀνώνυμος; Cassiod.",
     "pos": "adj.",
     "definitie_ro": "Anonim, fără nume.",
     "paradigma": ["-ŏn"]
   },
-  "2. ănōny̆mŏs": {
+  "ănōny̆mŏs²": {
     "variante": [],
     "indicatii": "Plin.",
     "pos": "subst. f.",
@@ -28272,14 +28272,14 @@
     "definitie_ro": "Antariani, popor din Sciția.",
     "paradigma": ["-ōrum"]
   },
-  "1. antārĭŭs": {
+  "antārĭŭs¹": {
     "variante": [],
     "indicatii": "*; din gr. ἀνταίρω; Vitr.",
     "pos": "adj.",
     "definitie_ro": "Care servește la ridicare. Antarii funes (Vitr.) – odgoane pentru ridicarea unei schele/macarale.",
     "paradigma": ["-a", "-um"]
   },
-  "2. antārĭŭs": {
+  "antārĭŭs²": {
     "variante": [],
     "indicatii": "*; din ante; Fest., Serv.",
     "pos": "adj.",
@@ -29714,14 +29714,14 @@
     "definitie_ro": "Antipatros, om de încredere al lui Filip și al lui Alexandru cel Mare, regent/rege al Macedoniei (Cic., Just.). ¶ Antipatros, ginerele lui Lisimah (Just.). ¶ Numele mai multor filosofi (Varr., Cic.).",
     "paradigma": ["-tri"]
   },
-  "1. antĭpăthēs": {
+  "antĭpăthēs¹": {
     "variante": [],
     "indicatii": "din gr. ἀντιπαθής; Plin.",
     "pos": "subst. f.",
     "definitie_ro": "Piatră prețioasă / coral negru (în sursă: gomă neagră).",
     "paradigma": ["-is"]
   },
-  "2. antĭpăthēs": {
+  "antĭpăthēs²": {
     "variante": [],
     "indicatii": "din gr. ἀντιπαθές; Apul.",
     "pos": "subst. n.",
@@ -29847,14 +29847,14 @@
     "definitie_ro": "Antichitate, timpuri vechi.",
     "paradigma": ["-ōrum"]
   },
-  "1. antīquārĭŭs": {
+  "antīquārĭŭs¹": {
     "variante": [],
     "indicatii": "din antiquus; Hier.",
     "pos": "adj.",
     "definitie_ro": "Privitor la antichitate. Antiquaria ars (Hier.) – arta de a citi și a copia manuscrisele vechi.",
     "paradigma": ["-a", "-um"]
   },
-  "2. antīquārĭŭs": {
+  "antīquārĭŭs²": {
     "variante": ["antīquārĭa"],
     "indicatii": "Tac., Suet., Juv., Cod.-Theod.",
     "pos": "subst. m. și f.",
@@ -30085,14 +30085,14 @@
     "definitie_ro": "Argument care poate fi întors împotriva adversarului.",
     "paradigma": ["-ontos"]
   },
-  "1. antīstrŏphē": {
+  "antīstrŏphē¹": {
     "variante": ["antīstrŏpha"],
     "indicatii": "din gr. ἀντιστροφή; Macr., Gramm.",
     "pos": "subst. f.",
     "definitie_ro": "Antistrofă, în imnuri și în părțile lirice ale dramelor.",
     "paradigma": ["-ēs", "-æ"]
   },
-  "2. antīstrŏphē": {
+  "antīstrŏphē²": {
     "variante": [],
     "indicatii": "*; din gr. ἀντιστρόφως; Schol. Juv.",
     "pos": "adv.",
@@ -30141,14 +30141,14 @@
     "definitie_ro": "Antium, oraș din Latium, loc de ședere preferat al romanilor bogați.",
     "paradigma": ["-ĭi"]
   },
-  "1. Antĭus": {
+  "Antĭus¹": {
     "variante": [],
     "indicatii": "Gell.",
     "pos": "adj.",
     "definitie_ro": "Care provine de la un Antius, al lui Antius.",
     "paradigma": ["-a", "-um"]
   },
-  "2. Antĭus": {
+  "Antĭus²": {
     "variante": [],
     "indicatii": "Gell.",
     "pos": "subst. m.",
@@ -30190,14 +30190,14 @@
     "definitie_ro": "A deveni asemenea lui Antonius.",
     "paradigma": ["-ĕre"]
   },
-  "1. Antōnĭa": {
+  "Antōnĭa¹": {
     "variante": [],
     "indicatii": "subînțeles turris; Tac.",
     "pos": "subst. f.",
     "definitie_ro": "Turnul Antonia (fortăreață din Ierusalim).",
     "paradigma": ["-æ"]
   },
-  "2. Antōnĭa": {
+  "Antōnĭa²": {
     "variante": [],
     "indicatii": "Plin., Tac.",
     "pos": "subst. f.",
@@ -30232,14 +30232,14 @@
     "definitie_ro": "Antoniniada, povestirea faptelor lui Antoninus.",
     "paradigma": ["-ădos"]
   },
-  "1. Antōnīnus": {
+  "Antōnīnus¹": {
     "variante": [],
     "indicatii": "Lampr.",
     "pos": "adj.",
     "definitie_ro": "Al lui Antoninus.",
     "paradigma": ["-a", "-um"]
   },
-  "2. Antōnīnus": {
+  "Antōnīnus²": {
     "variante": [],
     "indicatii": "Eutr., Aur.-Vict.",
     "pos": "subst. m.",
@@ -30253,14 +30253,14 @@
     "definitie_ro": "Locuitorii din Antoniopolis, oraș din Lidia.",
     "paradigma": ["-ārum"]
   },
-  "1. Antōnĭŭs": {
+  "Antōnĭŭs¹": {
     "variante": [],
     "indicatii": "Cic., Vell.",
     "pos": "subst. m.",
     "definitie_ro": "Antonius, numele mai multor romani, printre care oratorul și triumvirul.",
     "paradigma": ["-ĭi"]
   },
-  "2. Antōnĭŭs": {
+  "Antōnĭŭs²": {
     "variante": [],
     "indicatii": "Cic.",
     "pos": "adj.",
@@ -30372,14 +30372,14 @@
     "definitie_ro": "Dar constând într-un inel.",
     "paradigma": ["-ĭi"]
   },
-  "1. ănŭlārĭŭs": {
+  "ănŭlārĭŭs¹": {
     "variante": [],
     "indicatii": "din anulus; Vitr., Suet.",
     "pos": "adj.",
     "definitie_ro": "Privitor la inel (Vitr., Suet.). Scalæ anulares (Suet.) – Treptele Inelarilor, loc din Roma, în cartierul al VIII-lea.",
     "paradigma": ["-a", "-um"]
   },
-  "2. ănŭlārĭŭs": {
+  "ănŭlārĭŭs²": {
     "variante": [],
     "indicatii": "Cic., Inscr.",
     "pos": "subst. m.",
@@ -30414,14 +30414,14 @@
     "definitie_ro": "Inel, verighetă, inel cu pecete, pecete, sigiliu. Anulum induere (Cic.) – a-și pune un inel. Anulum detrahere (Cic.) – a scoate un inel. Anulo obsignare tabulas (Plaut., Curt.) – a pecetlui un testament. Despre cavaleri: Anulus equestris (Hor.) – inel de cavaler. Anulo aureo donari (Suet.) – a primi inelul de cavaler, inelul de aur. Jus anulorum (Suet.) – rangul de cavaler roman. Anulum de digito suum tibi tradidit (Cic.) – și-a scos inelul din deget ca să ți-l dea (a renunțat la toate drepturile de familie). ¶ Orice fel de inel/cerc. Anulus velaris (Plin.) – inel de perdea. Catenæ anuli (Mart., Plin.) – zale ale unui lanț. Garrulus anulus (Mart.) – cercul zornăitor (jucărie de copii). Anulus comarum (Mart.) – buclă de păr. Anulus columnæ (Vitr.) – ineluș, ornament circular la capitelurile coloanelor dorice.",
     "paradigma": ["-i"]
   },
-  "1. ănus": {
+  "ănus¹": {
     "variante": ["annus"],
     "indicatii": "Plaut., Cels., Scrib.",
     "pos": "subst. m.",
     "definitie_ro": "Inel (Plaut.). ¶ Anus, șezut (Cels., Scrib.).",
     "paradigma": ["-i"]
   },
-  "2. ănŭs": {
+  "ănŭs²": {
     "variante": [],
     "indicatii": "Lucil., Plaut., Varr., Cic., Plin., Virg., Ov., Cat., Mart.",
     "pos": "subst. f. și adj.",
@@ -30610,14 +30610,14 @@
     "definitie_ro": "Aonia, nume mitic al vechii Beoții.",
     "paradigma": ["-æ"]
   },
-  "1. Ăŏnīdēs": {
+  "Ăŏnīdēs¹": {
     "variante": [],
     "indicatii": "Stat.",
     "pos": "subst. m.",
     "definitie_ro": "Un aonid (beoțian) (despre tebanul Eteocle). La pl.: Aonizii (tebanii).",
     "paradigma": ["-æ"]
   },
-  "2. Ăŏnīdēs": {
+  "Ăŏnīdēs²": {
     "variante": [],
     "indicatii": "Ov., Juv.",
     "pos": "subst. f. pl.",
@@ -31408,14 +31408,14 @@
     "definitie_ro": "Oaie care nu are lână pe burtă.",
     "paradigma": ["-æ"]
   },
-  "1. ăpīcātŭs": {
+  "ăpīcātŭs¹": {
     "variante": [],
     "indicatii": "din apex; Cic.",
     "pos": "adj.",
     "definitie_ro": "Împodobit cu boneta preoțească (apex).",
     "paradigma": ["-a", "-um"]
   },
-  "2. ăpīcātŭs": {
+  "ăpīcātŭs²": {
     "variante": [],
     "indicatii": "*; din apex; Ov.",
     "pos": "adj.",
@@ -31877,14 +31877,14 @@
     "definitie_ro": "Plantă numită de obicei hyoscyamus (măselariță) (Plin., Scrib.). ¶ Specie de Solanum (Apul. Herb.).",
     "paradigma": ["-is"]
   },
-  "1. Ăpollīnāris": {
+  "Ăpollīnāris¹": {
     "variante": [],
     "indicatii": "Hor., Cic.",
     "pos": "adj.",
     "definitie_ro": "Privitor la Apollo, închinat lui Apollo, apolinar (Hor.). Apollinares ludi (Cic.) – jocurile închinate lui Apollo (sărbători anuale celebrate în cinstea lui Apollo la 5 iulie).",
     "paradigma": ["-e"]
   },
-  "2. Ăpollīnāris": {
+  "Ăpollīnāris²": {
     "variante": [],
     "indicatii": "abl. -e; Mart.",
     "pos": "subst. m.",
@@ -32094,14 +32094,14 @@
     "definitie_ro": "Apofonemă, figură de retorică prin care se răspunde unei obiecții presupuse.",
     "paradigma": ["-ătis"]
   },
-  "1. ăpŏphŏrēta": {
+  "ăpŏphŏrēta¹": {
     "variante": [],
     "indicatii": "*; din gr. ἀποφόρητα; Mart., Suet., Ambr., Symm.",
     "pos": "subst. n. pl.",
     "definitie_ro": "Daruri făcute de o gazdă oaspeților săi (pentru a fi luate acasă) (Mart., Suet., Ambr.). ¶ Daruri oferite împăratului de către candidați (Symm.).",
     "paradigma": ["-ōrum"]
   },
-  "2. ăpŏphŏrēta": {
+  "ăpŏphŏrēta²": {
     "variante": [],
     "indicatii": "*; din gr. ἀποφόρητος; Isid.",
     "pos": "subst. f.",
@@ -32507,14 +32507,14 @@
     "definitie_ro": "Cea care pregătește, care servește.",
     "paradigma": ["-īcis"]
   },
-  "1. appărātŭs": {
+  "appărātŭs¹": {
     "variante": [],
     "indicatii": "din apparo; cu comp. și sup.; Cic., Cornif.",
     "pos": "part. adj.",
     "definitie_ro": "Pregătit, înzestrat, prevăzut (despre persoane); înzestrat cu de toate, măreț, somptuos (despre lucruri). Domus apparatior (Cic.) – casă mai bine rânduita/înzestrată. Ludi apparatissimi (Cic.) – jocuri pline de fast. ¶ Despre stil: căutat, elaborat (Cornif.).",
     "paradigma": ["-a", "-um"]
   },
-  "2. appărātŭs": {
+  "appărātŭs²": {
     "variante": [],
     "indicatii": "din apparo; Sen., Liv., Nep., Plin., Cic.",
     "pos": "subst. m.",
@@ -32633,14 +32633,14 @@
     "definitie_ro": "A numi de obicei, a obișnui să numească.",
     "paradigma": ["-āvi", "-āre"]
   },
-  "1. appello": {
+  "appello¹": {
     "variante": ["adpello"],
     "indicatii": "din ad, pello (a adresa cuvântul); arh. appellassis = appellaveris (Ter.); Plaut., Cæs., Sall., Cic., Nep., Liv., Plin. j., Ter., Gell., Plin., Dig., Quint., Sen., Juv.",
     "pos": "vb. tr.",
     "definitie_ro": "A adresa cuvântul, a se adresa cuiva. Num te appello? (Plaut.) – oare ție mă adresez? Ab Æduis appellatus (Cæs.) – abordat de hedui. Appellare milites benigne (Sall.) – a se adresa soldaților cu bunăvoință. Appellare legatos superbius (Cæs.) – a le vorbi solilor cu trufie. Appellare aliquem nomine sau nominatim (Cæs.) – a chema pe cineva pe nume. ¶ Fig. Appellare aliquem (Cic.) – a face o propunere cuiva. Appellare aliquem ut... (Nep., Liv.) – a îndemna pe cineva să... ¶ A invoca, a implora. Appellare deos (Plin. j.) – a invoca zeii. ¶ A desemna, a numi, a cita. Appellare aliquem patrem, parentem (Ter., Liv.) – a numi pe cineva tată, părinte. Appellare aliquem regem (Cic.) – a da cuiva titlul de rege. Appellare lictorem a ligando (Gell.) – a deriva numele de lictor de la verbul ligare. Appellare auctores (Plin.) – a cita autorii. Appellare aliquem nutu (Cic.) – a desemna pe cineva printr-un semn. ¶ A face apel, a chema în judecată. Appellare prætorem (Cic.) – a face apel la pretor. Appellare a prætore tribunos (Cic.) – a face apel de la pretor la tribuni. Prætor appellatur (Cic.) – se face apel la pretor. Appellare a sau ex sententia (Dig.) – a face apel împotriva unei sentințe. ¶ A soma, a chema la plată. Appellare aliquem de pecunia (Cic.), pecunia (Quint.) – a soma pe cineva să plătească o datorie. Appellare debitorem ad horam et diem (Sen.) – a soma un datornic să plătească la ziua și ora stabilite. ¶ Fig. Appellare solum (Plin.) – a face pământul să-și plătească datoria (a-l face roditor). Appellare mercedem (Juv.) – a cere plata/răsplata. ¶ A pronunța. Appellare litteras (Cic.) – a pronunța literele.",
     "paradigma": ["-āvi", "-ātum", "-āre"]
   },
-  "2. appello": {
+  "appello²": {
     "variante": ["adpello"],
     "indicatii": "Cæs., Plaut., Ter., Cic., Curt., Liv., Vell., Suet.",
     "pos": "vb. tr. și intr.",
@@ -32808,14 +32808,14 @@
     "definitie_ro": "Atac, agresiune (Amm.). ¶ Dorință, apetit, poftă, patimă. Appetitus voluptatis (Cic.) – înclinația spre plăcere. Appetitus alienæ rei (Pacat.) – pofta după bunul altuia.",
     "paradigma": ["-ūs"]
   },
-  "1. appĕto": {
+  "appĕto¹": {
     "variante": ["adpeto"],
     "indicatii": "Cic., Plin., Sall., Sulp.-Sev., Liv., Dig., Plaut., Cæs., Curt., Tac.",
     "pos": "vb. tr. și intr.",
     "definitie_ro": "(A tinde spre ceva) A căuta să apuce. Appetere solem manibus (fam.) (Cic.) – a încerca să prindă soarele cu mâinile. Appetere placentam (Plin.) – a întinde mâna după o plăcintă. Appetere dextram osculis (Plin.) – a căuta să apuce mâna pentru a o acoperi de sărutări. Appeti (despre bătrâni) (Cic.) – a primi un sărut pe mână. ¶ A dori, a căuta. Appetere regnum (Cic.) – a râvni la domnie. Appetere societatem alicujus (Sall.) – a căuta alianța cuiva. Appetere naturā bona (Cic.) – a căuta din fire binele. Appetere inimicitias (Cic.) – a-și atrage dușmănii. Cu inf.: Appetit animus aliquid agere (Cic.) – mintea caută să facă ceva. Appetere aliquem (Sulp.-Sev.) – a încerca să seducă pe cineva. ¶ A merge spre, de unde: a invada, a ataca. Appetere Europam (Cic.) – a se îndrepta spre Europa. Mare terram appetens (Cic.) – marea care se avântă cu putere împotriva uscatului. Crescebat urbs alia atque alia appetendo loca (Liv.) – orașul creștea cuprinzând mereu noi locuri. Ignominiis omnibus appetitus (Cic.) – copleșit de tot felul de ocări. Appetere aliquem lapidibus (Cic.) – a ataca pe cineva cu pietre. Appetere os oculosque rostro (Liv.) – a sfâșia fața și ochii cu ciocul. Appetere aliquem judicio (Dig.) – a chema pe cineva în judecată. ¶ Fig. Fata Vejos appetebant (Liv.) – destinul amenința cetatea Veii. Amor me appetit (Plaut.) – iubirea mă cuprinde, mă atacă. ¶ Intr. A se apropia. Propinqua partitudo quoi appetit (Plaut.) – căreia i se apropie sorocul nașterii. Dies appetebat septimus (Cæs.) – se apropia ziua a șaptea. Tempus appetebat (Liv.) – se apropia momentul. Cum lux appeteret (Cæs.), lux appetebat (Curt.), appetente luce (Tac.) – la apropierea zilei. Ubi nox appetit (Liv.) – când se apropie noaptea.",
     "paradigma": ["-īvi", "-ĭi", "-ītum", "-ĕre"]
   },
-  "2. appĕto": {
+  "appĕto²": {
     "variante": [],
     "indicatii": "*; Laber. com. 96",
     "pos": "subst. m.",
@@ -32864,14 +32864,14 @@
     "definitie_ro": "Vechea noblețe a gintei Appia, cuvânt creat ironic de Cicero.",
     "paradigma": ["-ātis"]
   },
-  "1. appingo": {
+  "appingo¹": {
     "variante": ["adpingo"],
     "indicatii": "Hor., Front., Cic.",
     "pos": "vb. tr.",
     "definitie_ro": "A picta alături de sau printre (Hor., Front.). ¶ A adăuga la ceea ce este scris, a scrie în plus (Cic.).",
     "paradigma": ["-pinxi", "-pictum", "-ĕre"]
   },
-  "2. appingo": {
+  "appingo²": {
     "variante": [],
     "indicatii": "din ad, pango; Fest.",
     "pos": "vb. tr.",
@@ -32892,14 +32892,14 @@
     "definitie_ro": "Care suferă de amețeli/vertij.",
     "paradigma": ["-a", "-um"]
   },
-  "1. Appĭŭs": {
+  "Appĭŭs¹": {
     "variante": ["Appia"],
     "indicatii": "Cic.",
     "pos": "subst. m. și f.",
     "definitie_ro": "Prenume roman, folosit mai ales în ginta Claudia.",
     "paradigma": ["-ĭi", "-æ"]
   },
-  "2. Appĭŭs": {
+  "Appĭŭs²": {
     "variante": [],
     "indicatii": "Cic., Liv., Inscr., Hor., Frontin.",
     "pos": "adj.",
@@ -33060,14 +33060,14 @@
     "definitie_ro": "Adjectiv. ¶ Epitet.",
     "paradigma": ["-i"]
   },
-  "1. appŏsĭtŭs": {
+  "appŏsĭtŭs¹": {
     "variante": [],
     "indicatii": "comp. appositior (Cic.), sup. appositissimus (Varr.); Tac., Curt., Cic., Varr., Quint.",
     "pos": "part. adj.",
     "definitie_ro": "Așezat pe, așezat alături, învecinat, alăturat. Castellum flumini appositum (Tac.) – fortăreață clădită lângă fluviu. Gentes Thraciæ appositæ (Curt.) – popoare învecinate cu Tracia. Fig.: Audacia fidentiæ appositum (Cic.) – îndrăzneala, învecinată cu încrederea. ¶ Potrivit, adecvat, bun pentru; înclinat spre. Ager alius est ad vitem appositus (Varr.) – un anumit pământ este potrivit pentru vița-de-vie. Operarius multo appositior ad (Cic.) – lucrător mult mai potrivit pentru. Magis æquo appositus (Quint.) – mai înclinat să urmeze echitatea naturală.",
     "paradigma": ["-a", "-um"]
   },
-  "2. appŏsĭtŭs": {
+  "appŏsĭtŭs²": {
     "variante": [],
     "indicatii": "din appono; Varr., Plin., Arn.",
     "pos": "subst. m.",
